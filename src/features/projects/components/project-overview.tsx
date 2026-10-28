@@ -39,7 +39,7 @@ export default function ProjectOverview({ className }: { className?: string }) {
         <ProjectStatement statement={project.statement} />
         <ProjectCollaborators />
       </div>
-      <TasksTable />
+      {(project.is_collaborator || project.is_owner) && <TasksTable />}
     </div>
   );
 }
