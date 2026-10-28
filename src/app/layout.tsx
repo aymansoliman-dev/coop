@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
-import { ThemeProvider } from "@/shared/components/theme-provider"
-import Providers from '@/lib/providers'
-import { Toaster } from '@/shared/components/ui/toast'
+import { ThemeProvider } from "@/shared/components/theme-provider";
+import Providers from "@/lib/providers";
+import { Toaster } from "@/shared/components/ui/toast";
+import { ConsoleLogo } from "@/shared/components/console-logo";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -52,14 +53,22 @@ const ppNeueMontreal = localFont({
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${roobert.variable} ${ppNeueMontreal.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${roobert.variable} ${ppNeueMontreal.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
       <body className="antialiased">
-          <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
-            <Providers>
-              {children}
-            </Providers>
-          </ThemeProvider>
-          <Toaster />
+        <ConsoleLogo />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <Providers>{children}</Providers>
+        </ThemeProvider>
+        <Toaster />
       </body>
     </html>
   );
