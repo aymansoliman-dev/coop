@@ -1,15 +1,14 @@
-"use client"
-
-import { useRouter } from "next/navigation"
-import { useQueryClient } from "@tanstack/react-query"
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { logout } from "@/features/auth/api";
 
 export function useLogout() {
-  const router = useRouter()
-  const queryClient = useQueryClient()
+  const queryClient = useQueryClient();
 
-  return () => {
-    localStorage.removeItem("token") // use whatever key you store it under
-    queryClient.clear()              // drop the previous user's cached data
-    router.replace("/login")
-  }
+  return useMutation({
+    mutationFn: logout,
+    onSettled: () => {
+      queryClient.setQueryData(["me"], null);
+      queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== "me" });
+    },
+  });
 }
