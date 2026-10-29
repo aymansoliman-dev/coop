@@ -116,7 +116,7 @@ const data = {
   ],
 };
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
-  const logout = useLogout();
+  const { mutate: logout } = useLogout();
 
   return (
     <Sidebar className="select-none" collapsible="offcanvas" {...props}>
