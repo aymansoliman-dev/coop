@@ -12,8 +12,8 @@ export async function fetchProjectsList() {
       {
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
+        credentials: "include",
         signal: controller.signal,
       },
     );
@@ -44,8 +44,8 @@ export async function fetchProjectById(projectId: string) {
       {
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
+        credentials: "include",
         signal: controller.signal,
       },
     );
@@ -95,9 +95,7 @@ export async function createNewProject({
       `${process.env.NEXT_PUBLIC_API_URL}/projects/create`,
       {
         method: "POST",
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
+        credentials: "include",
         body,
         signal: controller.signal,
       },
@@ -130,9 +128,7 @@ export async function deleteProject(projectId: string) {
       `${process.env.NEXT_PUBLIC_API_URL}/projects/${projectId}`,
       {
         method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
+        credentials: "include",
         signal: controller.signal,
       },
     );
@@ -166,8 +162,8 @@ export async function updateProject(projectId: string, updates: ProjectUpdate) {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
+        credentials: "include",
         body: JSON.stringify(updates),
         signal: controller.signal,
       },

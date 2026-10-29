@@ -12,8 +12,8 @@ export async function fetchTasks(projectId: string) {
       {
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
+        credentials: "include",
         signal: controller.signal,
       },
     );
@@ -45,8 +45,8 @@ export async function addTask(projectId: string, taskData: Task) {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
+        credentials: "include",
         body: JSON.stringify(taskData),
         signal: controller.signal,
       },
@@ -79,8 +79,8 @@ export async function deleteTask(taskId: string) {
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
+        credentials: "include",
         signal: controller.signal,
       },
     );
