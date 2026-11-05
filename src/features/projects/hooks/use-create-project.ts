@@ -41,7 +41,7 @@ export function useCreateProject() {
       }
       router.push("/projects/" + newProject.id);
     },
-    onError: (error: any) => {
+    onError: (error: Error) => {
       if (toastIdRef.current !== null) {
         toast.update(toastIdRef.current, {
           type: "error",
