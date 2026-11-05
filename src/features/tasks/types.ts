@@ -1,9 +1,13 @@
+import type { StackItem } from "../stack/types";
+
 export type Task = {
-    id: string;
-    title: string;
-    description?: string;
-    status: 'backlog' | 'pending' | 'in progress' | 'in review' | 'done';
-    createdAt: string;
-    dueDate?: string;
-    priority?: 'low' | 'medium' | 'high';
-}
+  id: string;
+  title: string;
+  description?: string | null;
+  status: "backlog" | "pending" | "in progress" | "in review" | "done";
+  created_at: string;
+  due_date?: string | null;
+  priority?: "lowest" | "low" | "medium" | "high" | "highest";
+  stack: StackItem[] | [];
+  assignee: string | null;
+};
