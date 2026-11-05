@@ -1,7 +1,7 @@
 import { getRoles } from "@/features/roles/api"
 import { useQuery } from "@tanstack/react-query"
 
-export default function useRoles() {
+export function useRoles() {
     return useQuery({
         queryKey: ['roles'],
         queryFn: getRoles,
