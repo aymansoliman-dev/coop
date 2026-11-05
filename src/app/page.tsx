@@ -1,22 +1,20 @@
-'use client'
+"use client";
 
-import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useMe } from "@/features/auth/hooks/use-me";
+import { Spinner } from "@/shared/components/ui/spinner";
 
 export default function Home() {
   const router = useRouter();
   const { data: me, isPending } = useMe();
 
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (token) router.replace("/dashboard");
-    else router.replace("/login");
-  }, [router]);
+  if (isPending)
+    return (
+      <div className="h-dvh w-dvw flex justify-center items-center">
+        <Spinner className="size-8" />
+      </div>
+    ); // or a spinner while redirecting
+  if (me) router.replace("/dashboard");
 
-  if (isPending || me) return null; // or a spinner
-
-  return (
-      <h1>Supposed to be landing page :)</h1>
-  )
+  return <h1>Supposed to be landing page :)</h1>;
 }
