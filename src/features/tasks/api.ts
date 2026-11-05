@@ -32,7 +32,10 @@ export async function fetchTasks(projectId: string) {
   }
 }
 
-export async function addTask(projectId: string, taskData: Task) {
+export async function addNewTask(
+  projectId: string,
+  newTaskData: Omit<Task, "id" | "created_at" | "status">,
+) {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => {
     controller.abort();
@@ -47,7 +50,7 @@ export async function addTask(projectId: string, taskData: Task) {
           "Content-Type": "application/json",
         },
         credentials: "include",
-        body: JSON.stringify(taskData),
+        body: JSON.stringify(newTaskData),
         signal: controller.signal,
       },
     );
