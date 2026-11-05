@@ -117,9 +117,7 @@ export async function updateProjectStack(
 
     if (!response.ok) {
       throw new Error(
-        data.message ||
-          data.error ||
-          `Failed to update project stack (${response.status})`,
+        data.error || `Failed to update project stack (${response.status})`,
       );
     }
 
