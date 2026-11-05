@@ -166,17 +166,17 @@ export default function GeneralSettings() {
                 </Tooltip>
               </Field>
             </div>
-            <Field className="border relative">
+            <Field className="border gap-0">
               <Label
                 htmlFor="statement"
-                className="absolute top-0 left-0 p-2 text-muted-foreground border-b border-r w-fit! bg-card h-10"
+                className="px-2 text-muted-foreground border-b bg-card h-10"
               >
                 Statement
               </Label>
               <Textarea
                 id="statement"
                 {...register("statement")}
-                className="border-none pt-12"
+                className="border-none"
               />
             </Field>
           </FieldGroup>
