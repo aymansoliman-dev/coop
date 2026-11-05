@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import * as React from "react"
+import * as React from "react";
 import {
   closestCenter,
   DndContext,
@@ -9,16 +9,16 @@ import {
   useSensor,
   useSensors,
   type DragEndEvent,
-} from "@dnd-kit/core"
-import { restrictToVerticalAxis } from "@dnd-kit/modifiers"
+} from "@dnd-kit/core";
+import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
 import {
   arrayMove,
   SortableContext,
   sortableKeyboardCoordinates,
   useSortable,
   verticalListSortingStrategy,
-} from "@dnd-kit/sortable"
-import { CSS } from "@dnd-kit/utilities"
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import {
   ArrowDownWideNarrowIcon,
   ArrowUpNarrowWideIcon,
@@ -28,15 +28,27 @@ import {
   GripVerticalIcon,
   LoaderIcon,
   CheckIcon,
-} from "lucide-react"
-import { toast } from "sonner"
+  CircleDashedIcon,
+  ClockIcon,
+  EyeIcon,
+} from "lucide-react";
+import { toast } from "sonner";
 
-import { useIsMobile } from "@/shared/hooks/use-mobile"
-import { useTasks } from "@/features/tasks/hooks/useTasks"
-import { useDeleteTask } from "@/features/tasks/hooks/use-delete-task"
-import { Badge } from "@/shared/components/ui/badge"
-import { Button } from "@/shared/components/ui/button"
-import { Checkbox } from "@/shared/components/ui/checkbox"
+import { useIsMobile } from "@/shared/hooks/use-mobile";
+import { useTasks } from "@/features/tasks/hooks/use-tasks";
+import { useDeleteTask } from "@/features/tasks/hooks/use-delete-task";
+import { useProjectCollaborators } from "@/features/collaborations/hooks/use-collaborators";
+import { useMe } from "@/features/auth/hooks/use-me";
+import type { Collaborator } from "@/features/collaborations/types";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/shared/components/ui/avatar";
+import { avatarFallbackText } from "@/shared/lib/utils";
+import { Badge } from "@/shared/components/ui/badge";
+import { Button } from "@/shared/components/ui/button";
+import { Checkbox } from "@/shared/components/ui/checkbox";
 import {
   Drawer,
   DrawerClose,
@@ -45,7 +57,7 @@ import {
   DrawerFooter,
   DrawerHeader,
   DrawerTitle,
-} from "@/shared/components/ui/drawer"
+} from "@/shared/components/ui/drawer";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -53,8 +65,8 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/shared/components/ui/dropdown-menu"
-import { Label } from "@/shared/components/ui/label"
+} from "@/shared/components/ui/dropdown-menu";
+import { Label } from "@/shared/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -62,7 +74,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/shared/components/ui/select"
+} from "@/shared/components/ui/select";
 import {
   Table,
   TableBody,
@@ -70,14 +82,14 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/shared/components/ui/table"
-import { AddTaskForm } from "./add-task-form"
+} from "@/shared/components/ui/table";
+import { AddTaskForm } from "./add-task-form";
 import {
   type TaskPriority,
   PriorityIcon,
   normalizePriority,
-} from "@/assets/icons/priority-icon"
-import { useParams } from "next/navigation"
+} from "@/assets/icons/priority-icon";
+import { useParams } from "next/navigation";
 
 /* -------------------------------------------------------------------------- */
 /* Types                                                                      */
@@ -86,84 +98,74 @@ import { useParams } from "next/navigation"
 // Enum columns are typed as string on purpose: swap in your real
 // task_priority / task_status / task_category unions if you have them.
 export type Task = {
-  id: string
-  title: string
-  description: string | null
-  priority: string
-  status: string
-  category: string | null
-  due_date: string | null
-  project_id: string
-  assignee: string | null
-  created_at: string
+  id: string;
+  title: string;
+  description: string | null;
+  priority: string;
+  status: string;
+  category: string | null;
+  due_date: string | null;
+  project_id: string;
+  assignee: string | null;
+  created_at: string;
   // Not a column on tasks: join users in your query if you want a name here.
-  assignee_name?: string | null
-}
-
-type TasksTableProps = {
-  projectId: string
-}
+  assignee_name?: string | null;
+};
 
 type ColumnId =
-  | "title"
-  | "status"
-  | "priority"
-  | "category"
-  | "due_date"
-  | "assignee"
+  "title" | "status" | "priority" | "category" | "due_date" | "assignee";
 
 const COLUMNS: {
-  id: ColumnId
-  header: string
-  canHide: boolean
+  id: ColumnId;
+  header: string;
+  canHide: boolean;
   // rem. Title has no width: it absorbs the leftover space.
-  width?: number
+  width?: number;
 }[] = [
   { id: "title", header: "Title", canHide: false },
   { id: "status", header: "Status", canHide: true, width: 9 },
   { id: "priority", header: "Priority", canHide: true, width: 8 },
   { id: "category", header: "Category", canHide: true, width: 10 },
   { id: "due_date", header: "Due date", canHide: true, width: 9 },
-  { id: "assignee", header: "Assignee", canHide: true, width: 10 },
-]
+  { id: "assignee", header: "Assignee", canHide: true, width: 12 },
+];
 
 // Fixed leading/trailing columns, in rem.
-const DRAG_COL_REM = 3
-const SELECT_COL_REM = 3
-const ACTIONS_COL_REM = 3
-const TITLE_MIN_REM = 16
+const DRAG_COL_REM = 3;
+const SELECT_COL_REM = 3;
+const ACTIONS_COL_REM = 3;
 
-const NO_TASKS: Task[] = []
+const NO_TASKS: Task[] = [];
 
 /* -------------------------------------------------------------------------- */
 /* Helpers                                                                    */
 /* -------------------------------------------------------------------------- */
 
 const label = (value: string) =>
-  value.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase())
+  value.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 
 const dateFormat = new Intl.DateTimeFormat(undefined, {
   year: "numeric",
   month: "short",
   day: "numeric",
-})
+});
 
 const formatDate = (value: string | null) =>
-  value ? dateFormat.format(new Date(value)) : "—"
+  value ? dateFormat.format(new Date(value)) : "—";
 
 function readOrder(key: string): string[] {
   try {
-    const raw = window.localStorage.getItem(key)
-    const parsed = raw ? JSON.parse(raw) : []
-    return Array.isArray(parsed) ? parsed : []
+    const raw = window.localStorage.getItem(key);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
   } catch {
-    return []
+    return [];
   }
 }
 
 function writeOrder(key: string, order: string[]) {
   try {
-    window.localStorage.setItem(key, JSON.stringify(order))
+    window.localStorage.setItem(key, JSON.stringify(order));
   } catch {
     // storage full or blocked: the order just won't persist
   }
@@ -173,8 +175,8 @@ function writeOrder(key: string, order: string[]) {
 /* Sorting                                                                    */
 /* -------------------------------------------------------------------------- */
 
-type SortBy = "manual" | "due_date" | "priority" | "category" | "status"
-type SortDirection = "asc" | "desc"
+type SortBy = "manual" | "due_date" | "priority" | "category" | "status";
+type SortDirection = "asc" | "desc";
 
 const SORT_ITEMS: { label: string; value: SortBy }[] = [
   { label: "Custom order", value: "manual" },
@@ -182,49 +184,164 @@ const SORT_ITEMS: { label: string; value: SortBy }[] = [
   { label: "Sort by priority", value: "priority" },
   { label: "Sort by category", value: "category" },
   { label: "Sort by status", value: "status" },
-]
+];
+
+type TablePreferences = {
+  columnVisibility: Partial<Record<ColumnId, boolean>>;
+  sortBy: SortBy;
+  sortDirection: SortDirection;
+};
+
+const DEFAULT_TABLE_PREFERENCES: TablePreferences = {
+  columnVisibility: {},
+  sortBy: "manual",
+  sortDirection: "asc",
+};
+
+function readTablePreferences(key: string): TablePreferences {
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return DEFAULT_TABLE_PREFERENCES;
+
+    const parsed = JSON.parse(raw) as Partial<TablePreferences>;
+    const columnVisibility: Partial<Record<ColumnId, boolean>> = {};
+
+    for (const column of COLUMNS) {
+      const value = parsed.columnVisibility?.[column.id];
+      if (typeof value === "boolean") {
+        columnVisibility[column.id] = value;
+      }
+    }
+
+    const validSortBy = SORT_ITEMS.some(
+      (item) => item.value === parsed.sortBy,
+    );
+
+    return {
+      columnVisibility,
+      sortBy: validSortBy ? parsed.sortBy! : "manual",
+      sortDirection:
+        parsed.sortDirection === "desc" ? "desc" : "asc",
+    };
+  } catch {
+    return DEFAULT_TABLE_PREFERENCES;
+  }
+}
+
+function writeTablePreferences(key: string, preferences: TablePreferences) {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(preferences));
+  } catch {
+    // Storage may be full or unavailable; the table still works for this session.
+  }
+}
 
 // Higher number = more urgent
 const PRIORITY_RANK: Record<TaskPriority, number> = {
-  Lowest: 0,
-  Low: 1,
-  Medium: 2,
-  High: 3,
-  Highest: 4,
+  lowest: 0,
+  low: 1,
+  medium: 2,
+  high: 3,
+  highest: 4,
+};
+
+// Explicit workflow order for status sorting.
+const STATUS_RANK: Record<string, number> = {
+  backlog: 0,
+  pending: 1,
+  "in progress": 2,
+  "in review": 3,
+  done: 4,
+};
+
+function normalizeStatus(status: string): string {
+  return status.trim().toLowerCase().replace(/_/g, " ");
 }
 
 // Rows with an empty value always go last, in either direction. Ties keep
 // the custom (dragged) order because Array.prototype.sort is stable.
 function sortTasks(tasks: Task[], sortBy: SortBy, direction: SortDirection) {
-  if (sortBy === "manual") return tasks
+  if (sortBy === "manual") return tasks;
 
-  const sign = direction === "asc" ? 1 : -1
+  const sign = direction === "asc" ? 1 : -1;
   const key = (t: Task): string | number | null => {
     switch (sortBy) {
       case "due_date":
-        return t.due_date ? new Date(t.due_date).getTime() : null
+        return t.due_date ? new Date(t.due_date).getTime() : null;
       case "priority": {
-        const p = normalizePriority(t.priority)
-        return p ? PRIORITY_RANK[p] : null
+        const p = normalizePriority(t.priority);
+        return p ? PRIORITY_RANK[p] : null;
       }
       case "category":
-        return t.category
-      case "status":
-        return t.status
+        return t.category;
+      case "status": {
+        const normalizedStatus = normalizeStatus(t.status);
+        return STATUS_RANK[normalizedStatus] ?? null;
+      }
       default:
-        return null
+        return null;
     }
-  }
+  };
 
   return [...tasks].sort((a, b) => {
-    const x = key(a)
-    const y = key(b)
-    if (x === null && y === null) return 0
-    if (x === null) return 1
-    if (y === null) return -1
-    if (typeof x === "number" && typeof y === "number") return (x - y) * sign
-    return String(x).localeCompare(String(y)) * sign
-  })
+    const x = key(a);
+    const y = key(b);
+    if (x === null && y === null) return 0;
+    if (x === null) return 1;
+    if (y === null) return -1;
+    if (typeof x === "number" && typeof y === "number") return (x - y) * sign;
+    return String(x).localeCompare(String(y)) * sign;
+  });
+}
+
+/* -------------------------------------------------------------------------- */
+/* Assignee display (same look as the combobox item)                          */
+/* -------------------------------------------------------------------------- */
+
+function CollaboratorAvatar({
+  collaborator,
+  className,
+}: {
+  collaborator: Collaborator;
+  className?: string;
+}) {
+  return (
+    <Avatar className={className}>
+      {collaborator.avatar ? (
+        <AvatarImage src={collaborator.avatar} alt={collaborator.name} />
+      ) : (
+        <AvatarFallback className="text-sm">{avatarFallbackText(collaborator.name)}</AvatarFallback>
+      )}
+    </Avatar>
+  );
+}
+
+function AssigneeCell({
+  collaborator,
+  isSelf,
+  fallbackName,
+}: {
+  collaborator: Collaborator | null;
+  isSelf: boolean;
+  fallbackName?: string | null;
+}) {
+  if (!collaborator) {
+    return (
+      <span className="text-muted-foreground">
+        {fallbackName ?? "—"}
+      </span>
+    );
+  }
+
+  return (
+    <div className="flex min-w-0 items-center gap-2">
+      <CollaboratorAvatar
+        collaborator={collaborator}
+        className="size-6 shrink-0 border"
+      />
+      <span className="truncate hidden lg:inline text-muted-foreground text-sm">{isSelf ? "Self" : collaborator.name}</span>
+    </div>
+  );
 }
 
 /* -------------------------------------------------------------------------- */
@@ -237,22 +354,52 @@ function ColGroup({ columns }: { columns: ColumnId[] }) {
       <col style={{ width: `${DRAG_COL_REM}rem` }} />
       <col style={{ width: `${SELECT_COL_REM}rem` }} />
       {columns.map((id) => {
-        const width = COLUMNS.find((c) => c.id === id)?.width
+        const width = COLUMNS.find((c) => c.id === id)?.width;
         return (
           <col key={id} style={width ? { width: `${width}rem` } : undefined} />
-        )
+        );
       })}
       <col style={{ width: `${ACTIONS_COL_REM}rem` }} />
     </colgroup>
-  )
+  );
 }
 
 /* -------------------------------------------------------------------------- */
 /* Row                                                                        */
 /* -------------------------------------------------------------------------- */
 
+const statusConfig = {
+  "backlog": {
+    label: "Backlog",
+    icon: CircleDashedIcon,
+    color: "text-slate-400",
+  },
+  "pending": {
+    label: "Pending",
+    icon: ClockIcon,
+    color: "text-yellow-500",
+  },
+  "in progress": {
+    label: "In Progress",
+    icon: LoaderIcon,
+    color: "text-blue-500",
+  },
+  "in review": {
+    label: "In Review",
+    icon: EyeIcon,
+    color: "text-purple-500",
+  },
+  "done": {
+    label: "Done",
+    icon: CheckIcon,
+    color: "text-green-500",
+  },
+};
+
 function TaskRow({
   task,
+  assignee,
+  isSelf,
   columns,
   isSelected,
   dragDisabled,
@@ -261,14 +408,16 @@ function TaskRow({
   onEdit,
   onDelete,
 }: {
-  task: Task
-  columns: ColumnId[]
-  isSelected: boolean
-  dragDisabled: boolean
-  onSelectedChange: (checked: boolean) => void
-  onView: (task: Task) => void
-  onEdit?: (task: Task) => void
-  onDelete?: (task: Task) => void
+  task: Task;
+  assignee: Collaborator | null;
+  isSelf: boolean;
+  columns: ColumnId[];
+  isSelected: boolean;
+  dragDisabled: boolean;
+  onSelectedChange: (checked: boolean) => void;
+  onView: (task: Task) => void;
+  onEdit?: (task: Task) => void;
+  onDelete?: (task: Task) => void;
 }) {
   const {
     attributes,
@@ -277,7 +426,7 @@ function TaskRow({
     transform,
     transition,
     isDragging,
-  } = useSortable({ id: task.id, disabled: dragDisabled })
+  } = useSortable({ id: task.id, disabled: dragDisabled });
 
   function renderCell(id: ColumnId) {
     switch (id) {
@@ -290,26 +439,28 @@ function TaskRow({
           >
             {task.title}
           </Button>
-        )
-      case "status":
+        );
+      case "status": {
+        const config = statusConfig[task.status];
+
         return (
           <Badge variant="outline" className="px-1.5 text-muted-foreground">
-            {/* assumes your done value is "done": adjust to your enum */}
-            {task.status === "done" ? (
-              <CheckIcon className="stroke-green-500 dark:stroke-green-400" />
-            ) : (
-              <LoaderIcon />
+            {config && (
+              <config.icon className={config.color} />
             )}
-            {label(task.status)}
+            <span className="hidden lg:inline">
+              {label(task.status)}
+            </span>
           </Badge>
-        )
+        );
+      }
       case "priority":
         return (
           <Badge variant="outline" className="px-1.5 text-muted-foreground">
             <PriorityIcon priority={task.priority} colored />
-            {label(task.priority)}
+            <span className="hidden lg:inline">{label(task.priority)}</span>
           </Badge>
-        )
+        );
       case "category":
         return task.category ? (
           <div className="w-32">
@@ -319,19 +470,21 @@ function TaskRow({
           </div>
         ) : (
           <span className="text-muted-foreground">—</span>
-        )
+        );
       case "due_date":
         return (
           <span className="text-muted-foreground">
             {formatDate(task.due_date)}
           </span>
-        )
+        );
       case "assignee":
         return (
-          task.assignee_name ?? (
-            <span className="text-muted-foreground">Unassigned</span>
-          )
-        )
+          <AssigneeCell
+            collaborator={assignee}
+            isSelf={isSelf}
+            fallbackName={task.assignee_name}
+          />
+        );
     }
   }
 
@@ -389,12 +542,16 @@ function TaskRow({
             <span className="sr-only">Open menu</span>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-32 *:cursor-pointer">
-            <DropdownMenuItem onClick={() => onView(task)}>View</DropdownMenuItem>
-            <DropdownMenuItem onClick={() => onEdit?.(task)}>Edit</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => onView(task)}>
+              View
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => onEdit?.(task)}>
+              Edit
+            </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => {
-                navigator.clipboard.writeText(task.id)
-                toast.success("Task ID copied")
+                navigator.clipboard.writeText(task.id);
+                toast.success("Task ID copied");
               }}
             >
               Copy ID
@@ -410,7 +567,7 @@ function TaskRow({
         </DropdownMenu>
       </TableCell>
     </TableRow>
-  )
+  );
 }
 
 /* -------------------------------------------------------------------------- */
@@ -419,14 +576,18 @@ function TaskRow({
 
 function TaskDrawer({
   task,
+  assignee,
+  isSelf,
   open,
   onOpenChange,
 }: {
-  task: Task | null
-  open: boolean
-  onOpenChange: (open: boolean) => void
+  task: Task | null;
+  assignee: Collaborator | null;
+  isSelf: boolean;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
 }) {
-  const isMobile = useIsMobile()
+  const isMobile = useIsMobile();
 
   const details: [string, React.ReactNode][] = task
     ? [
@@ -434,10 +595,18 @@ function TaskDrawer({
         ["Priority", label(task.priority)],
         ["Category", task.category ? label(task.category) : "—"],
         ["Due date", formatDate(task.due_date)],
-        ["Assignee", task.assignee_name ?? "Unassigned"],
+        [
+          "Assignee",
+          <AssigneeCell
+            key="assignee"
+            collaborator={assignee}
+            isSelf={isSelf}
+            fallbackName={task.assignee_name}
+          />,
+        ],
         ["Created", formatDate(task.created_at)],
       ]
-    : []
+    : [];
 
   return (
     <Drawer
@@ -473,7 +642,7 @@ function TaskDrawer({
         )}
       </DrawerContent>
     </Drawer>
-  )
+  );
 }
 
 /* -------------------------------------------------------------------------- */
@@ -481,99 +650,144 @@ function TaskDrawer({
 /* -------------------------------------------------------------------------- */
 
 export function TasksTable() {
-  const { projectId } = useParams()
-  const storageKey = `tasks-order:${projectId}`
+  const { projectId } = useParams();
+  const storageKey = `tasks-order:${projectId}`;
+  const preferencesKey = `tasks-preferences:${projectId}`;
 
-  const { data: tasks = NO_TASKS, isPending, error } = useTasks()
-  const deleteTask = useDeleteTask()
+  const { data: tasks = NO_TASKS, isPending, error } = useTasks();
+  const deleteTask = useDeleteTask();
 
   function handleDelete(taskId: string) {
-    deleteTask.mutate(taskId)
+    deleteTask.mutate(taskId);
   }
 
   function handleEdit(task: Task) {
     // Placeholder: open your edit dialog or navigate to the edit page here.
-    console.log("edit", task.id)
+    console.log("edit", task.id);
+  }
+
+  /* ------------------------------- assignees ------------------------------ */
+
+  const { data: collaborators = [] } = useProjectCollaborators();
+  const { data: me } = useMe();
+
+  const collaboratorsById = React.useMemo(
+    () =>
+      new Map<string, Collaborator>(
+        collaborators.map((c: Collaborator) => [c.id, c]),
+      ),
+    [collaborators],
+  );
+
+  function resolveAssignee(task: Task | null) {
+    const assignee = task?.assignee
+      ? (collaboratorsById.get(task.assignee) ?? null)
+      : null;
+    return { assignee, isSelf: !!assignee && assignee.id === me?.id };
   }
 
   /* ----------------------------- saved order ------------------------------ */
 
   // Saved order is read after mount so server and client render the same HTML.
-  const [order, setOrder] = React.useState<string[]>([])
+  const [order, setOrder] = React.useState<string[]>([]);
   React.useEffect(() => {
-    setOrder(readOrder(storageKey))
-  }, [storageKey])
+    setOrder(readOrder(storageKey));
+  }, [storageKey]);
 
   // Tasks that aren't in the saved order (new ones) keep their incoming order
   // and land after the ones you've arranged; stale ids in storage are ignored.
   const orderedTasks = React.useMemo(() => {
-    const rank = new Map(order.map((id, index) => [id, index]))
+    const rank = new Map(order.map((id, index) => [id, index]));
     return [...tasks].sort(
-      (a, b) => (rank.get(a.id) ?? order.length) - (rank.get(b.id) ?? order.length)
-    )
-  }, [tasks, order])
+      (a, b) =>
+        (rank.get(a.id) ?? order.length) - (rank.get(b.id) ?? order.length),
+    );
+  }, [tasks, order]);
 
   const taskIds = React.useMemo(
     () => orderedTasks.map((t) => t.id),
-    [orderedTasks]
-  )
+    [orderedTasks],
+  );
 
   /* -------------------------------- sorting ------------------------------- */
 
-  const [sortBy, setSortBy] = React.useState<SortBy>("manual")
-  const [sortDirection, setSortDirection] = React.useState<SortDirection>("asc")
-  const isSorted = sortBy !== "manual"
+  const [sortBy, setSortBy] = React.useState<SortBy>("manual");
+  const [sortDirection, setSortDirection] =
+    React.useState<SortDirection>("asc");
+  const isSorted = sortBy !== "manual";
 
   const sortedTasks = React.useMemo(
     () => sortTasks(orderedTasks, sortBy, sortDirection),
-    [orderedTasks, sortBy, sortDirection]
-  )
+    [orderedTasks, sortBy, sortDirection],
+  );
 
   const sortedIds = React.useMemo(
     () => sortedTasks.map((t) => t.id),
-    [sortedTasks]
-  )
+    [sortedTasks],
+  );
 
   /* ------------------------------- selection ------------------------------ */
 
-  const [selectedIds, setSelectedIds] = React.useState<Set<string>>(new Set())
+  const [selectedIds, setSelectedIds] = React.useState<Set<string>>(new Set());
 
-  const selectedCount = tasks.filter((t: Task) => selectedIds.has(t.id)).length
+  const selectedCount = tasks.filter((t: Task) => selectedIds.has(t.id)).length;
   const allSelected =
-    sortedTasks.length > 0 && sortedTasks.every((t) => selectedIds.has(t.id))
-  const someSelected = sortedTasks.some((t) => selectedIds.has(t.id))
+    sortedTasks.length > 0 && sortedTasks.every((t) => selectedIds.has(t.id));
+  const someSelected = sortedTasks.some((t) => selectedIds.has(t.id));
 
   function setRowSelected(id: string, checked: boolean) {
     setSelectedIds((prev) => {
-      const next = new Set(prev)
-      if (checked) next.add(id)
-      else next.delete(id)
-      return next
-    })
+      const next = new Set(prev);
+      if (checked) next.add(id);
+      else next.delete(id);
+      return next;
+    });
   }
 
   function setAllSelected(checked: boolean) {
-    setSelectedIds(checked ? new Set(sortedIds) : new Set())
+    setSelectedIds(checked ? new Set(sortedIds) : new Set());
   }
 
   /* --------------------------- column visibility -------------------------- */
 
   const [columnVisibility, setColumnVisibility] = React.useState<
-    Record<string, boolean>
-  >({})
-  const visibleColumns = COLUMNS.filter(
-    (c) => columnVisibility[c.id] !== false
-  ).map((c) => c.id)
+    Partial<Record<ColumnId, boolean>>
+  >({});
+  const [loadedPreferencesKey, setLoadedPreferencesKey] =
+    React.useState<string | null>(null);
 
-  const minWidthRem =
-    DRAG_COL_REM +
-    SELECT_COL_REM +
-    ACTIONS_COL_REM +
-    visibleColumns.reduce(
-      (sum, id) =>
-        sum + (COLUMNS.find((c) => c.id === id)?.width ?? TITLE_MIN_REM),
-      0
-    )
+  // Load preferences after mount to avoid reading localStorage during SSR.
+  // The key guard prevents the previous project's settings being written
+  // into the next project's storage while its preferences are loading.
+  React.useEffect(() => {
+    setLoadedPreferencesKey(null);
+
+    const preferences = readTablePreferences(preferencesKey);
+    setColumnVisibility(preferences.columnVisibility);
+    setSortBy(preferences.sortBy);
+    setSortDirection(preferences.sortDirection);
+    setLoadedPreferencesKey(preferencesKey);
+  }, [preferencesKey]);
+
+  React.useEffect(() => {
+    if (loadedPreferencesKey !== preferencesKey) return;
+
+    writeTablePreferences(preferencesKey, {
+      columnVisibility,
+      sortBy,
+      sortDirection,
+    });
+  }, [
+    preferencesKey,
+    loadedPreferencesKey,
+    columnVisibility,
+    sortBy,
+    sortDirection,
+  ]);
+
+  const visibleColumns = COLUMNS.filter(
+    (c) => columnVisibility[c.id] !== false,
+  ).map((c) => c.id);
 
   /* ------------------------------ drag and drop --------------------------- */
 
@@ -581,36 +795,38 @@ export function TasksTable() {
     useSensor(PointerSensor),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
-    })
-  )
+    }),
+  );
 
   // Works on the full list, so the saved order stays correct.
   function handleDragEnd({ active, over }: DragEndEvent) {
-    if (!over || active.id === over.id) return
+    if (!over || active.id === over.id) return;
     const next = arrayMove(
       taskIds,
       taskIds.indexOf(active.id as string),
-      taskIds.indexOf(over.id as string)
-    )
-    setOrder(next)
-    writeOrder(storageKey, next)
+      taskIds.indexOf(over.id as string),
+    );
+    setOrder(next);
+    writeOrder(storageKey, next);
   }
 
   /* --------------------------------- drawer ------------------------------- */
 
   // `viewedTask` stays set while the drawer animates closed.
-  const [viewedTask, setViewedTask] = React.useState<Task | null>(null)
-  const [drawerOpen, setDrawerOpen] = React.useState(false)
+  const [viewedTask, setViewedTask] = React.useState<Task | null>(null);
+  const [drawerOpen, setDrawerOpen] = React.useState(false);
 
   function handleView(task: Task) {
-    setViewedTask(task)
-    setDrawerOpen(true)
+    setViewedTask(task);
+    setDrawerOpen(true);
   }
 
-  const sortableId = React.useId()
+  const viewed = resolveAssignee(viewedTask);
+
+  const sortableId = React.useId();
 
   return (
-    <div className="flex h-full w-full flex-col justify-start gap-4 pt-6 pb-3 select-none">
+    <div className="flex h-full min-h-0 w-full flex-col justify-start gap-4 overflow-hidden pt-6 pb-3 select-none">
       {/* Toolbar */}
       <div className="flex shrink-0 items-center justify-between gap-2 px-4 lg:px-8">
         <div className="flex items-center gap-2">
@@ -620,10 +836,10 @@ export function TasksTable() {
           <Select
             value={sortBy}
             onValueChange={(value) => {
-              const next = (value ?? "manual") as SortBy
-              setSortBy(next)
+              const next = (value ?? "manual") as SortBy;
+              setSortBy(next);
               // Most urgent first when sorting by priority
-              if (next === "priority") setSortDirection("desc")
+              if (next === "priority") setSortDirection("desc");
             }}
             items={SORT_ITEMS}
           >
@@ -676,7 +892,10 @@ export function TasksTable() {
                   key={c.id}
                   checked={columnVisibility[c.id] !== false}
                   onCheckedChange={(value) =>
-                    setColumnVisibility((prev) => ({ ...prev, [c.id]: !!value }))
+                    setColumnVisibility((prev) => ({
+                      ...prev,
+                      [c.id]: !!value,
+                    }))
                   }
                 >
                   {c.header}
@@ -688,58 +907,63 @@ export function TasksTable() {
         </div>
       </div>
 
-      {/* Table */}
-      <div className="flex min-h-0 flex-col gap-3 px-4 lg:px-8">
-          <div className="flex min-h-0 flex-col border" /* style={{ minWidth: `${minWidthRem}rem` }} */>
-            {/* Header: its own block, it never scrolls vertically */}
-            <div className="shrink-0 overflow-y-hidden border-b bg-muted">
+      {/* Table: content-sized, grows with tasks, never passes the parent */}
+      <div className="flex max-h-full min-h-0 flex-col px-4 lg:px-8">
+        <div className="flex max-h-full min-h-0 flex-col border">
+          {/* Header: its own block, it never scrolls vertically */}
+          <div className="scrollbar-gutter-stable shrink-0 overflow-y-hidden border-b bg-muted">
+            <Table className="table-fixed">
+              <ColGroup columns={visibleColumns} />
+              <TableHeader className="[&_tr]:border-b-0">
+                <TableRow className="hover:bg-transparent">
+                  <TableHead />
+                  <TableHead>
+                    <div className="flex items-center justify-center">
+                      <Checkbox
+                        checked={allSelected}
+                        indeterminate={someSelected && !allSelected}
+                        onCheckedChange={(value) => setAllSelected(!!value)}
+                        aria-label="Select all"
+                      />
+                    </div>
+                  </TableHead>
+                  {COLUMNS.filter((c) => visibleColumns.includes(c.id)).map(
+                    (c) => (
+                      <TableHead key={c.id}>{c.header}</TableHead>
+                    ),
+                  )}
+                  <TableHead />
+                </TableRow>
+              </TableHeader>
+            </Table>
+          </div>
+
+          {/* Body: the only part that scrolls */}
+          <div className="scroll-fade-y scrollbar-gutter-stable min-h-0 overflow-y-auto">
+            <DndContext
+              id={sortableId}
+              sensors={sensors}
+              collisionDetection={closestCenter}
+              modifiers={[restrictToVerticalAxis]}
+              onDragEnd={handleDragEnd}
+            >
               <Table className="table-fixed">
                 <ColGroup columns={visibleColumns} />
-                <TableHeader className="[&_tr]:border-b-0">
-                  <TableRow className="hover:bg-transparent">
-                    <TableHead />
-                    <TableHead>
-                      <div className="flex items-center justify-center">
-                        <Checkbox
-                          checked={allSelected}
-                          indeterminate={someSelected && !allSelected}
-                          onCheckedChange={(value) => setAllSelected(!!value)}
-                          aria-label="Select all"
-                        />
-                      </div>
-                    </TableHead>
-                    {COLUMNS.filter((c) => visibleColumns.includes(c.id)).map(
-                      (c) => (
-                        <TableHead key={c.id}>{c.header}</TableHead>
-                      )
-                    )}
-                    <TableHead />
-                  </TableRow>
-                </TableHeader>
-              </Table>
-            </div>
+                <TableBody>
+                  {sortedTasks.length ? (
+                    <SortableContext
+                      items={sortedIds}
+                      strategy={verticalListSortingStrategy}
+                    >
+                      {sortedTasks.map((task) => {
+                        const { assignee, isSelf } = resolveAssignee(task);
 
-            {/* Body: the only part that scrolls */}
-            <div className="scroll-fade-y min-h-0 overflow-y-auto scrollbar-gutter-stable">
-              <DndContext
-                id={sortableId}
-                sensors={sensors}
-                collisionDetection={closestCenter}
-                modifiers={[restrictToVerticalAxis]}
-                onDragEnd={handleDragEnd}
-              >
-                <Table className="table-fixed">
-                  <ColGroup columns={visibleColumns} />
-                  <TableBody>
-                    {sortedTasks.length ? (
-                      <SortableContext
-                        items={sortedIds}
-                        strategy={verticalListSortingStrategy}
-                      >
-                        {sortedTasks.map((task) => (
+                        return (
                           <TaskRow
                             key={task.id}
                             task={task}
+                            assignee={assignee}
+                            isSelf={isSelf}
                             columns={visibleColumns}
                             isSelected={selectedIds.has(task.id)}
                             dragDisabled={isSorted}
@@ -750,42 +974,45 @@ export function TasksTable() {
                             onEdit={handleEdit}
                             onDelete={() => handleDelete(task.id)}
                           />
-                        ))}
-                      </SortableContext>
-                    ) : (
-                      <TableRow>
-                        <TableCell
-                          colSpan={visibleColumns.length + 3}
-                          className="h-24 text-center"
-                        >
-                          {isPending ? (
-                            "Loading tasks…"
-                          ) : error ? (
-                            <span className="text-destructive">
-                              {error.message}
-                            </span>
-                          ) : (
-                            "No tasks yet."
-                          )}
-                        </TableCell>
-                      </TableRow>
-                    )}
-                  </TableBody>
-                </Table>
-              </DndContext>
-            </div>
+                        );
+                      })}
+                    </SortableContext>
+                  ) : (
+                    <TableRow>
+                      <TableCell
+                        colSpan={visibleColumns.length + 3}
+                        className="h-24 text-center"
+                      >
+                        {isPending ? (
+                          "Loading tasks…"
+                        ) : error ? (
+                          <span className="text-destructive">
+                            {error.message}
+                          </span>
+                        ) : (
+                          "No tasks yet."
+                        )}
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </DndContext>
           </div>
+        </div>
       </div>
 
-      <div className="shrink-0 text-sm text-muted-foreground px-5 lg:px-10">
+      <div className="shrink-0 px-5 text-sm text-muted-foreground lg:px-10">
         {selectedCount} of {tasks.length} row(s) selected.
       </div>
 
       <TaskDrawer
         task={viewedTask}
+        assignee={viewed.assignee}
+        isSelf={viewed.isSelf}
         open={drawerOpen}
         onOpenChange={setDrawerOpen}
       />
     </div>
-  )
+  );
 }
