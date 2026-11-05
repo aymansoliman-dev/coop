@@ -73,23 +73,23 @@ export const LowestPriorityIcon = createPriorityIcon("Lowest", [
 
 /* Convenience wrapper for your task priorities */
 
-export type TaskPriority = "Highest" | "High" | "Medium" | "Low" | "Lowest";
+export type TaskPriority = "highest" | "high" | "medium" | "low" | "lowest";
 
 const icons = {
-  Highest: HighestPriorityIcon,
-  High: HighPriorityIcon,
-  Medium: MediumPriorityIcon,
-  Low: LowPriorityIcon,
-  Lowest: LowestPriorityIcon,
+  highest: HighestPriorityIcon,
+  high: HighPriorityIcon,
+  medium: MediumPriorityIcon,
+  low: LowPriorityIcon,
+  lowest: LowestPriorityIcon,
 } satisfies Record<TaskPriority, React.ElementType>;
 
 /** Tailwind text colors, in case you want them colored like Jira */
 export const priorityColorClass: Record<TaskPriority, string> = {
-  Highest: "text-red-600",
-  High: "text-red-500",
-  Medium: "text-orange-500",
-  Low: "text-blue-500",
-  Lowest: "text-blue-400",
+  highest: "text-red-600",
+  high: "text-red-500",
+  medium: "text-orange-500",
+  low: "text-blue-500",
+  lowest: "text-blue-400",
 };
 
 /** "high", "HIGH" and "High" all resolve to "High". Returns undefined for anything else. */
