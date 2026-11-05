@@ -142,12 +142,13 @@ export async function fetchLoggedInUser() {
   }
 }
 
-export async function completeOnboarding() {
+export async function completeOnboarding(payload?: FormData) {
   const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/onboard`, {
     method: "PATCH",
     credentials: "include",
+    body: payload,
   });
   const data = await res.json();
-  if (!res.ok) throw new Error(data.message || "Failed to skip onboarding");
+  if (!res.ok) throw new Error(data.error || "Failed to complete onboarding");
   return data;
 }
