@@ -22,7 +22,7 @@ import { UserSkeleton } from "@/features/auth/components/ui/user-skeleton";
 import { useLogout } from "@/features/auth/hooks/use-logout";
 
 export function NavUser() {
-  const logout = useLogout();
+  const { mutate: logout } = useLogout();
 
   const { data: me, isPending } = useMe();
   if (isPending) return <UserSkeleton />;
