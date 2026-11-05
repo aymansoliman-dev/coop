@@ -7,7 +7,6 @@ import { useMe } from "@/features/auth/hooks/use-me";
 import { useRouter } from "next/navigation";
 import { Spinner } from "@/shared/components/ui/spinner";
 import { useEffect } from "react";
-import { type User } from "@/features/auth/types";
 // import { WorkspaceBall } from "@/shared/components/workspace-ball";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
