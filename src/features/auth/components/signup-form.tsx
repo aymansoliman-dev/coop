@@ -196,7 +196,7 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
                 type={passwordIsVisible ? "text" : "password"}
                 placeholder="8 characters min."
                 className={cn(
-                  "border-r z-10",
+                  "z-10",
                   errors.password &&
                     "border-destructive ring-2 ring-destructive/20",
                 )}
