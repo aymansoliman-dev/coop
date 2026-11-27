@@ -19,7 +19,7 @@ export function useLogin() {
       if (toastIdRef.current !== null) {
         toast.update(toastIdRef.current, {
           type: "error",
-          description: error.message || "Failed to log in. Please try again.",
+          description: error.message,
         });
       }
     },
