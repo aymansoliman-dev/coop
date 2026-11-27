@@ -10,6 +10,7 @@ export async function fetchProjectsList() {
     const response = await fetch(
       `${process.env.NEXT_PUBLIC_API_URL}/projects/list`,
       {
+        method: "GET",
         headers: {
           "Content-Type": "application/json",
         },
@@ -42,6 +43,7 @@ export async function fetchProjectById(projectId: string) {
     const response = await fetch(
       `${process.env.NEXT_PUBLIC_API_URL}/projects/${projectId}`,
       {
+        method: "GET",
         headers: {
           "Content-Type": "application/json",
         },

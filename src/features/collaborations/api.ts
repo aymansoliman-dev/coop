@@ -8,6 +8,7 @@ export async function fetchCollaborators(projectId: string) {
     const response = await fetch(
       `${process.env.NEXT_PUBLIC_API_URL}/projects/${projectId}/collaborators`,
       {
+        method: "GET",
         headers: {
           "Content-Type": "application/json",
         },

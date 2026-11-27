@@ -8,6 +8,7 @@ export async function fetchStackCatalog() {
     const response = await fetch(
       `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.json`,
       {
+        method: "GET",
         signal: controller.signal,
       },
     );
@@ -48,6 +49,7 @@ export async function fetchProjectStack(projectId: string) {
     const response = await fetch(
       `${process.env.NEXT_PUBLIC_API_URL}/projects/${projectId}/stack`,
       {
+        method: "GET",
         headers: {
           "Content-Type": "application/json",
         },

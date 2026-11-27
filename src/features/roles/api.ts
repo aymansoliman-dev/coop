@@ -9,6 +9,7 @@ export async function getRoles(): Promise<string[]> {
 
   try {
     const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/roles`, {
+      method: "GET",
       credentials: "include",
       signal: controller.signal,
     });

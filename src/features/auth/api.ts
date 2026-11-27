@@ -58,6 +58,9 @@ export function checkUsername(
       try {
         const response = await fetch(
           `${process.env.NEXT_PUBLIC_API_URL}/usernames/verify?username=${encodeURIComponent(username)}`,
+          {
+            method: "GET",
+          },
         );
         const data = await response.json();
 
@@ -101,7 +104,7 @@ export async function login({
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || "Login failed!");
+      throw new Error(data.error || "Failed to login! Please try again");
     }
 
     return data;
@@ -127,6 +130,7 @@ export async function fetchLoggedInUser() {
 
   try {
     const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/me`, {
+      method: "GET",
       credentials: "include",
     });
 
