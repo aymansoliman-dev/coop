@@ -23,7 +23,7 @@ export function NavProjects() {
   const [isOpen, setIsOpen] = useState(false);
   const { data: projectsList } = useProjectsList();
   const pathname = usePathname();
-  const currentProjectId = pathname.match(/^\/projects\/([^/]+)/)?.[1];
+  const currentProjectId = pathname.match(/^\/project\/([^/]+)/)?.[1];
 
   if (!projectsList) return null;
 
@@ -43,13 +43,13 @@ export function NavProjects() {
               render={
                 <SidebarMenuButton
                   tooltip="Projects"
-                  className={`h-12 p-0 gap-0`}
+                  className={`p-0 gap-0`}
                   data-active={isOpen}
                 >
                   <SidebarGroupLabel
                     className={`text-md font-light cursor-pointer flex-1 flex px-0 h-full grow ${isOpen ? "text-sidebar-accent-foreground" : "text-sidebar-foreground"}`}
                   >
-                    <div className="w-12 p-4">
+                    <div className="w-(--header-height) p-4">
                       <ProjectsIcon
                         className={
                           isOpen
@@ -71,21 +71,21 @@ export function NavProjects() {
 
           {projectsList.length > 0 && (
             <CollapsibleContent className="grow space-y-1 static transition-all data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down right-0 left-0 px-0">
-              <ScrollArea className="h-72 outline group-data-[collapsible=icon]:outline-none scroll-fade-b">
-                <ul>
+              <ScrollArea className="h-92 group-data-[collapsible=icon]:outline-none">
+                <ul className="empty:hidden">
                   {projectsList.map((project: Project) => (
                     <SidebarMenuButton
                       key={project.id}
                       tooltip={project.name}
-                      className="h-12 p-0 gap-0"
+                      className="p-0 gap-0 *:focus-visible:bg-sidebar-accent *:focus-visible:text-sidebar-accent-foreground"
                       isActive={project.id === currentProjectId}
                       render={
-                        <div className="project-link flex items-center justify-between w-full">
+                        <div className="flex items-center justify-between w-full">
                           <Link
-                            href={`/projects/${project.id}`}
+                            href={`/project/${project.id}`}
                             className="flex items-center grow h-full"
                           >
-                            <div className="w-12 p-4">
+                            <div className="w-(--header-height) p-4">
                               {project.logo ? (
                                 <Image
                                   src={project.logo}
@@ -103,7 +103,7 @@ export function NavProjects() {
                                 />
                               )}
                             </div>
-                            <span className="group-data-[collapsible=icon]:hidden h-full grow flex items-center">
+                            <span className="group-data-[collapsible=icon]:hidden h-full grow flex items-center text-sm">
                               {project.name}
                             </span>
                           </Link>

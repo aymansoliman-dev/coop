@@ -5,6 +5,7 @@ import { useProject } from "@/features/projects/hooks/use-project";
 import {
   Tabs,
   TabsContent,
+  TabsIndicator,
   TabsList,
   TabsTrigger,
 } from "@/shared/components/ui/tabs";
@@ -12,7 +13,7 @@ import ProjectOverview from "@/features/projects/components/project-overview";
 import ProjectSettings from "@/features/projects/components/project-settings";
 import { HomeIcon } from "@/assets/icons";
 import { EmptyPage } from "@/shared/components/empty-page";
-// import { getSelectionForeground } from "@/shared/lib/utils";
+import { getSelectionForeground } from "@/shared/lib/utils";
 import { BoltIcon } from "lucide-react";
 import { KBD } from "@/shared/components/kbd";
 import { useRef } from "react";
@@ -30,31 +31,28 @@ export default function Project() {
     );
   if (!project || !projectId) return null;
 
-  // const selectionForeground = getSelectionForeground(project.theme);
+  const selectionForeground = getSelectionForeground(project.theme);
 
   return (
     <div
-      className="relative h-full min-h-0 min-w-0 overflow-hidden selection:bg-(--project-theme) selection:text-(--project-selection-foreground)!"
+      className="relative h-full min-h-0 min-w-0 selection:bg-(--theme) selection:text-(--project-selection-foreground)!"
       style={
         {
-          "--project-theme": project.theme,
-          "--project-selection-foreground":
-            "oklch(from var(--project-theme) clamp(0, (0.7 - l) * 1000, 1) 0 0)",
+          "--theme": project.theme,
+          "--project-selection-foreground": selectionForeground,
         } as React.CSSProperties
       }
     >
       {project.is_owner ? (
-        <Tabs className="h-full min-h-0 w-full">
-          <TabsList className="z-30 fixed top-(--header-height) select-none">
-            <TabsTrigger value="overview" style={{ borderTop: "none" }}>
+        <Tabs className="h-full min-h-0 w-full block">
+          <TabsList className="select-none *:border-none">
+            <TabsIndicator />
+
+            <TabsTrigger value="overview">
               <HomeIcon />
               Overview
             </TabsTrigger>
-            <TabsTrigger
-              value="settings"
-              style={{ borderTop: "none" }}
-              ref={settingsTabRef}
-            >
+            <TabsTrigger value="settings" ref={settingsTabRef}>
               <BoltIcon />
               Settings
               <KBD
@@ -64,14 +62,22 @@ export default function Project() {
                 Ctrl + Shift + ,
               </KBD>
             </TabsTrigger>
-            {/* <TabsTrigger value="analytics">Analytics</TabsTrigger> */}
+            {/*<TabsTrigger value="analytics">Analytics</TabsTrigger>*/}
           </TabsList>
 
-          <TabsContent value="overview">
-            <ProjectOverview className="mt-5" />
+          <TabsContent
+            value="overview"
+            key="overview"
+            className="min-h-0 animate-in fade-in-0 duration-200 data-[activation-direction=right]:slide-in-from-right-3 data-[activation-direction=left]:slide-in-from-left-3 motion-reduce:animate-none"
+          >
+            <ProjectOverview />
           </TabsContent>
 
-          <TabsContent value="settings" className="min-h-0 overflow-hidden">
+          <TabsContent
+            value="settings"
+            key="settings"
+            className="min-h-0 animate-in fade-in-0 duration-200 data-[activation-direction=right]:slide-in-from-right-3 data-[activation-direction=left]:slide-in-from-left-3 motion-reduce:animate-none"
+          >
             <ProjectSettings />
           </TabsContent>
         </Tabs>
