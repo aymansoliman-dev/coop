@@ -99,7 +99,7 @@ export default function OnboardingPage() {
           }}
         >
           <div className="flex flex-col gap-4 lg:flex-row">
-            <div className="flex w-68 shrink-0 flex-col border sm:w-160 sm:flex-row overflow-hidden">
+            <div className="flex w-68 shrink-0 flex-col border sm:w-160 sm:flex-row">
               <FileInput
                 name="avatar"
                 className="h-68! w-68! border-b sm:border-r sm:border-b-0 **:data-[slot=file-upload-dropzone]:border-none"
