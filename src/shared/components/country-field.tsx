@@ -4,6 +4,7 @@ import { useEffect, useMemo } from "react";
 import { useController, useFormContext } from "react-hook-form";
 import { getData } from "country-list";
 import "flag-icons/css/flag-icons.min.css";
+import { CountryFlag } from "@/shared/components/ui/country-flag";
 import {
   Combobox,
   ComboboxContent,
@@ -23,22 +24,6 @@ type Country = { code: string; name: string };
 
 // Tailwind classes go on the wrapper. The flag-icons CSS is unlayered and
 // would override them on the .fi element, so that one is sized inline.
-function CountryFlag({
-  code,
-  className = "",
-}: {
-  code: string;
-  className?: string;
-}) {
-  return (
-    <span aria-hidden className={`inline-flex shrink-0 ${className}`}>
-      <span
-        className={`fi fi-${code.toLowerCase()}`}
-        style={{ display: "block", width: 20, height: 15, lineHeight: 1 }}
-      />
-    </span>
-  );
-}
 
 /* -------------------------------------------------------------------------- */
 /* Default country detection                                                  */
@@ -78,6 +63,9 @@ async function countryFromGeolocation(): Promise<string | null> {
   const { coords } = await getPosition();
   const res = await fetch(
     `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${coords.latitude}&longitude=${coords.longitude}&localityLanguage=en`,
+    {
+      method: "GET",
+    }
   );
   if (!res.ok) return null;
   const data = (await res.json()) as { countryCode?: string };
