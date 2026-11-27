@@ -1,4 +1,4 @@
-import { type Task } from "./types";
+import { type NewTask } from "./types";
 
 export async function fetchTasks(projectId: string) {
   const controller = new AbortController();
@@ -10,6 +10,7 @@ export async function fetchTasks(projectId: string) {
     const response = await fetch(
       `${process.env.NEXT_PUBLIC_API_URL}/projects/${projectId}/tasks`,
       {
+        method: "GET",
         headers: {
           "Content-Type": "application/json",
         },
@@ -34,7 +35,7 @@ export async function fetchTasks(projectId: string) {
 
 export async function addNewTask(
   projectId: string,
-  newTaskData: Omit<Task, "id" | "created_at" | "status">,
+  newTaskData: NewTask,
 ) {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => {

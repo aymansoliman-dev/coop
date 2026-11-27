@@ -11,3 +11,5 @@ export type Task = {
   stack: StackItem[] | [];
   assignee: string | null;
 };
+
+export type NewTask = Omit<Task, "id" | "created_at" | "status">
