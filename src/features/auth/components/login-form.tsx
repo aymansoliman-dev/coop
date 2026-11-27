@@ -60,6 +60,7 @@ export function LoginForm({ className, ...props }: ComponentProps<"div">) {
               placeholder="m@example.com"
               className="border-none"
               disabled={isPending}
+              autoComplete="email"
               required
             />
           </Field>
@@ -76,8 +77,9 @@ export function LoginForm({ className, ...props }: ComponentProps<"div">) {
                 name="password"
                 type={passwordIsVisible ? "text" : "password"}
                 placeholder="password"
-                className="border-r z-10"
+                className="border-none z-10"
                 disabled={isPending}
+                autoComplete="password"
                 required
               />
               <Button
