@@ -33,10 +33,7 @@ export async function fetchTasks(projectId: string) {
   }
 }
 
-export async function addNewTask(
-  projectId: string,
-  newTaskData: NewTask,
-) {
+export async function addNewTask(projectId: string, newTaskData: NewTask) {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => {
     controller.abort();

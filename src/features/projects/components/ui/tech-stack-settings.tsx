@@ -108,7 +108,7 @@ export default function TechStackSettings() {
       <CardHeader className="text-xl font-bold pt-0 pb-0.5! flex items-center gap-2 justify-between">
         Tech Stack
       </CardHeader>
-      <CardDescription className="px-(--card-spacing) py-0!">
+      <CardDescription className="px-(--card-spacing) py-0! text-xs">
         Manage the technologies used in this project.
       </CardDescription>
       <CardContent>
@@ -137,12 +137,12 @@ export default function TechStackSettings() {
                     {(items) => (
                       <>
                         {items.map((item: StackCatalogItem) => (
-                          <ComboboxChip key={item.name} className={`h-full`}>
+                          <ComboboxChip key={item.name} className={`h-full inline-flex items-center`}>
                             <Image
                               src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${item.name}/${item.name}-original.svg`}
                               alt=""
-                              width={20}
-                              height={20}
+                              width={16}
+                              height={16}
                               loading="lazy"
                               unoptimized
                             />

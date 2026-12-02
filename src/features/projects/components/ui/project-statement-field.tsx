@@ -10,7 +10,7 @@ export function ProjectStatementField () {
 
   return (
     <Field className="min-h-0 border grow gap-0">
-      <Label htmlFor="statement" className="h-10 bg-card px-2 border-b text-muted-foreground">Statement</Label>
+      <Label htmlFor="statement" className="bg-card px-2 border-b text-muted-foreground">Statement</Label>
       <Textarea id="statement" placeholder="Project Statement" className="h-full min-h-0 resize-none overflow-y-auto border-none" {...register("statement")} />
     </Field>
   )

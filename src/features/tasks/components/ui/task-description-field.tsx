@@ -10,7 +10,7 @@ export function TaskDescriptionField() {
     <Field className="relative border">
       <Label
         htmlFor="description"
-        className="absolute h-10 w-24! border-r border-b bg-card px-2 text-muted-foreground"
+        className="absolute w-24! border-r border-b bg-card px-2 text-muted-foreground"
       >
         Description
       </Label>

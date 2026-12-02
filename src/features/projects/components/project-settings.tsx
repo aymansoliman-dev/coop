@@ -27,13 +27,13 @@ export default function ProjectSettings() {
   );
 
   return (
-    <div className="grid h-full min-h-0 min-w-0 grid-rows-[auto_minmax(0,1fr)] overflow-hidden bg-background mt-4">
-      <div className="min-h-0 bg-background py-8 border-b px-4 lg:px-6">
+    <div className="grid h-full min-h-0 min-w-0 grid-rows-[auto_minmax(0,1fr)] bg-background">
+      <div className="min-h-0 border-b px-4 py-8 lg:px-6">
         <div className="flex items-center gap-2">
           <h3 className="text-2xl font-bold">Project Settings</h3>
           <BoltIcon />
         </div>
-        <p className="text-muted-foreground">
+        <p className="text-muted-foreground text-sm">
           Manage how this project looks, who can work on it, and what it is
           built with.
         </p>
@@ -42,43 +42,43 @@ export default function ProjectSettings() {
       <ScrollSpy
         offset={28}
         scrollContainer={scrollContainer}
-        className="w-full grid min-h-0 min-w-0 md:grid-cols-[11rem_minmax(0,1fr)] grid-rows-[auto_1fr] md:grid-rows-none overflow-hidden"
+        className="grid h-full min-h-0 w-full min-w-0 grid-rows-[auto_minmax(0,1fr)] md:grid-cols-[11rem_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]"
       >
-        <ScrollSpyNav className="border-r flex h-fit md:h-auto min-h-0 shrink flex-row md:flex-col overflow-hidden gap-0 border-b md:border-b-0">
+        <ScrollSpyNav className="flex min-h-0 flex-row gap-0 border-b md:h-full md:flex-col md:overflow-y-auto md:border-b-0 md:border-r">
           {navigationItems.map(({ href, label }) => (
             <ScrollSpyLink
               key={href}
               value={href}
-              className="p-3 rounded-none grow text-center md:text-left md:grow-0"
+              className="py-3 px-4 rounded-none grow text-center md:text-left md:grow-0"
             >
               {label}
             </ScrollSpyLink>
           ))}
         </ScrollSpyNav>
+
         <ScrollSpyViewport
           ref={setScrollContainer}
-          className="overflow-y-auto p-4 pb-7 scroll-fade-y scrollbar-gutter-stable gap-6"
+          className="min-h-0 space-y-4 overflow-y-auto p-4 scroll-fade-y scrollbar-gutter-stable"
         >
           <ScrollSpySection value="general">
             <GeneralSettings />
           </ScrollSpySection>
-          
+
           <ScrollSpySection value="tech-stack">
             <TechStackSettings />
           </ScrollSpySection>
-          
+
           <ScrollSpySection value="project-collaborators">
             <CollaboratorsSettings />
           </ScrollSpySection>
-          
+
           <ScrollSpySection value="assets">
             <AssetsSettings />
           </ScrollSpySection>
-          
+
           <ScrollSpySection value="danger-zone">
             <DangerZoneSettings />
           </ScrollSpySection>
-          
         </ScrollSpyViewport>
       </ScrollSpy>
     </div>

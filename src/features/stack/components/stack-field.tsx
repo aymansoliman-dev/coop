@@ -55,7 +55,7 @@ export function StackField() {
 
   return (
     <Field className="gap-0">
-      <Label className="h-10 border-b px-2 text-muted-foreground">Stack</Label>
+      <Label className="border-b px-2 text-muted-foreground">Stack</Label>
 
       <Controller
         name="stack"

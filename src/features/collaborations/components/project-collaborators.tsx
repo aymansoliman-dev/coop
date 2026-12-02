@@ -14,6 +14,7 @@ import {
 import { Collaborator } from "@/features/collaborations/types";
 import Link from "next/link";
 import { RoleIcon } from "@/assets/icons/role-icon";
+import { CountryPreview } from "@/shared/components/ui/country-flag";
 
 export function ProjectCollaborators() {
   const { data: collaborators = [] } = useProjectCollaborators();
@@ -52,8 +53,9 @@ export function ProjectCollaborators() {
                 </AvatarFallback>
               </Avatar>
               <div className="p-2 flex flex-col gap-1">
-                <div className="flex gap-2 items-baseline">
+                <div className="flex gap-2 items-center">
                   <h4 className="m-0">{collaborator.name}</h4>
+                  <CountryPreview name={collaborator.country} exact />
                   <RoleIcon role={collaborator.project_role} size={16} />
                 </div>
                 <span className="text-muted-foreground text-sm">

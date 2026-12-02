@@ -24,7 +24,7 @@ import {
 import { useAddTask } from "@/features/tasks/hooks/use-add-task";
 import { KBD } from "@/shared/components/kbd";
 import { useParams } from "next/navigation";
-import { Task } from "../types";
+import type { NewTask } from "@/features/tasks/types";
 
 type TaskFormValues = {
   title: string;
@@ -65,11 +65,11 @@ export function AddTaskForm() {
   const { handleSubmit, reset } = form;
 
   const onSubmit: SubmitHandler<TaskFormValues> = (values) => {
-    const newTaskData: Omit<Task, "id" | "created_at" | "status"> = {
+    const newTaskData: NewTask = {
       title: values.title.trim(),
       description: values.description,
-      priority: values.priority.toLowerCase() as Task["priority"],
-      stack: toStack(values.stack) as Task["stack"],
+      priority: values.priority.toLowerCase() as NewTask["priority"],
+      stack: toStack(values.stack) as NewTask["stack"],
       assignee: values.assignee || null,
       due_date: values.due_date || null,
     };
@@ -98,7 +98,7 @@ export function AddTaskForm() {
             <PlusIcon />
             <span className="hidden sm:inline">Add Task</span>
             <KBD
-              className="ml-2 hidden h-auto bg-primary-foreground/20 text-primary-foreground sm:inline"
+              className="ml-2 hidden md:flex h-auto bg-primary-foreground/20 text-primary-foreground"
               action={() => setOpen(true)}
               enabled={!!projectId}
             >
@@ -117,7 +117,7 @@ export function AddTaskForm() {
           <FormProvider {...form}>
             <form
               onSubmit={handleSubmit(onSubmit)}
-              className="flex h-full flex-col gap-4 p-4"
+              className="flex h-full flex-col gap-3 p-4"
             >
               <TaskTitleField />
               <TaskDescriptionField />
@@ -135,6 +135,7 @@ export function AddTaskForm() {
                       type="button"
                       variant="outline"
                       onClick={() => reset()}
+                      className="border"
                     />
                   }
                 >

@@ -10,6 +10,7 @@ import { ConsoleLogo } from "@/shared/components/console-logo";
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ const roobert = localFont({
   variable: "--font-roobert",
   weight: "100 900",
   style: "normal",
+  preload: false,
 });
 
 const ppNeueMontreal = localFont({
@@ -49,6 +51,7 @@ const ppNeueMontreal = localFont({
   ],
   variable: "--font-pp-neue-montreal",
   style: "normal",
+  preload: false,
 });
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -56,6 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${roobert.variable} ${ppNeueMontreal.variable} ${geistMono.variable}`}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <body className="antialiased">

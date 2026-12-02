@@ -3,7 +3,7 @@ import { addNewTask } from "@/features/tasks/api";
 import { useRef } from "react";
 import { toast } from "@/shared/components/ui/toast";
 import { useParams } from "next/navigation";
-import { type Task } from "@/features/tasks/types";
+import { type NewTask } from "@/features/tasks/types";
 
 export function useAddTask() {
   const toastIdRef = useRef<string | null>(null);
@@ -16,7 +16,7 @@ export function useAddTask() {
       newTaskData,
     }: {
       projectId: string;
-      newTaskData: Omit<Task, "id" | "created_at" | "status">;
+      newTaskData: NewTask;
     }) => addNewTask(projectId, newTaskData),
     onMutate: () => {
       toastIdRef.current = toast.add({

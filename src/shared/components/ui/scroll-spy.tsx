@@ -423,7 +423,7 @@ function ScrollSpyViewport(props: ScrollSpyViewportProps) {
     props: mergeProps<"div">(
       {
         dir,
-        className: cn("flex flex-1 flex-col gap-8", className),
+        className: cn("flex flex-1 flex-col", className),
       },
       viewportProps,
     ),

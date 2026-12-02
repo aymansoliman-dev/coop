@@ -5,7 +5,7 @@ export default function CollaboratorsSettings() {
     return (
         <Card id="project-collaborators" className="rounded-none">
             <CardHeader className="text-2xl font-bold">Collaborators</CardHeader>
-            <CardDescription className="px-(--card-spacing)">Manage who can work on this project.</CardDescription>
+            <CardDescription className="px-(--card-spacing) text-xs">Manage who can work on this project.</CardDescription>
             <CardContent>
                 <p>Collaborators can view and edit this project.</p>
             </CardContent>

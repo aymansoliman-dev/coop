@@ -99,7 +99,7 @@ export function TaskDueDateField() {
       <Field className="flex-row gap-0 border">
         <Label
           htmlFor="due_date"
-          className="h-10 w-24! border-r px-2 text-muted-foreground"
+          className="w-24! border-r px-2 text-muted-foreground"
         >
           Due Date
         </Label>
@@ -164,7 +164,7 @@ export function TaskDueDateField() {
               />
 
               <PopoverContent
-                className="w-auto overflow-hidden p-0"
+                className="w-auto p-0"
                 align="end"
                 sideOffset={8}
               >

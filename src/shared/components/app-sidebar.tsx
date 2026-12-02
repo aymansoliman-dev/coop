@@ -3,7 +3,7 @@
 import * as React from "react";
 
 import { NavMain } from "@/shared/components/nav-main";
-import { NavProjects } from "@/shared/components/nav-projects";
+import { Documents } from "@/shared/components/documents";
 import { NavSecondary } from "@/shared/components/nav-secondary";
 import {
   Sidebar,
@@ -12,136 +12,38 @@ import {
   SidebarHeader,
   SidebarMenuButton,
 } from "@/shared/components/ui/sidebar";
-import {
-  CameraIcon,
-  FileTextIcon,
-  DatabaseIcon,
-  FileChartColumnIcon,
-  FileIcon,
-} from "lucide-react";
 import { LogoutIcon } from "@/assets/icons";
-import { LayoutDashboardIcon } from "@/assets/icons";
 import Image from "next/image";
+import coop from "../../../public/coop.svg";
 import { NewProjectForm } from "@/features/projects/components/new-project-form";
 import { useLogout } from "@/features/auth/hooks/use-logout";
 
-const data = {
-  navMain: [
-    {
-      title: "Dashboard",
-      url: "/dashboard",
-      icon: <LayoutDashboardIcon />,
-    },
-    // {
-    //   title: "Projects",
-    //   url: "/projects",
-    //   icon: (
-    //     <FolderIcon
-    //     />
-    //   ),
-    // },
-    // {
-    //   title: "Team",
-    //   url: "/team",
-    //   icon: (
-    //     <UsersIcon
-    //     />
-    //   ),
-    // },
-  ],
-  navClouds: [
-    {
-      title: "Capture",
-      icon: <CameraIcon />,
-      isActive: true,
-      url: "#",
-      items: [
-        {
-          title: "Active Proposals",
-          url: "#",
-        },
-        {
-          title: "Archived",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Proposal",
-      icon: <FileTextIcon />,
-      url: "#",
-      items: [
-        {
-          title: "Active Proposals",
-          url: "#",
-        },
-        {
-          title: "Archived",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Prompts",
-      icon: <FileTextIcon />,
-      url: "#",
-      items: [
-        {
-          title: "Active Proposals",
-          url: "#",
-        },
-        {
-          title: "Archived",
-          url: "#",
-        },
-      ],
-    },
-  ],
-  documents: [
-    {
-      name: "Data Library",
-      url: "#",
-      icon: <DatabaseIcon />,
-    },
-    {
-      name: "Reports",
-      url: "#",
-      icon: <FileChartColumnIcon />,
-    },
-    {
-      name: "Word Assistant",
-      url: "#",
-      icon: <FileIcon />,
-    },
-  ],
-};
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { mutate: logout } = useLogout();
 
   return (
-    <Sidebar className="select-none" collapsible="offcanvas" {...props}>
-      <SidebarHeader className="flex-row items-center gap-4 border-b h-12 md:h-(--header-height) px-4">
-        {/*<CommandIcon className="size-5!" />*/}
+    // add collapsible to settings
+    <Sidebar className="select-none" collapsible="icon" {...props}>
+      <SidebarHeader className="flex-row items-center gap-4 border-b h-12 px-4 overflow-hidden">
+        {/*<CommandIcon className="size-5!"*/}
         <Image
-          src="https://res.cloudinary.com/dxlofja7z/image/upload/v1789662878/coop_dhxvx8.svg"
-          width={20}
-          height={20}
+          src={coop}
+          width={80}
+          height={80}
           alt="coop logo"
           loading="eager"
         />
-        <span className="group-data-[collapsible=icon]:hidden">coop</span>
       </SidebarHeader>
-
       <SidebarContent>
         <NavMain />
-        <NavProjects />
-        <NavSecondary className="mt-auto" />
+        <Documents />
+        <NewProjectForm />
+        <NavSecondary />
       </SidebarContent>
 
       <SidebarFooter className="gap-0">
-        <NewProjectForm />
         <SidebarMenuButton
-          className="h-12 p-0 gap-0"
+          className="p-0 gap-0"
           tooltip="Logout"
           onClick={() => logout()}
         >

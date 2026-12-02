@@ -1,5 +1,9 @@
 "use client";
 
+import { useMemo } from "react";
+import "flag-icons/css/flag-icons.min.css";
+import { COUNTRIES, findExact, findMatch } from "@/shared/lib/countries";
+
 export function CountryFlag({
   code,
   className = "",
@@ -17,53 +21,31 @@ export function CountryFlag({
   );
 }
 
-import { getData } from "country-list";
-import "flag-icons/css/flag-icons.min.css";
+export function CountryPreview({
+  name,
+  exact = false,
+  showName = false,
+  fallback = null,
+  className = "",
+}: {
+  name: string | null | undefined;
+  /** true: only an exact name matches (for stored values). false: fuzzy (for typing). */
+  exact?: boolean;
+  showName?: boolean;
+  fallback?: React.ReactNode;
+  className?: string;
+}) {
+  const match = useMemo(() => {
+    if (!name) return null;
+    return exact ? findExact(name) : findMatch(COUNTRIES, name);
+  }, [name, exact]);
 
-type Country = { code: string; name: string };
-
-/* -------------------------------------------------------------------------- */
-/* Flag                                                                       */
-/* -------------------------------------------------------------------------- */
-
-// Tailwind classes go on the wrapper. The flag-icons CSS is unlayered and
-// would override them on the .fi element, so that one is sized inline.
-
-/* -------------------------------------------------------------------------- */
-/* Default country detection                                                  */
-/* -------------------------------------------------------------------------- */
-
-
-function getPosition(): Promise<GeolocationPosition> {
-  return new Promise((resolve, reject) => {
-    if (!("geolocation" in navigator)) {
-      reject(new Error("Geolocation not supported"));
-      return;
-    }
-    navigator.geolocation.getCurrentPosition(resolve, reject, {
-      timeout: 8000,
-      maximumAge: 24 * 60 * 60 * 1000,
-    });
-  });
-}
-
-/* -------------------------------------------------------------------------- */
-/* Field                                                                      */
-/* -------------------------------------------------------------------------- */
-
-// Best match for what's typed: exact name, then starts-with, then contains
-function findMatch(countries: Country[], query: string): Country | null {
-  const q = query.trim().toLowerCase();
-  if (!q) return null;
+  if (!match) return <>{fallback}</>;
 
   return (
-    countries.find((c) => c.name.toLowerCase() === q) ??
-    countries.find((c) => c.name.toLowerCase().startsWith(q)) ??
-    countries.find((c) => c.name.toLowerCase().includes(q)) ??
-    null
+    <span className={`inline-flex items-center gap-2 ${className}`}>
+      <CountryFlag code={match.code} />
+      {showName && <span>{match.name}</span>}
+    </span>
   );
 }
-
-
-
-// TODO: Make a Complete component that takes the country code/name and preview it

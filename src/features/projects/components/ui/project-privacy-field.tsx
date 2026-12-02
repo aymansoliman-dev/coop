@@ -9,7 +9,7 @@ export function ProjectPrivacyField() {
   const { control } = useFormContext<ProjectFormValues>()
 
   return (
-    <Field className="flex-row gap-0 border h-10">
+    <Field className="flex-row gap-0 border">
       <Label htmlFor="privacy" className="w-20! px-2 border-r text-muted-foreground">Privacy</Label>
       <Controller
         name="privacy"

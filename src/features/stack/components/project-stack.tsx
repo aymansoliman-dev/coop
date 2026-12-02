@@ -16,8 +16,8 @@ export function ProjectStack() {
           <Image
             src={getDeviconUrl(s.name)}
             alt={s.name}
-            width={24}
-            height={24}
+            width={20}
+            height={20}
             loading="lazy"
             unoptimized
           />

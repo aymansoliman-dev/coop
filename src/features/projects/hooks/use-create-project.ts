@@ -39,7 +39,7 @@ export function useCreateProject() {
           description: "Project created!",
         });
       }
-      router.push("/projects/" + newProject.id);
+      router.push("/project/" + newProject.id);
     },
     onError: (error: Error) => {
       if (toastIdRef.current !== null) {

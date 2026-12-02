@@ -46,7 +46,7 @@ export function FileInput({
             accept="image/jpeg,image/jpg,image/png,image/avif,image/svg+xml,image/gif"
             className={cn(
               className,
-              "hover:grayscale-100! transition-all duration-500",
+              "hover:grayscale! transition-all duration-500",
             )}
             value={files}
             onValueChange={setFiles}

@@ -1,6 +1,6 @@
-import type { ProjectUpdate } from "@/features/projects/types";
+import type { ProjectUpdate, Project } from "@/features/projects/types";
 
-export async function fetchProjectsList() {
+export async function fetchProjects() {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => {
     controller.abort();
@@ -8,12 +8,9 @@ export async function fetchProjectsList() {
 
   try {
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/projects/list`,
+      `${process.env.NEXT_PUBLIC_API_URL}/projects`,
       {
         method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-        },
         credentials: "include",
         signal: controller.signal,
       },
@@ -23,17 +20,24 @@ export async function fetchProjectsList() {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || "Failed to fetch projects!");
+      throw new Error(
+        data?.message || data?.error || "Failed to fetch projects!",
+      );
     }
 
-    return data;
+    if (!Array.isArray(data)) {
+      console.error("GET /projects returned a non-array:", data);
+      throw new Error("Unexpected response from /projects");
+    }
+
+    return data as Project[];
   } catch (err) {
     clearTimeout(timeoutId);
     throw err;
   }
 }
 
-export async function fetchProjectById(projectId: string) {
+export async function fetchProject(projectId: string) {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => {
     controller.abort();

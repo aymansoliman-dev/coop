@@ -12,10 +12,14 @@ export default function ProjectOverview({ className }: { className?: string }) {
 
   return (
     <div className={cn(className, "flex flex-col h-full")}>
-      <div className="relative z-20 flex items-center gap-4 py-8 px-4 lg:px-8">
-        <div className="w-24 aspect-square overflow-hidden rounded-2xl select-none">
+      <div className="relative z-20 flex items-center gap-4 pt-6 pb-8 px-4 lg:px-8">
+        <div className="w-24 aspect-square select-none">
           {isPending ? (
-            <BoxIconSkeleton size="full" className="text-muted-foreground/30" />
+            <BoxIconSkeleton
+              size="full"
+              className="text-muted-foreground/30"
+              strokeWidth={1}
+            />
           ) : project.logo ? (
             <Image
               quality={100}
@@ -27,18 +31,34 @@ export default function ProjectOverview({ className }: { className?: string }) {
               unoptimized
             />
           ) : (
-            <BoxIcon color={project.theme} fill={project.theme} size="full" />
+            <BoxIcon
+              color={project.theme}
+              fill={project.theme}
+              size="full"
+              strokeWidth={1}
+              className="stroke-foreground"
+            />
           )}
         </div>
         <div className="flex flex-col gap-4">
-          <h2 className="text-5xl font-bold">{project.name}</h2>
+          <h2 className="text-[min(9vmin,2.5rem)] font-bold">{project.name}</h2>
           <ProjectStack />
         </div>
       </div>
-      <div className="flex border mx-4 lg:mx-8">
-        <ProjectStatement statement={project.statement} />
+      <div className="flex border mx-4 lg:mx-8 empty:hidden">
+        {(project.is_collaborator || project.is_owner) && (
+          <ProjectStatement statement={project.statement} />
+        )}
         <ProjectCollaborators />
       </div>
+      {!(project.is_collaborator || project.is_owner) && project.statement && (
+        <div className="mx-4 lg:mx-8 mt-4 ">
+          <h4 className="text-xl">Project Statement</h4>
+          <p className="text-sm mt-2 text-muted-foreground">
+            {project.statement}
+          </p>
+        </div>
+      )}
       {(project.is_collaborator || project.is_owner) && <TasksTable />}
     </div>
   );

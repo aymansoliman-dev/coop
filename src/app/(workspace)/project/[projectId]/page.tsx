@@ -1,6 +1,8 @@
 "use client";
 
+import { useRef, useState } from "react";
 import { useParams } from "next/navigation";
+import { BoltIcon } from "lucide-react";
 import { useProject } from "@/features/projects/hooks/use-project";
 import {
   Tabs,
@@ -14,18 +16,18 @@ import ProjectSettings from "@/features/projects/components/project-settings";
 import { HomeIcon } from "@/assets/icons";
 import { EmptyPage } from "@/shared/components/empty-page";
 import { getSelectionForeground } from "@/shared/lib/utils";
-import { BoltIcon } from "lucide-react";
 import { KBD } from "@/shared/components/kbd";
-import { useRef } from "react";
 
 export default function Project() {
   const { projectId } = useParams();
-  const { data: project = {}, isError } = useProject();
+  const { data: project, isPending, isError } = useProject();
+  const [tab, setTab] = useState("overview");
   const settingsTabRef = useRef<HTMLButtonElement>(null);
 
-  if (isError)
+  if (isPending) return null;
+  if (isError && !project)
     return (
-      <div className="w-full h-full flex justify-center items-center">
+      <div className="flex h-full w-full items-center justify-center">
         <EmptyPage />
       </div>
     );
@@ -44,10 +46,13 @@ export default function Project() {
       }
     >
       {project.is_owner ? (
-        <Tabs className="h-full min-h-0 w-full block">
+        <Tabs
+          value={tab}
+          onValueChange={setTab}
+          className="grid h-full min-h-0 w-full grid-rows-[auto_minmax(0,1fr)]"
+        >
           <TabsList className="select-none *:border-none">
             <TabsIndicator />
-
             <TabsTrigger value="overview">
               <HomeIcon />
               Overview
@@ -58,25 +63,23 @@ export default function Project() {
               <KBD
                 action={() => settingsTabRef.current?.click()}
                 enabled={!!projectId}
+                className="hidden md:flex"
               >
                 Ctrl + Shift + ,
               </KBD>
             </TabsTrigger>
-            {/*<TabsTrigger value="analytics">Analytics</TabsTrigger>*/}
           </TabsList>
 
           <TabsContent
             value="overview"
-            key="overview"
-            className="min-h-0 animate-in fade-in-0 duration-200 data-[activation-direction=right]:slide-in-from-right-3 data-[activation-direction=left]:slide-in-from-left-3 motion-reduce:animate-none"
+            className="min-h-0 overflow-y-auto animate-in fade-in-0 duration-200 data-[activation-direction=right]:slide-in-from-right-3 data-[activation-direction=left]:slide-in-from-left-3 motion-reduce:animate-none"
           >
             <ProjectOverview />
           </TabsContent>
 
           <TabsContent
             value="settings"
-            key="settings"
-            className="min-h-0 animate-in fade-in-0 duration-200 data-[activation-direction=right]:slide-in-from-right-3 data-[activation-direction=left]:slide-in-from-left-3 motion-reduce:animate-none"
+            className="min-h-0 overflow-hidden animate-in fade-in-0 duration-200 data-[activation-direction=right]:slide-in-from-right-3 data-[activation-direction=left]:slide-in-from-left-3 motion-reduce:animate-none"
           >
             <ProjectSettings />
           </TabsContent>

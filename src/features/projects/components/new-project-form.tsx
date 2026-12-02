@@ -71,18 +71,18 @@ export function NewProjectForm() {
           <SidebarMenuButton
             ref={drawerTriggerRef}
             variant="default"
-            className="w-full h-12 p-0 gap-0 flex items-center bg-primary text-primary-foreground"
+            className="w-full p-0 gap-0 flex items-center bg-primary text-primary-foreground mt-auto"
             aria-label="Create new project"
             tooltip="Create new project"
           >
-            <div className="w-12 p-4">
+            <div className="w-(--header-height) p-4">
               <PlusSquareIcon />
             </div>
             <span className="group-data-[collapsible=icon]:hidden whitespace-nowrap">
               New Project
             </span>
             <KBD
-              className="ml-auto mr-4 bg-primary-foreground/20 text-primary-foreground"
+              className="group-data-[collapsible=icon]:hidden hidden md:flex ml-auto mr-4 bg-primary-foreground/20 text-primary-foreground"
               action={() => drawerTriggerRef.current?.click()}
             >
               Alt + Shift + N
@@ -114,21 +114,22 @@ export function NewProjectForm() {
                 </p>
               </div>
 
-              <DrawerFooter className="flex-row *:grow">
+              <DrawerFooter className="flex-row-reverse *:grow">
+                <Button type="submit" disabled={isPending}>
+                  Create project
+                </Button>
                 <DrawerClose
                   render={
                     <Button
                       ref={drawerCloseRef}
                       variant="outline"
                       onClick={() => form.reset()}
+                      className="border"
                     />
                   }
                 >
                   Discard
                 </DrawerClose>
-                <Button type="submit" disabled={isPending}>
-                  Create project
-                </Button>
               </DrawerFooter>
             </form>
           </FormProvider>

@@ -1,6 +1,6 @@
-import React from 'react';
+import React from "react";
 
-export interface ProjectsIconProps extends React.ComponentPropsWithoutRef<'svg'> {
+export interface ProjectsIconProps extends React.ComponentPropsWithoutRef<"svg"> {
   /** The size of the icon in pixels, or "full" to fill the parent. Defaults to 16. */
   size?: number | string;
   /** The color used for the hexagon stroke outlines. Defaults to 'currentColor'. */
@@ -21,15 +21,15 @@ export const ProjectsIcon = React.forwardRef<SVGSVGElement, ProjectsIconProps>(
   (
     {
       size = 16,
-      strokeColor = 'currentColor',
-      strokeWidth = 1.2,
-      className = '',
+      strokeColor = "currentColor",
+      strokeWidth = 1.5,
+      className = "",
       style,
       ...props
     },
-    ref
+    ref,
   ) => {
-    const dimension = size === 'full' ? '100%' : size;
+    const dimension = size === "full" ? "100%" : size;
 
     return (
       <svg
@@ -44,7 +44,7 @@ export const ProjectsIcon = React.forwardRef<SVGSVGElement, ProjectsIconProps>(
         strokeLinejoin="round"
         aria-hidden="true"
         className={`lucide-custom-projects ${className}`}
-        style={{ display: 'inline-block', verticalAlign: 'middle', ...style }}
+        style={{ display: "inline-block", verticalAlign: "middle", ...style }}
         {...props}
       >
         {/* Hexagon 1 (Top) */}
@@ -57,8 +57,8 @@ export const ProjectsIcon = React.forwardRef<SVGSVGElement, ProjectsIconProps>(
         <path d="M3.97 7.99 L7 9.74 V13.24 L3.97 14.99 L0.94 13.24 V9.74 Z" />
       </svg>
     );
-  }
+  },
 );
 
-ProjectsIcon.displayName = 'ProjectsIcon';
+ProjectsIcon.displayName = "ProjectsIcon";
 export default ProjectsIcon;

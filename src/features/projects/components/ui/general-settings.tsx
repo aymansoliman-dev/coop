@@ -113,7 +113,7 @@ export default function GeneralSettings() {
                     {field.value ? "Private" : "Public"}
                   </TooltipContent>
                 </Tooltip>
-                <Label htmlFor="private">
+                <Label htmlFor="private" className="h-fit!">
                   {field.value ? (
                     <LockIcon size={20} />
                   ) : (
@@ -125,7 +125,7 @@ export default function GeneralSettings() {
           />
         </Field>
       </CardHeader>
-      <CardDescription className="px-(--card-spacing) py-0!">
+      <CardDescription className="px-(--card-spacing) py-0! text-xs">
         Shown on the project header and in the sidebar.
       </CardDescription>
       <CardContent>
@@ -139,7 +139,7 @@ export default function GeneralSettings() {
               <Field className="flex-row gap-0 border">
                 <Label
                   htmlFor="name"
-                  className="w-fit! text-nowrap px-4 text-muted-foreground border-r bg-card"
+                  className="text-nowrap px-2 w-18! text-muted-foreground border-r bg-card"
                 >
                   Name
                 </Label>
@@ -158,7 +158,7 @@ export default function GeneralSettings() {
                         id="theme"
                         type="color"
                         {...register("theme")}
-                        className="w-12! p-0 cursor-pointer"
+                        className="w-(--header-height)! p-0 cursor-pointer"
                       />
                     }
                   />
@@ -169,14 +169,14 @@ export default function GeneralSettings() {
             <Field className="border gap-0">
               <Label
                 htmlFor="statement"
-                className="px-2 text-muted-foreground border-b bg-card h-10"
+                className="px-2 text-muted-foreground border-b bg-card"
               >
                 Statement
               </Label>
               <Textarea
                 id="statement"
                 {...register("statement")}
-                className="border-none"
+                className="border-none text-sm text-muted-foreground focus-within:text-foreground"
               />
             </Field>
           </FieldGroup>

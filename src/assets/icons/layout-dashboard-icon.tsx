@@ -17,10 +17,13 @@ export interface LayoutIconProps extends React.ComponentPropsWithoutRef<"svg"> {
  * about 76% of the grid; it was 5.5 to 19.5, 56%), and the dividers keep their
  * original proportions inside it.
  */
-export const LayoutDashboardIcon = React.forwardRef<SVGSVGElement, LayoutIconProps>(
+export const LayoutDashboardIcon = React.forwardRef<
+  SVGSVGElement,
+  LayoutIconProps
+>(
   (
-    { size = 24, color = "currentColor", strokeWidth = 1.2, className, ...props },
-    ref
+    { size = 24, color = "currentColor", strokeWidth = 2, className, ...props },
+    ref,
   ) => {
     const dimension = size === "full" ? "100%" : size;
 
@@ -53,7 +56,7 @@ export const LayoutDashboardIcon = React.forwardRef<SVGSVGElement, LayoutIconPro
         <path d="M15.21 12.5V22" />
       </svg>
     );
-  }
+  },
 );
 
 LayoutDashboardIcon.displayName = "LayoutDashboardIcon";

@@ -348,9 +348,9 @@ function DraggableRow({
     </TableRow>
   )
 }
-export function DataTable({ 
+export function DataTable({
   data: initialData,
-}: { 
+}: {
   data: z.infer<typeof schema>[]
 }) {
   const [data, setData] = React.useState(() => initialData)
@@ -492,7 +492,7 @@ export function DataTable({
         value="outline"
         className="relative flex flex-col gap-4 overflow-auto px-4 lg:px-8"
       >
-        <div className="overflow-hidden rounded-lg border">
+        <div className="border">
           <DndContext
             collisionDetection={closestCenter}
             modifiers={[restrictToVerticalAxis]}

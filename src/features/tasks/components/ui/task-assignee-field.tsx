@@ -58,7 +58,7 @@ export function TaskAssigneeField() {
     <Field className="flex-row gap-0 border">
       <Label
         htmlFor="assignee"
-        className="h-10 w-20! border-r px-2 text-muted-foreground"
+        className="w-20! border-r px-2 text-muted-foreground"
       >
         Assignee
       </Label>

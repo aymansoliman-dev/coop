@@ -47,7 +47,10 @@ export function useTheme() {
       const isDark = document.documentElement.classList.contains("dark");
       setThemeAndStore(isDark ? "light" : "dark");
     },
-    { ignoreInputs: true },
+    {
+      ignoreInputs: true,
+      conflictBehavior: "allow",
+    },
   );
 
   return [theme, setThemeAndStore] as const;

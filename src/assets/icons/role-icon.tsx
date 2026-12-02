@@ -54,10 +54,7 @@ function createRoleIcon(name: string, children: React.ReactNode) {
 /** Crown: the project owner. */
 export const OwnerIcon = createRoleIcon(
   "Owner",
-  <>
-    <path d="M3 7L8.5 12L12 5L15.5 12L21 7L19 18H5Z" />
-    <path d="M5 21H19" />
-  </>,
+  <path d="M5 19V7l4.5 5L12 5l2.5 7L19 7v12z" />,
 );
 
 /** Two people: a collaborator. */

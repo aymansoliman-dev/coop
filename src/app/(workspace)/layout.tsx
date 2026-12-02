@@ -1,17 +1,18 @@
 "use client";
 
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { SidebarInset, SidebarProvider } from "@/shared/components/ui/sidebar";
 import { AppSidebar } from "@/shared/components/app-sidebar";
 import { SiteHeader } from "@/shared/components/site-header";
-import { useMe } from "@/features/auth/hooks/use-me";
-import { useRouter } from "next/navigation";
 import { Spinner } from "@/shared/components/ui/spinner";
-import { useEffect } from "react";
-// import { WorkspaceBall } from "@/shared/components/workspace-ball";
+import { useMe } from "@/features/auth/hooks/use-me";
+import { useProject } from "@/features/projects/hooks/use-project";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const { data: me, isPending } = useMe();
   const router = useRouter();
+  const projectTheme = useProject().data?.theme;
 
   useEffect(() => {
     if (isPending) return;
@@ -19,7 +20,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     else if (!me.onboarded) router.replace("/onboarding");
   }, [isPending, me, router]);
 
-  // checking, or redirecting to login/onboarding
+  // Only ever SET the theme. When navigating, the old value stays on <html>
+  // until the next page's theme arrives, then it cross-fades to the new one.
+  useEffect(() => {
+    if (projectTheme) {
+      document.documentElement.style.setProperty("--theme", projectTheme);
+    }
+  }, [projectTheme]);
+
   if (isPending || !me || !me.onboarded)
     return (
       <div className="h-dvh w-dvw flex justify-center items-center">
@@ -29,7 +37,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <SidebarProvider
-      className="grid! h-dvh w-dvw min-h-0 min-w-0 grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] overflow-hidden"
+      className="grid! h-dvh w-dvw min-h-0 min-w-0 grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)]"
       style={
         {
           "--sidebar-width": "calc(var(--spacing) * 64)",
@@ -41,16 +49,21 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <AppSidebar variant="inset" />
       </div>
 
-      <SiteHeader />
+      <div className="workspace-glow">
+        <SiteHeader />
 
-      <SidebarInset className="grid! min-h-0 min-w-0 overflow-hidden">
-        <div className="relative min-h-0 min-w-0 overflow-hidden">
-          {/* <WorkspaceBall /> */}
-          <div className="relative z-10 min-h-0 min-w-0 h-full overflow-auto">
-            {children}
+        <SidebarInset>
+          <div className="relative min-h-0 min-w-0">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 top-0 h-56"
+            />
+            <div className="relative z-10 h-full min-h-0 min-w-0">
+              {children}
+            </div>
           </div>
-        </div>
-      </SidebarInset>
+        </SidebarInset>
+      </div>
     </SidebarProvider>
   );
 }

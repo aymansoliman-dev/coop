@@ -1,4 +1,4 @@
-import { SearchIcon } from "lucide-react"
+import { SearchIcon } from "lucide-react";
 
 import {
   Empty,
@@ -6,13 +6,13 @@ import {
   EmptyDescription,
   EmptyHeader,
   EmptyTitle,
-} from "@/shared/components/ui/empty"
+} from "@/shared/components/ui/empty";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@/shared/components/ui/input-group"
-import { Kbd } from "@/shared/components/ui/kbd"
+} from "@/shared/components/ui/input-group";
+import { Kbd } from "@/shared/components/ui/kbd";
 
 export function EmptyPage({ message }: { message?: string }) {
   return (
@@ -25,7 +25,7 @@ export function EmptyPage({ message }: { message?: string }) {
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <InputGroup className="sm:w-3/4">
+        <InputGroup className="sm:w-3/4 border">
           <InputGroupInput placeholder="Try searching for pages..." />
           <InputGroupAddon>
             <SearchIcon />
@@ -39,5 +39,5 @@ export function EmptyPage({ message }: { message?: string }) {
         </EmptyDescription>
       </EmptyContent>
     </Empty>
-  )
+  );
 }

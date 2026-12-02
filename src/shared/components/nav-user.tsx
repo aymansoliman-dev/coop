@@ -14,12 +14,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/shared/components/ui/dropdown-menu";
-import { CircleUserRoundIcon, CreditCardIcon, BellIcon } from "lucide-react";
+import { CreditCardIcon, BellIcon, User2Icon } from "lucide-react";
 import { LogoutIcon } from "@/assets/icons";
 import { useMe } from "@/features/auth/hooks/use-me";
 import { avatarFallbackText } from "@/shared/lib/utils";
 import { UserSkeleton } from "@/features/auth/components/ui/user-skeleton";
 import { useLogout } from "@/features/auth/hooks/use-logout";
+import Link from "next/link";
 
 export function NavUser() {
   const { mutate: logout } = useLogout();
@@ -53,7 +54,7 @@ export function NavUser() {
                   {me.avatar ? (
                     <AvatarImage src={me.avatar} alt={me.name} />
                   ) : (
-                    <AvatarFallback className="rounded-lg">
+                    <AvatarFallback>
                       {avatarFallbackText(me.name)}
                     </AvatarFallback>
                   )}
@@ -68,19 +69,25 @@ export function NavUser() {
             </DropdownMenuLabel>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
-          <DropdownMenuGroup>
-            <DropdownMenuItem>
-              <CircleUserRoundIcon />
-              Profile
+          <DropdownMenuGroup className="**:cursor-pointer **:flex **:items-center **:gap-2">
+            <DropdownMenuItem render={
+              <Link href={`/profile/${me.id}`}>
+                <User2Icon />
+                Profile
+              </Link>
+            } />
+            {/*<DropdownMenuItem>
+              <Link href="/billing">
+                <CreditCardIcon />
+                Billing
+              </Link>
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <CreditCardIcon />
-              Billing
-            </DropdownMenuItem>
-            <DropdownMenuItem>
-              <BellIcon />
-              Notifications
-            </DropdownMenuItem>
+              <Link href="/requests">
+                <BellIcon />
+                Notifications
+              </Link>
+            </DropdownMenuItem>*/}
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => logout()}>

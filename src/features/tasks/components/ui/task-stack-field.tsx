@@ -55,7 +55,7 @@ export function TaskStackField() {
 
   return (
     <Field className="max-h-32 gap-0 border">
-      <Label className="h-10 border-b px-2 text-muted-foreground">
+      <Label className="border-b px-2 text-muted-foreground">
         Stack
       </Label>
 
@@ -93,8 +93,8 @@ export function TaskStackField() {
                           <Image
                             src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${item.name}/${item.name}-original.svg`}
                             alt=""
-                            width={20}
-                            height={20}
+                            width={16}
+                            height={16}
                             loading="lazy"
                             unoptimized
                           />
