@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useMe } from "@/features/auth/hooks/use-me";
 import { Spinner } from "@/shared/components/ui/spinner";
+import Link from "next/link";
 
 export default function Home() {
   const router = useRouter();
@@ -16,5 +17,10 @@ export default function Home() {
     ); // or a spinner while redirecting
   if (me) router.replace("/dashboard");
 
-  return <h1>Supposed to be landing page :)</h1>;
+  return (
+    <div>
+      <h1>Supposed to be landing page :)</h1>
+      <Link href="/login">login</Link>
+    </div>
+  );
 }
