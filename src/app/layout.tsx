@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "coop",
-  description: "A focused workspace for projects, tasks, and collaborators.",
+  title: "coop — Good work happens together",
+  description: "A home for the projects you care about and the people you make them with.",
 };
 
 const roobert = localFont({
@@ -58,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${roobert.variable} ${ppNeueMontreal.variable} ${geistMono.variable}`}
+      className={`bg-background ${roobert.variable} ${ppNeueMontreal.variable} ${geistMono.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
