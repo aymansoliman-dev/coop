@@ -27,8 +27,8 @@ export default function Profile() {
         } as React.CSSProperties
       }
     >
-      <div className="h-24 absolute left-0 right-0 top-0 border-b"></div>
-      <div className="mt-2 lg:mt-4 flex flex-col gap-6">
+      <div className="h-18 md:h-24 absolute left-0 right-0 top-0 border-b"></div>
+      <div className="mt-2 md:mt-4 flex flex-col gap-6">
         <BasicInfo />
         <AboutUser />
         <UserStats />
