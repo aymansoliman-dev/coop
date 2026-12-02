@@ -213,15 +213,12 @@ function readTablePreferences(key: string): TablePreferences {
       }
     }
 
-    const validSortBy = SORT_ITEMS.some(
-      (item) => item.value === parsed.sortBy,
-    );
+    const validSortBy = SORT_ITEMS.some((item) => item.value === parsed.sortBy);
 
     return {
       columnVisibility,
       sortBy: validSortBy ? parsed.sortBy! : "manual",
-      sortDirection:
-        parsed.sortDirection === "desc" ? "desc" : "asc",
+      sortDirection: parsed.sortDirection === "desc" ? "desc" : "asc",
     };
   } catch {
     return DEFAULT_TABLE_PREFERENCES;
@@ -310,7 +307,9 @@ function CollaboratorAvatar({
       {collaborator.avatar ? (
         <AvatarImage src={collaborator.avatar} alt={collaborator.name} />
       ) : (
-        <AvatarFallback className="text-sm">{avatarFallbackText(collaborator.name)}</AvatarFallback>
+        <AvatarFallback className="text-xs">
+          {avatarFallbackText(collaborator.name)}
+        </AvatarFallback>
       )}
     </Avatar>
   );
@@ -326,11 +325,7 @@ function AssigneeCell({
   fallbackName?: string | null;
 }) {
   if (!collaborator) {
-    return (
-      <span className="text-muted-foreground">
-        {fallbackName ?? "—"}
-      </span>
-    );
+    return <span className="text-muted-foreground">{fallbackName ?? "—"}</span>;
   }
 
   return (
@@ -339,7 +334,9 @@ function AssigneeCell({
         collaborator={collaborator}
         className="size-6 shrink-0 border"
       />
-      <span className="truncate hidden lg:inline text-muted-foreground text-sm">{isSelf ? "Self" : collaborator.name}</span>
+      <span className="truncate hidden lg:inline text-muted-foreground text-sm">
+        {isSelf ? "Self" : collaborator.name}
+      </span>
     </div>
   );
 }
@@ -369,12 +366,12 @@ function ColGroup({ columns }: { columns: ColumnId[] }) {
 /* -------------------------------------------------------------------------- */
 
 const statusConfig = {
-  "backlog": {
+  backlog: {
     label: "Backlog",
     icon: CircleDashedIcon,
     color: "text-slate-400",
   },
-  "pending": {
+  pending: {
     label: "Pending",
     icon: ClockIcon,
     color: "text-yellow-500",
@@ -389,7 +386,7 @@ const statusConfig = {
     icon: EyeIcon,
     color: "text-purple-500",
   },
-  "done": {
+  done: {
     label: "Done",
     icon: CheckIcon,
     color: "text-green-500",
@@ -441,16 +438,16 @@ function TaskRow({
           </Button>
         );
       case "status": {
-        const config = statusConfig[task.status];
+        const normalizedStatus = normalizeStatus(task.status);
+        const config =
+          normalizedStatus in statusConfig
+            ? statusConfig[normalizedStatus as keyof typeof statusConfig]
+            : undefined;
 
         return (
           <Badge variant="outline" className="px-1.5 text-muted-foreground">
-            {config && (
-              <config.icon className={config.color} />
-            )}
-            <span className="hidden lg:inline">
-              {label(task.status)}
-            </span>
+            {config && <config.icon className={config.color} />}
+            <span className="hidden lg:inline">{label(task.status)}</span>
           </Badge>
         );
       }
@@ -473,7 +470,7 @@ function TaskRow({
         );
       case "due_date":
         return (
-          <span className="text-muted-foreground">
+          <span className="text-muted-foreground text-xs">
             {formatDate(task.due_date)}
           </span>
         );
@@ -753,8 +750,9 @@ export function TasksTable() {
   const [columnVisibility, setColumnVisibility] = React.useState<
     Partial<Record<ColumnId, boolean>>
   >({});
-  const [loadedPreferencesKey, setLoadedPreferencesKey] =
-    React.useState<string | null>(null);
+  const [loadedPreferencesKey, setLoadedPreferencesKey] = React.useState<
+    string | null
+  >(null);
 
   // Load preferences after mount to avoid reading localStorage during SSR.
   // The key guard prevents the previous project's settings being written
@@ -826,7 +824,7 @@ export function TasksTable() {
   const sortableId = React.useId();
 
   return (
-    <div className="flex h-full min-h-0 w-full flex-col justify-start gap-4 overflow-hidden pt-6 pb-3 select-none">
+    <div className="flex h-full min-h-0 w-full flex-col justify-start gap-4 pt-6 pb-3 select-none">
       {/* Toolbar */}
       <div className="flex shrink-0 items-center justify-between gap-2 px-4 lg:px-8">
         <div className="flex items-center gap-2">
@@ -843,7 +841,7 @@ export function TasksTable() {
             }}
             items={SORT_ITEMS}
           >
-            <SelectTrigger size="sm" className="w-fit" id="sort-by">
+            <SelectTrigger size="sm" className="w-fit border" id="sort-by">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -859,7 +857,7 @@ export function TasksTable() {
           <Button
             variant="outline"
             size="icon"
-            className="size-8"
+            className="size-8 border"
             disabled={!isSorted}
             onClick={() =>
               setSortDirection((d) => (d === "asc" ? "desc" : "asc"))
@@ -881,6 +879,7 @@ export function TasksTable() {
           <DropdownMenu>
             <DropdownMenuTrigger
               render={<Button variant="outline" size="sm" />}
+              className="border"
             >
               <Columns3Icon data-icon="inline-start" />
               Columns
