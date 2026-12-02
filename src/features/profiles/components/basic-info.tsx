@@ -34,7 +34,7 @@ export function BasicInfo() {
           <div className="h-1/2 flex flex-col gap-1 px-3 md:px-4 py-1 md:py-2">
             <div className="flex gap-2 items-baseline">
               <h2 className="text-xl md:text-2xl">{profile.name}</h2>
-              <span className="text-muted-foreground text-sm md:text-base">
+              <span className="text-muted-foreground text-sm md:text-base hidden sm:inline-flex">
                 @{profile.username}
               </span>
             </div>
