@@ -48,7 +48,7 @@ export function UserSocialLinks() {
             aria-label={link.platform}
             className="text-muted-foreground transition-colors hover:text-foreground z-50"
           >
-            <Icon className="size-5" />
+            <Icon className="size-4 lg:size-5" />
           </Link>
         );
       })}
