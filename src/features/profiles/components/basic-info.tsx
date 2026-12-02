@@ -21,7 +21,7 @@ export function BasicInfo() {
   return (
     <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-end">
       <div className="flex">
-        <Avatar className="h-32 w-32 border cursor-pointer">
+        <Avatar className="h-24 w-24 lg:w-32 lg-32 border cursor-pointer">
           <AvatarImage src={profile.avatar} alt={profile.name} />
           <AvatarFallback className="text-6xl font-extralight">
             {avatarFallbackText(profile.name)}
