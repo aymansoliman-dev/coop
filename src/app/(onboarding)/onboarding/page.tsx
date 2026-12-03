@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect } from "react";
+import { useAuthUiStore } from "@/features/auth/stores/auth-ui-store";
 import { FormProvider, useForm, type SubmitHandler } from "react-hook-form";
 import { InfoIcon } from "lucide-react";
 import { useOnboard } from "@/features/auth/hooks/use-onboard";
@@ -39,7 +40,9 @@ export default function OnboardingPage() {
   const { isDirty } = form.formState;
 
   // The avatar input isn't registered with the form, so track it here
-  const [hasAvatar, setHasAvatar] = useState(false);
+  const hasAvatar = useAuthUiStore((s) => s.hasAvatar);
+  const setHasAvatar = useAuthUiStore((s) => s.setHasAvatar);
+  useEffect(() => () => useAuthUiStore.getState().reset(), []);
 
   const onSubmit: SubmitHandler<OnboardingValues> = (values, event) => {
     const { dirtyFields } = form.formState;

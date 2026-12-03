@@ -10,7 +10,7 @@ import {
 } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
 import { Spinner } from "@/shared/components/ui/spinner";
-import { type ComponentProps, useState } from "react";
+import { type ComponentProps, useEffect } from "react";
 import Image from "next/image";
 import coop from "@/../public/coop.svg";
 import { useSignup } from "@/features/auth/hooks/use-signup";
@@ -30,9 +30,16 @@ import {
 import { useForm } from "react-hook-form";
 import { checkUsername, type SignupData } from "@/features/auth/api";
 import { GitHubIcon } from "@/assets/icons";
+import { useAuthUiStore } from "@/features/auth/stores/auth-ui-store";
 
 export function SignupForm({ className, ...props }: ComponentProps<"div">) {
-  const [passwordIsVisible, setPasswordIsVisible] = useState(false);
+  const passwordIsVisible = useAuthUiStore((s) => s.signupPasswordVisible);
+  const togglePasswordVisible = useAuthUiStore(
+    (s) => s.toggleSignupPasswordVisible,
+  );
+
+  // Never leave the password revealed when coming back to the form.
+  useEffect(() => () => useAuthUiStore.getState().reset(), []);
   const {
     register,
     handleSubmit,
@@ -215,7 +222,7 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
               <Button
                 type="button"
                 variant="secondary"
-                onClick={() => setPasswordIsVisible(!passwordIsVisible)}
+                onClick={togglePasswordVisible}
                 className="border-none h-full aspect-square py-[.7rem]"
                 disabled={isPending}
               >

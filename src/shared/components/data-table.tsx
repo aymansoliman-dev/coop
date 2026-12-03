@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useDataTableStore } from "@/shared/stores/data-table-store"
 import {
   closestCenter,
   DndContext,
@@ -33,10 +34,7 @@ import {
   rowSortingFeature,
   tableFeatures,
   useTable,
-  type ColumnFiltersState,
-  type ColumnVisibilityState,
   type Row,
-  type SortingState,
 } from "@tanstack/react-table"
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts"
 import { toast } from "sonner"
@@ -353,18 +351,26 @@ export function DataTable({
 }: {
   data: z.infer<typeof schema>[]
 }) {
-  const [data, setData] = React.useState(() => initialData)
-  const [rowSelection, setRowSelection] = React.useState({})
-  const [columnVisibility, setColumnVisibility] =
-    React.useState<ColumnVisibilityState>({})
-  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
-    []
-  )
-  const [sorting, setSorting] = React.useState<SortingState>([])
-  const [pagination, setPagination] = React.useState({
-    pageIndex: 0,
-    pageSize: 10,
-  })
+  const storedRows = useDataTableStore((s) => s.rows) as
+    | z.infer<typeof schema>[]
+    | null
+  const data = storedRows ?? initialData
+  const rowSelection = useDataTableStore((s) => s.rowSelection)
+  const columnVisibility = useDataTableStore((s) => s.columnVisibility)
+  const columnFilters = useDataTableStore((s) => s.columnFilters)
+  const sorting = useDataTableStore((s) => s.sorting)
+  const pagination = useDataTableStore((s) => s.pagination)
+  const {
+    setRows,
+    setRowSelection,
+    setColumnVisibility,
+    setColumnFilters,
+    setSorting,
+    setPagination,
+  } = useDataTableStore.getState()
+
+  // The store is global: start fresh each time the table mounts.
+  React.useEffect(() => () => useDataTableStore.getState().reset(), [])
   const sortableId = React.useId()
   const sensors = useSensors(
     useSensor(MouseSensor, {}),
@@ -397,10 +403,10 @@ export function DataTable({
   function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event
     if (active && over && active.id !== over.id) {
-      setData((data) => {
+      setRows((rows) => {
         const oldIndex = dataIds.indexOf(active.id)
         const newIndex = dataIds.indexOf(over.id)
-        return arrayMove(data, oldIndex, newIndex)
+        return arrayMove((rows ?? initialData) as typeof initialData, oldIndex, newIndex)
       })
     }
   }
