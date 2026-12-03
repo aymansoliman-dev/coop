@@ -19,11 +19,6 @@ type SidebarActions = {
 
 export type SidebarStore = SidebarState & SidebarActions;
 
-function persistOpen(open: boolean) {
-  if (typeof document === "undefined") return;
-  document.cookie = `${SIDEBAR_COOKIE_NAME}=${open}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
-}
-
 /** Read the persisted desktop sidebar state. `undefined` if never saved. */
 export function readPersistedOpen(): boolean | undefined {
   if (typeof document === "undefined") return undefined;
@@ -34,8 +29,16 @@ export function readPersistedOpen(): boolean | undefined {
   return match.split("=")[1] === "true";
 }
 
+function persistOpen(open: boolean) {
+  if (typeof document === "undefined") return;
+  document.cookie = `${SIDEBAR_COOKIE_NAME}=${open}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
+}
+
 export const useSidebarStore = create<SidebarStore>()((set, get) => ({
-  open: true,
+  // Start from the saved value so the first render is already correct (no
+  // open -> closed animation). On the server this is `true`; the sidebar
+  // only renders on the client (the workspace layout gates it behind auth).
+  open: readPersistedOpen() ?? true,
   openMobile: false,
 
   setOpen: (open) => {

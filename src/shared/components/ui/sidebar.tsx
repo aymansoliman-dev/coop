@@ -78,10 +78,12 @@ function SidebarProvider({
 }) {
   const pathname = usePathname();
 
-  // Restore the saved state (cookie) once on mount, falling back to
-  // `defaultOpen`. Layout effect so there's no open -> closed flash.
+  // The store already starts from the saved cookie. `defaultOpen` only
+  // matters when nothing has been saved yet.
   React.useLayoutEffect(() => {
-    useSidebarStore.setState({ open: readPersistedOpen() ?? defaultOpen });
+    if (readPersistedOpen() === undefined && !defaultOpen) {
+      useSidebarStore.setState({ open: false });
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
