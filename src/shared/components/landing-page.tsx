@@ -21,7 +21,7 @@ function Brand({ inverse = false }: { inverse?: boolean }) {
   return (
     <Link href="/" aria-label="Coop home" className="inline-flex items-center gap-2.5">
       <Image src="/coop.svg" width={34} height={34} alt="" className="size-[34px]" />
-      <span className={`text-[1.7rem] leading-none font-bold tracking-[-.075em] ${inverse ? "!text-landing-paper" : "!text-landing-ink"}`}>coop</span>
+      <span className={`text-[1.7rem] leading-none font-bold tracking-[-.075em] ${inverse ? "!text-landing-paper" : "!text-landing-ink"}`}>coop.</span>
     </Link>
   );
 }
