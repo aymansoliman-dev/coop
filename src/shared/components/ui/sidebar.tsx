@@ -26,7 +26,10 @@ import {
 } from "@/shared/components/ui/tooltip";
 import { OpenPanelLeftIcon, PanelLeftIcon } from "@/assets/icons";
 import { useHotkey } from "@tanstack/react-hotkeys";
-import { useSidebarStore } from "@/shared/stores/sidebar-store";
+import {
+  readPersistedOpen,
+  useSidebarStore,
+} from "@/shared/stores/sidebar-store";
 
 const SIDEBAR_WIDTH = "16rem";
 const SIDEBAR_WIDTH_MOBILE = "16rem";
@@ -75,9 +78,10 @@ function SidebarProvider({
 }) {
   const pathname = usePathname();
 
-  // Seed the store from `defaultOpen` once on mount (no cookie write).
-  React.useEffect(() => {
-    useSidebarStore.setState({ open: defaultOpen });
+  // Restore the saved state (cookie) once on mount, falling back to
+  // `defaultOpen`. Layout effect so there's no open -> closed flash.
+  React.useLayoutEffect(() => {
+    useSidebarStore.setState({ open: readPersistedOpen() ?? defaultOpen });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
