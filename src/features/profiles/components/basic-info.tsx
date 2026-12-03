@@ -33,12 +33,14 @@ export function BasicInfo() {
           </div>
           <div className="h-1/2 flex flex-col gap-1 px-3 md:px-4 py-1 md:py-2">
             <div className="flex gap-2 items-baseline">
-              <h2 className="text-xl md:text-2xl">{profile.name}</h2>
-              <span className="text-muted-foreground text-sm md:text-base hidden sm:inline-flex">
+              <h2 className="text-xl md:text-2xl text-nowrap">
+                {profile.name}
+              </h2>
+              <span className="text-muted-foreground hidden md:inline-flex">
                 @{profile.username}
               </span>
             </div>
-            <div className="flex gap-2 text-sm">
+            <div className="flex gap-2 text-sm text-nowrap">
               <CountryPreview name={profile.country} exact />
               <span className="text-xs md:text-base">{profile.role}</span>
             </div>
