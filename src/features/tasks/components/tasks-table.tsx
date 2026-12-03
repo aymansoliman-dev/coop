@@ -689,7 +689,8 @@ export function TasksTable() {
   // Saved order is read after mount so server and client render the same HTML.
   const order = useTasksTableStore((s) => s.order);
   const setOrder = useTasksTableStore((s) => s.setOrder);
-  React.useEffect(() => {
+  // Layout effect: apply the saved order before paint (no default-order flash).
+  React.useLayoutEffect(() => {
     setOrder(readOrder(storageKey));
   }, [storageKey, setOrder]);
 
@@ -750,9 +751,10 @@ export function TasksTable() {
   );
 
   // Load preferences after mount to avoid reading localStorage during SSR.
-  // The key guard prevents the previous project's settings being written
-  // into the next project's storage while its preferences are loading.
-  React.useEffect(() => {
+  // Layout effect so saved columns/sort apply before paint (no flash of
+  // defaults). The key guard prevents the previous project's settings being
+  // written into the next project's storage while its preferences load.
+  React.useLayoutEffect(() => {
     const { resetPreferencesKey, loadPreferences } =
       useTasksTableStore.getState();
     resetPreferencesKey();
