@@ -13,12 +13,7 @@ export function SiteHeader() {
         className="aspect-square p-6"
         style={{ borderRight: "1px solid var(--border)" }}
       />
-      <Button
-        variant="ghost"
-        tabIndex={-1}
-        className="h-full p-0 mr-auto"
-        style={{ borderRight: "1px solid var(--border)" }}
-      >
+      <Button variant="ghost" tabIndex={-1} className="h-full p-0 mr-auto">
         {title}
       </Button>
       {/*  */}
