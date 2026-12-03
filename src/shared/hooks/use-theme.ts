@@ -1,44 +1,13 @@
 import { useHotkey } from "@tanstack/react-hotkeys";
-import { useEffect, useState } from "react";
+import { useTheme as useNextTheme } from "next-themes";
 
 type Theme = "light" | "dark" | "system";
 
-function applyTheme(theme: Theme) {
-  const root = document.documentElement;
-  const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const resolved = theme === "system" ? (systemDark ? "dark" : "light") : theme;
-
-  root.classList.remove("light", "dark");
-  root.classList.add(resolved);
-  root.style.colorScheme = resolved;
-}
-
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>("system");
-
-  // Load the stored value once on mount
-  useEffect(() => {
-    const stored = localStorage.getItem("theme") as Theme | null;
-    if (stored === "light" || stored === "dark" || stored === "system") {
-      setTheme(stored);
-    }
-  }, []);
-
-  // Apply the theme, and follow the OS only while in "system" mode
-  useEffect(() => {
-    applyTheme(theme);
-
-    if (theme !== "system") return;
-
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = () => applyTheme("system");
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, [theme]);
+  const { theme, setTheme } = useNextTheme();
 
   const setThemeAndStore = (newTheme: Theme) => {
     setTheme(newTheme);
-    localStorage.setItem("theme", newTheme);
   };
 
   useHotkey(
@@ -53,5 +22,6 @@ export function useTheme() {
     },
   );
 
-  return [theme, setThemeAndStore] as const;
+  const selectedTheme: Theme = theme === "light" || theme === "dark" ? theme : "system";
+  return [selectedTheme, setThemeAndStore] as const;
 }
