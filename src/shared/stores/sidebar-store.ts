@@ -24,6 +24,16 @@ function persistOpen(open: boolean) {
   document.cookie = `${SIDEBAR_COOKIE_NAME}=${open}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
 }
 
+/** Read the persisted desktop sidebar state. `undefined` if never saved. */
+export function readPersistedOpen(): boolean | undefined {
+  if (typeof document === "undefined") return undefined;
+  const match = document.cookie
+    .split("; ")
+    .find((c) => c.startsWith(`${SIDEBAR_COOKIE_NAME}=`));
+  if (!match) return undefined;
+  return match.split("=")[1] === "true";
+}
+
 export const useSidebarStore = create<SidebarStore>()((set, get) => ({
   open: true,
   openMobile: false,

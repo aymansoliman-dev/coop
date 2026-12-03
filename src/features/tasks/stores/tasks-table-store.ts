@@ -39,11 +39,13 @@ type TasksTableActions = {
   resetPreferencesKey: () => void;
   viewTask: (task: Task) => void;
   setDrawerOpen: (open: boolean) => void;
+  /** Back to a clean slate (the store outlives the component). */
+  reset: () => void;
 };
 
 export type TasksTableStore = TasksTableState & TasksTableActions;
 
-export const useTasksTableStore = create<TasksTableStore>()((set) => ({
+const initialState = (): TasksTableState => ({
   order: [],
   sortBy: "manual",
   sortDirection: "asc",
@@ -52,6 +54,11 @@ export const useTasksTableStore = create<TasksTableStore>()((set) => ({
   loadedPreferencesKey: null,
   viewedTask: null,
   drawerOpen: false,
+});
+
+export const useTasksTableStore = create<TasksTableStore>()((set) => ({
+  ...initialState(),
+  reset: () => set(initialState()),
 
   setOrder: (order) => set({ order }),
   setSortBy: (sortBy) =>

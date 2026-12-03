@@ -803,15 +803,8 @@ export function TasksTable() {
   /* --------------------------------- drawer ------------------------------- */
 
   // `viewedTask` stays set while the drawer animates closed.
-  // The store is global, so reset transient UI state when the table unmounts.
-  React.useEffect(
-    () => () => {
-      const { clearSelection, setDrawerOpen } = useTasksTableStore.getState();
-      clearSelection();
-      setDrawerOpen(false);
-    },
-    [],
-  );
+  // The store is global, so start clean on every mount, like component state.
+  React.useEffect(() => () => useTasksTableStore.getState().reset(), []);
 
   const viewedTask = useTasksTableStore((s) => s.viewedTask);
   const drawerOpen = useTasksTableStore((s) => s.drawerOpen);
