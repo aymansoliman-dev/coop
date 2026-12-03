@@ -28,14 +28,14 @@ const tabsListVariants = cva(
       },
     },
     defaultVariants: {
-      variant: "line",
+      variant: null,
     },
   },
 );
 
 function TabsList({
   className,
-  variant = "line",
+  variant = null,
   ...props
 }: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
   return (

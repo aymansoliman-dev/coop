@@ -42,7 +42,7 @@ export function LoginForm({ className, ...props }: ComponentProps<"div">) {
               <Image src={coop} alt="coop" />
             </div>
             <span className="sr-only">coop</span>
-            <h1 className="text-xl font-bold">coop</h1>
+            <h1 className="text-xl font-bold">coop.</h1>
             <FieldDescription>
               Don&apos;t have an account? <Link href="/signup">Sign up</Link>
             </FieldDescription>

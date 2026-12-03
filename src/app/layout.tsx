@@ -14,8 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "coop — Good work happens together",
-  description: "A home for the projects you care about and the people you make them with.",
+  title: "coop.",
+  description:
+    "A home for the projects you care about and the people you make them with.",
 };
 
 const roobert = localFont({
