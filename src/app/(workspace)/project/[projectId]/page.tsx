@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { useProjectPageStore } from "@/features/projects/stores/project-page-store";
 import { useParams } from "next/navigation";
 import { BoltIcon } from "lucide-react";
 import { useProject } from "@/features/projects/hooks/use-project";
@@ -21,7 +22,9 @@ import { KBD } from "@/shared/components/kbd";
 export default function Project() {
   const { projectId } = useParams();
   const { data: project, isPending, isError } = useProject();
-  const [tab, setTab] = useState("overview");
+  const tab = useProjectPageStore((s) => s.tab);
+  const setTab = useProjectPageStore((s) => s.setTab);
+  useEffect(() => () => useProjectPageStore.getState().reset(), []);
   const settingsTabRef = useRef<HTMLButtonElement>(null);
 
   if (isPending) return null;

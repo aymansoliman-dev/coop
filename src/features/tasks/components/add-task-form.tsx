@@ -1,7 +1,7 @@
 import { Button } from "@/shared/components/ui/button";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { PlusIcon } from "lucide-react";
-import { useState } from "react";
+import { useAddTaskStore } from "@/features/tasks/stores/add-task-store";
 import { FormProvider, useForm, type SubmitHandler } from "react-hook-form";
 import {
   Drawer,
@@ -47,7 +47,8 @@ function toStack(value: TaskFormValues["stack"]): string[] {
 export function AddTaskForm() {
   const { projectId } = useParams() as { projectId: string };
   const isMobile = useIsMobile();
-  const [open, setOpen] = useState(false);
+  const open = useAddTaskStore((s) => s.open);
+  const setOpen = useAddTaskStore((s) => s.setOpen);
   const { mutate: addTask } = useAddTask();
 
   const form = useForm<TaskFormValues>({

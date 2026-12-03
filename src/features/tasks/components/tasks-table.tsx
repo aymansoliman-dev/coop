@@ -37,6 +37,7 @@ import { toast } from "sonner";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { useTasks } from "@/features/tasks/hooks/use-tasks";
 import { useDeleteTask } from "@/features/tasks/hooks/use-delete-task";
+import { useTasksTableStore } from "@/features/tasks/stores/tasks-table-store";
 import { useProjectCollaborators } from "@/features/collaborations/hooks/use-collaborators";
 import { useMe } from "@/features/auth/hooks/use-me";
 import type { Collaborator } from "@/features/collaborations/types";
@@ -112,7 +113,7 @@ export type Task = {
   assignee_name?: string | null;
 };
 
-type ColumnId =
+export type ColumnId =
   "title" | "status" | "priority" | "category" | "due_date" | "assignee";
 
 const COLUMNS: {
@@ -175,8 +176,8 @@ function writeOrder(key: string, order: string[]) {
 /* Sorting                                                                    */
 /* -------------------------------------------------------------------------- */
 
-type SortBy = "manual" | "due_date" | "priority" | "category" | "status";
-type SortDirection = "asc" | "desc";
+export type SortBy = "manual" | "due_date" | "priority" | "category" | "status";
+export type SortDirection = "asc" | "desc";
 
 const SORT_ITEMS: { label: string; value: SortBy }[] = [
   { label: "Custom order", value: "manual" },
@@ -686,10 +687,11 @@ export function TasksTable() {
   /* ----------------------------- saved order ------------------------------ */
 
   // Saved order is read after mount so server and client render the same HTML.
-  const [order, setOrder] = React.useState<string[]>([]);
+  const order = useTasksTableStore((s) => s.order);
+  const setOrder = useTasksTableStore((s) => s.setOrder);
   React.useEffect(() => {
     setOrder(readOrder(storageKey));
-  }, [storageKey]);
+  }, [storageKey, setOrder]);
 
   // Tasks that aren't in the saved order (new ones) keep their incoming order
   // and land after the ones you've arranged; stale ids in storage are ignored.
@@ -708,9 +710,10 @@ export function TasksTable() {
 
   /* -------------------------------- sorting ------------------------------- */
 
-  const [sortBy, setSortBy] = React.useState<SortBy>("manual");
-  const [sortDirection, setSortDirection] =
-    React.useState<SortDirection>("asc");
+  const sortBy = useTasksTableStore((s) => s.sortBy);
+  const sortDirection = useTasksTableStore((s) => s.sortDirection);
+  const setSortBy = useTasksTableStore((s) => s.setSortBy);
+  const toggleSortDirection = useTasksTableStore((s) => s.toggleSortDirection);
   const isSorted = sortBy !== "manual";
 
   const sortedTasks = React.useMemo(
@@ -725,46 +728,35 @@ export function TasksTable() {
 
   /* ------------------------------- selection ------------------------------ */
 
-  const [selectedIds, setSelectedIds] = React.useState<Set<string>>(new Set());
+  const selectedIds = useTasksTableStore((s) => s.selectedIds);
+  const setRowSelected = useTasksTableStore((s) => s.setRowSelected);
+  const setSelectedIds = useTasksTableStore((s) => s.setSelectedIds);
 
   const selectedCount = tasks.filter((t: Task) => selectedIds.has(t.id)).length;
   const allSelected =
     sortedTasks.length > 0 && sortedTasks.every((t) => selectedIds.has(t.id));
   const someSelected = sortedTasks.some((t) => selectedIds.has(t.id));
 
-  function setRowSelected(id: string, checked: boolean) {
-    setSelectedIds((prev) => {
-      const next = new Set(prev);
-      if (checked) next.add(id);
-      else next.delete(id);
-      return next;
-    });
-  }
-
   function setAllSelected(checked: boolean) {
-    setSelectedIds(checked ? new Set(sortedIds) : new Set());
+    setSelectedIds(checked ? sortedIds : []);
   }
 
   /* --------------------------- column visibility -------------------------- */
 
-  const [columnVisibility, setColumnVisibility] = React.useState<
-    Partial<Record<ColumnId, boolean>>
-  >({});
-  const [loadedPreferencesKey, setLoadedPreferencesKey] = React.useState<
-    string | null
-  >(null);
+  const columnVisibility = useTasksTableStore((s) => s.columnVisibility);
+  const setColumnVisible = useTasksTableStore((s) => s.setColumnVisible);
+  const loadedPreferencesKey = useTasksTableStore(
+    (s) => s.loadedPreferencesKey,
+  );
 
   // Load preferences after mount to avoid reading localStorage during SSR.
   // The key guard prevents the previous project's settings being written
   // into the next project's storage while its preferences are loading.
   React.useEffect(() => {
-    setLoadedPreferencesKey(null);
-
-    const preferences = readTablePreferences(preferencesKey);
-    setColumnVisibility(preferences.columnVisibility);
-    setSortBy(preferences.sortBy);
-    setSortDirection(preferences.sortDirection);
-    setLoadedPreferencesKey(preferencesKey);
+    const { resetPreferencesKey, loadPreferences } =
+      useTasksTableStore.getState();
+    resetPreferencesKey();
+    loadPreferences(preferencesKey, readTablePreferences(preferencesKey));
   }, [preferencesKey]);
 
   React.useEffect(() => {
@@ -811,13 +803,20 @@ export function TasksTable() {
   /* --------------------------------- drawer ------------------------------- */
 
   // `viewedTask` stays set while the drawer animates closed.
-  const [viewedTask, setViewedTask] = React.useState<Task | null>(null);
-  const [drawerOpen, setDrawerOpen] = React.useState(false);
+  // The store is global, so reset transient UI state when the table unmounts.
+  React.useEffect(
+    () => () => {
+      const { clearSelection, setDrawerOpen } = useTasksTableStore.getState();
+      clearSelection();
+      setDrawerOpen(false);
+    },
+    [],
+  );
 
-  function handleView(task: Task) {
-    setViewedTask(task);
-    setDrawerOpen(true);
-  }
+  const viewedTask = useTasksTableStore((s) => s.viewedTask);
+  const drawerOpen = useTasksTableStore((s) => s.drawerOpen);
+  const setDrawerOpen = useTasksTableStore((s) => s.setDrawerOpen);
+  const handleView = useTasksTableStore((s) => s.viewTask);
 
   const viewed = resolveAssignee(viewedTask);
 
@@ -834,10 +833,8 @@ export function TasksTable() {
           <Select
             value={sortBy}
             onValueChange={(value) => {
-              const next = (value ?? "manual") as SortBy;
-              setSortBy(next);
-              // Most urgent first when sorting by priority
-              if (next === "priority") setSortDirection("desc");
+              // Sorting by priority also flips to most-urgent-first (see store)
+              setSortBy((value ?? "manual") as SortBy);
             }}
             items={SORT_ITEMS}
           >
@@ -859,9 +856,7 @@ export function TasksTable() {
             size="icon"
             className="size-8 border"
             disabled={!isSorted}
-            onClick={() =>
-              setSortDirection((d) => (d === "asc" ? "desc" : "asc"))
-            }
+            onClick={toggleSortDirection}
           >
             {sortDirection === "asc" ? (
               <ArrowUpNarrowWideIcon />
@@ -890,12 +885,7 @@ export function TasksTable() {
                 <DropdownMenuCheckboxItem
                   key={c.id}
                   checked={columnVisibility[c.id] !== false}
-                  onCheckedChange={(value) =>
-                    setColumnVisibility((prev) => ({
-                      ...prev,
-                      [c.id]: !!value,
-                    }))
-                  }
+                  onCheckedChange={(value) => setColumnVisible(c.id, !!value)}
                 >
                   {c.header}
                 </DropdownMenuCheckboxItem>
