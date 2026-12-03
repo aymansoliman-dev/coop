@@ -51,11 +51,10 @@ export function LandingPage() {
   return (
     <main className="landing-page overflow-hidden bg-landing-paper font-sans text-landing-ink">
       <div className="mx-auto max-w-[1600px]">
-        <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-landing-ink/15 px-4 py-3 sm:h-20 sm:flex-nowrap sm:gap-5 sm:px-6 sm:py-0 lg:px-12">
+        <header className="flex h-20 items-center justify-between gap-3 border-b border-landing-ink/15 px-4 sm:gap-5 sm:px-6 lg:px-12">
           <Brand />
-          <div className="sm:hidden"><LandingThemeToggle /></div>
           <nav aria-label="Main navigation" className="hidden items-center gap-9 text-sm font-medium lg:flex [&_a:hover]:!text-landing-blue"><a href="#features">The idea</a><a href="#how-it-works">How it works</a><a href="#questions">Questions</a></nav>
-          <div className="flex w-full shrink-0 items-center justify-end gap-3 text-sm font-semibold sm:w-auto sm:gap-5"><Link href="/login" className="inline-flex min-h-11 items-center whitespace-nowrap hover:!text-landing-blue">Log in</Link><Link href="/signup" className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap bg-landing-blue px-3 py-3 !text-landing-paper transition-colors hover:bg-landing-ink sm:gap-3 sm:px-4">Get started <ArrowUpRight size={16} className="hidden shrink-0 sm:block" /></Link><div className="hidden sm:block"><LandingThemeToggle /></div></div>
+          <div className="flex shrink-0 items-center justify-end gap-3 text-sm font-semibold sm:gap-5"><Link href="/login" className="inline-flex min-h-11 items-center whitespace-nowrap hover:!text-landing-blue">Log in</Link><Link href="/signup" className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap bg-landing-blue px-3 py-3 !text-landing-paper transition-colors hover:bg-landing-ink sm:gap-3 sm:px-4">Get started <ArrowUpRight size={16} className="hidden shrink-0 sm:block" /></Link><div className="hidden sm:block"><LandingThemeToggle /></div></div>
         </header>
 
         <section className="grid lg:grid-cols-2">
