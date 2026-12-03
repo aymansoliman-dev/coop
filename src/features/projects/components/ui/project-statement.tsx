@@ -21,7 +21,7 @@ export function ProjectStatement({ statement }: { statement: string }) {
             className="border-b-0 border-t-0 border-l-0 border-r"
           >
             <BookTextIcon />
-            Project Statement
+            <span className="hidden sm:inline-flex">Project Statement</span>
           </Button>
         }
       />
