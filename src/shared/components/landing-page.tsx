@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Plus } from "lucide-react";
+import { LandingThemeToggle } from "./landing-theme-toggle";
 
 const features = [
   { title: "Give ideas a home", copy: "Bring the context, the work, and the people behind a project into one place.", tag: "PROJECTS" },
@@ -19,9 +20,9 @@ const eyebrow = "text-xs font-semibold uppercase tracking-[.12em]";
 
 function Brand({ inverse = false }: { inverse?: boolean }) {
   return (
-    <Link href="/" aria-label="Coop home" className="inline-flex items-center gap-2.5">
-      <Image src="/coop.svg" width={34} height={34} alt="" className="size-[34px]" />
-      <span className={`text-[1.7rem] leading-none font-bold tracking-[-.075em] ${inverse ? "!text-landing-paper" : "!text-landing-ink"}`}>coop.</span>
+    <Link href="/" aria-label="Coop home" className="inline-flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+      <Image src="/coop.svg" width={34} height={34} alt="" className="size-7 shrink-0 sm:size-[34px]" />
+      <span className={`text-[1.4rem] leading-none font-bold tracking-[-.075em] sm:text-[1.7rem] ${inverse ? "!text-landing-paper" : "!text-landing-ink"}`}>coop.</span>
     </Link>
   );
 }
@@ -37,7 +38,7 @@ function ProjectPreview() {
           <div><p className="text-xs font-semibold tracking-wider text-landing-blue">PROJECT OVERVIEW</p><h3 className="mt-3 text-2xl leading-tight font-semibold tracking-[-.04em] sm:text-3xl">Something good<br />is brewing.</h3></div>
           <Image src="/coop.svg" alt="" width={52} height={52} className="size-12 sm:size-14" />
         </div>
-        <div className="mt-8 flex items-center justify-between border-b border-landing-ink/15 pb-4"><span className="text-xs font-medium text-landing-ink/60">COLLABORATORS</span><div className="flex [&_span+span]:-ml-2" aria-label="Three collaborators">{["A", "J", "M"].map((initial, i) => <span key={initial} className={`flex size-8 items-center justify-center rounded-full border-2 border-landing-paper text-xs font-bold ${i === 1 ? "bg-landing-cyan text-landing-ink" : "bg-landing-blue text-landing-paper"}`}>{initial}</span>)}</div></div>
+        <div className="mt-8 flex items-center justify-between border-b border-landing-ink/15 pb-4"><span className="text-xs font-medium text-landing-ink/60">COLLABORATORS</span><div className="flex [&_span+span]:-ml-2" aria-label="Three collaborators">{["A", "J", "M"].map((initial, i) => <span key={initial} className={`flex size-8 items-center justify-center rounded-full border-2 border-landing-paper text-xs font-bold ${i === 1 ? "bg-landing-cyan text-landing-on-cyan" : "bg-landing-blue text-landing-paper"}`}>{initial}</span>)}</div></div>
         <div className="flex items-center justify-between pt-5 pb-3 text-xs font-semibold tracking-wider"><span>THE TO-DO LIST</span><Plus size={16} /></div>
         <div className="flex items-center gap-3 border-t border-landing-ink/10 py-3 text-sm"><span className="flex size-5 items-center justify-center bg-landing-blue text-landing-paper"><Check size={14} /></span><span>Bring the idea to life</span><span className="ml-auto text-xs text-landing-ink/60">DONE</span></div>
         <div className="flex items-center gap-3 border-t border-landing-ink/10 py-3 text-sm"><span className="size-5 border border-landing-ink/30" /><span>Make the next thing happen</span></div>
@@ -48,12 +49,13 @@ function ProjectPreview() {
 
 export function LandingPage() {
   return (
-    <main className="overflow-hidden bg-landing-paper font-sans text-landing-ink">
+    <main className="landing-page overflow-hidden bg-landing-paper font-sans text-landing-ink">
       <div className="mx-auto max-w-[1600px]">
-        <header className="flex h-20 items-center justify-between gap-5 border-b border-landing-ink/15 px-6 lg:px-12">
+        <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-landing-ink/15 px-4 py-3 sm:h-20 sm:flex-nowrap sm:gap-5 sm:px-6 sm:py-0 lg:px-12">
           <Brand />
-          <nav aria-label="Main navigation" className="hidden items-center gap-9 text-sm font-medium md:flex [&_a:hover]:!text-landing-blue"><a href="#features">The idea</a><a href="#how-it-works">How it works</a><a href="#questions">Questions</a></nav>
-          <div className="flex items-center gap-5 text-sm font-semibold sm:gap-7"><Link href="/login" className="hover:!text-landing-blue">Log in</Link><Link href="/signup" className="inline-flex items-center gap-3 bg-landing-blue px-4 py-3 !text-landing-paper transition-colors hover:bg-landing-ink">Get started <ArrowUpRight size={16} /></Link></div>
+          <div className="sm:hidden"><LandingThemeToggle /></div>
+          <nav aria-label="Main navigation" className="hidden items-center gap-9 text-sm font-medium lg:flex [&_a:hover]:!text-landing-blue"><a href="#features">The idea</a><a href="#how-it-works">How it works</a><a href="#questions">Questions</a></nav>
+          <div className="flex w-full shrink-0 items-center justify-end gap-3 text-sm font-semibold sm:w-auto sm:gap-5"><Link href="/login" className="inline-flex min-h-11 items-center whitespace-nowrap hover:!text-landing-blue">Log in</Link><Link href="/signup" className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap bg-landing-blue px-3 py-3 !text-landing-paper transition-colors hover:bg-landing-ink sm:gap-3 sm:px-4">Get started <ArrowUpRight size={16} className="hidden shrink-0 sm:block" /></Link><div className="hidden sm:block"><LandingThemeToggle /></div></div>
         </header>
 
         <section className="grid lg:grid-cols-2">
