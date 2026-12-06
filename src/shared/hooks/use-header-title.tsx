@@ -68,7 +68,7 @@ export function useHeaderTitle() {
     return <ProfileTitle />;
   }
 
-  return <PageTitle pathname={pathname} page={currentPage} />;
+  return <PageTitle page={currentPage} />;
 }
 
 function ProjectTitle() {
@@ -115,7 +115,7 @@ function ProfileTitle() {
   );
 }
 
-function PageTitle({ pathname, page }: { pathname: string; page: string }) {
+function PageTitle({ page }: { page: string }) {
   const config = PAGE_CONFIG[page as keyof typeof PAGE_CONFIG];
 
   const title =

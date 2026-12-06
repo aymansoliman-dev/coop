@@ -14,7 +14,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/shared/components/ui/dropdown-menu";
-import { CreditCardIcon, BellIcon, User2Icon } from "lucide-react";
+import { User2Icon } from "lucide-react";
 import { LogoutIcon } from "@/assets/icons";
 import { useMe } from "@/features/auth/hooks/use-me";
 import { avatarFallbackText } from "@/shared/lib/utils";
@@ -70,12 +70,14 @@ export function NavUser() {
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuGroup className="**:cursor-pointer **:flex **:items-center **:gap-2">
-            <DropdownMenuItem render={
-              <Link href={`/profile/${me.id}`}>
-                <User2Icon />
-                Profile
-              </Link>
-            } />
+            <DropdownMenuItem
+              render={
+                <Link href={`/profile/${me.id}`}>
+                  <User2Icon />
+                  Profile
+                </Link>
+              }
+            />
             {/*<DropdownMenuItem>
               <Link href="/billing">
                 <CreditCardIcon />

@@ -55,10 +55,10 @@ function Brand({ inverse = false }: { inverse?: boolean }) {
         width={34}
         height={34}
         alt=""
-        className="size-7 shrink-0 sm:size-[34px]"
+        className="size-7 shrink-0 sm:size-8.5"
       />
       <span
-        className={`text-[1.4rem] leading-none font-bold tracking-[-.075em] sm:text-[1.7rem] ${inverse ? "!text-landing-paper" : "!text-landing-ink"}`}
+        className={`text-[1.4rem] leading-none font-bold tracking-[-.075em] sm:text-[1.7rem] ${inverse ? "text-landing-paper!" : "text-landing-ink!"}`}
       >
         coop.
       </span>
@@ -68,16 +68,16 @@ function Brand({ inverse = false }: { inverse?: boolean }) {
 
 function ProjectPreview() {
   return (
-    <div className="relative flex min-h-[390px] items-center justify-center overflow-hidden bg-landing-blue p-6 text-landing-ink sm:min-h-[480px] sm:p-10 lg:min-h-[570px]">
+    <div className="relative flex min-h-97.5 items-center justify-center overflow-hidden bg-landing-blue p-6 text-landing-ink sm:min-h-120 sm:p-10 lg:min-h-142.5">
       <div
         className="absolute -top-16 -right-12 size-64 bg-landing-cyan sm:size-80"
         aria-hidden="true"
       />
       <div
-        className="absolute -bottom-20 -left-16 size-56 border-[48px] border-landing-cyan sm:size-72 sm:border-[64px]"
+        className="absolute -bottom-20 -left-16 size-56 border-48 border-landing-cyan sm:size-72 sm:border-64"
         aria-hidden="true"
       />
-      <div className="relative w-full max-w-[430px] bg-landing-paper p-5 shadow-[12px_12px_0_0_rgba(23,33,39,0.2)] sm:p-7">
+      <div className="relative w-full max-w-107.5 bg-landing-paper p-5 shadow-[12px_12px_0_0_rgba(23,33,39,0.2)] sm:p-7">
         <div className="flex items-center justify-between border-b border-landing-ink/15 pb-4 text-xs font-medium text-landing-ink/60">
           <span>YOUR WORKSPACE</span>
           <span>•••</span>
@@ -147,7 +147,7 @@ export function LandingPage() {
           <Brand />
           <nav
             aria-label="Main navigation"
-            className="hidden items-center gap-9 text-sm font-medium lg:flex [&_a:hover]:!text-landing-blue"
+            className="hidden items-center gap-9 text-sm font-medium lg:flex [&_a:hover]:text-landing-blue!"
           >
             <a href="#features">The idea</a>
             <a href="#how-it-works">How it works</a>
@@ -156,13 +156,13 @@ export function LandingPage() {
           <div className="flex shrink-0 items-center justify-end gap-3 text-sm font-semibold sm:gap-5">
             <Link
               href="/login"
-              className="inline-flex min-h-11 items-center whitespace-nowrap hover:!text-landing-blue"
+              className="inline-flex min-h-11 items-center whitespace-nowrap hover:text-landing-blue!"
             >
               Log in
             </Link>
             <Link
               href="/signup"
-              className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap bg-landing-blue px-3 py-3 !text-landing-paper transition-colors hover:bg-landing-ink sm:gap-3 sm:px-4"
+              className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap bg-landing-blue px-3 py-3 text-landing-paper! transition-colors hover:bg-landing-ink sm:gap-3 sm:px-4"
             >
               Get started{" "}
               <ArrowUpRight size={16} className="hidden shrink-0 sm:block" />
@@ -174,17 +174,17 @@ export function LandingPage() {
         </header>
 
         <section className="grid lg:grid-cols-2">
-          <div className="flex min-h-[510px] flex-col items-start justify-center px-6 py-16 sm:px-10 lg:min-h-[620px] lg:px-12 xl:px-16">
+          <div className="flex min-h-127.5 flex-col items-start justify-center px-6 py-16 sm:px-10 lg:min-h-155 lg:px-12 xl:px-16">
             <div className="flex items-center gap-3">
               <span className="size-3 bg-landing-cyan" />
               <span className={eyebrow}>A place to make things together</span>
             </div>
-            <h1 className="mt-8 max-w-[680px] text-[clamp(3.8rem,8vw,7.5rem)] leading-[.91] font-semibold tracking-[-.075em]">
+            <h1 className="mt-8 max-w-170 text-[clamp(3.8rem,8vw,7.5rem)] leading-[.91] font-semibold tracking-[-.075em]">
               Good work
               <br />
               happens <span className="text-landing-blue">together.</span>
             </h1>
-            <p className="mt-7 max-w-[400px] text-base leading-relaxed text-landing-ink/70 sm:text-lg">
+            <p className="mt-7 max-w-100 text-base leading-relaxed text-landing-ink/70 sm:text-lg">
               For the projects you care about and the people you make them with.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-7">
@@ -193,7 +193,7 @@ export function LandingPage() {
               </Link>
               <a
                 href="#features"
-                className="inline-flex items-center gap-3 text-sm font-semibold hover:!text-landing-blue"
+                className="inline-flex items-center gap-3 text-sm font-semibold hover:text-landing-blue!"
               >
                 Explore Coop <ArrowDown size={17} />
               </a>
@@ -203,13 +203,13 @@ export function LandingPage() {
         </section>
 
         <div className="flex flex-col gap-8 border-b border-landing-ink/15 bg-landing-surface px-6 py-10 sm:px-10 lg:flex-row lg:items-center lg:justify-between lg:px-12 xl:px-16">
-          <p className="max-w-[570px] text-lg leading-relaxed font-medium tracking-[-.02em] sm:text-xl">
+          <p className="max-w-142.5 text-lg leading-relaxed font-medium tracking-[-.02em] sm:text-xl">
             There&apos;s a lot between “what if?” and “we did it.”{" "}
             <span className="text-landing-ink/55">
               Coop brings your projects, tasks, and people together.
             </span>
           </p>
-          <div className="flex flex-wrap gap-x-10 gap-y-4 text-xs font-semibold tracking-[.1em]">
+          <div className="flex flex-wrap gap-x-10 gap-y-4 text-xs font-semibold tracking-widest">
             <span className="flex items-center gap-2">
               <span className="size-2.5 bg-landing-blue" /> PROJECTS
             </span>
@@ -235,7 +235,7 @@ export function LandingPage() {
                 More making things.
               </h2>
             </div>
-            <p className="max-w-[290px] text-base leading-relaxed text-landing-ink/65">
+            <p className="max-w-72.5 text-base leading-relaxed text-landing-ink/65">
               A little structure goes a long way when you&apos;re building
               something with others.
             </p>
@@ -244,7 +244,7 @@ export function LandingPage() {
             {features.map((feature, i) => (
               <article
                 key={feature.tag}
-                className="flex min-h-[260px] flex-col bg-landing-paper p-7 sm:p-8 md:row-span-3 md:grid md:grid-rows-subgrid"
+                className="flex min-h-65 flex-col bg-landing-paper p-7 sm:p-8 md:row-span-3 md:grid md:grid-rows-subgrid"
               >
                 <div className="flex items-center justify-between">
                   <span className={`${eyebrow} text-landing-ink/55`}>
@@ -254,10 +254,10 @@ export function LandingPage() {
                     className={`size-5 ${i === 1 ? "bg-landing-cyan" : i === 2 ? "bg-landing-ink" : "bg-landing-blue"}`}
                   />
                 </div>
-                <h3 className="mt-auto pt-16 text-2xl font-semibold tracking-[-.05em] md:mt-0">
+                <h3 className="mt-auto pt-16 text-2xl font-semibold tracking-tighter md:mt-0">
                   {feature.title}
                 </h3>
-                <p className="mt-3 max-w-[300px] text-sm leading-relaxed text-landing-ink/65">
+                <p className="mt-3 max-w-75 text-sm leading-relaxed text-landing-ink/65">
                   {feature.copy}
                 </p>
               </article>
@@ -275,7 +275,7 @@ export function LandingPage() {
               <br />
               <span className="text-landing-ink/45">All the moving parts.</span>
             </h2>
-            <p className="mt-7 max-w-[420px] text-base leading-relaxed text-landing-ink/65">
+            <p className="mt-7 max-w-105 text-base leading-relaxed text-landing-ink/65">
               From the first rough idea to the next task on your list, keep the
               work connected to the people doing it.
             </p>
@@ -283,13 +283,13 @@ export function LandingPage() {
               Make your space <ArrowUpRight size={18} />
             </Link>
           </div>
-          <div className="flex min-h-[340px] items-center justify-center bg-landing-paper p-12 text-landing-ink sm:min-h-[470px]">
+          <div className="flex min-h-85 items-center justify-center bg-landing-paper p-12 text-landing-ink sm:min-h-117.5">
             <Image
               src="/coop.svg"
               width={360}
               height={360}
               alt=""
-              className="w-full max-w-[330px]"
+              className="w-full max-w-82.5"
             />
           </div>
         </section>
@@ -305,7 +305,7 @@ export function LandingPage() {
                 From idea to in motion.
               </h2>
             </div>
-            <p className="max-w-[290px] text-base leading-relaxed text-landing-ink/65">
+            <p className="max-w-72.5 text-base leading-relaxed text-landing-ink/65">
               A good project starts somewhere. Here&apos;s a place to begin.
             </p>
           </div>
@@ -348,7 +348,7 @@ export function LandingPage() {
               you might ask.
             </h2>
           </div>
-          <div className="border-t border-landing-ink/20 [&_details]:border-b [&_details]:border-landing-ink/20 [&_details[open]_summary_svg]:rotate-45 [&_p]:max-w-[36rem] [&_p]:pb-6 [&_p]:text-sm [&_p]:leading-relaxed [&_p]:text-landing-ink/65 [&_summary]:flex [&_summary]:cursor-pointer [&_summary]:list-none [&_summary]:items-center [&_summary]:justify-between [&_summary]:gap-4 [&_summary]:py-6 [&_summary]:font-semibold [&_summary::-webkit-details-marker]:hidden">
+          <div className="border-t border-landing-ink/20 [&_details]:border-b [&_details]:border-landing-ink/20 [&_details[open]_summary_svg]:rotate-45 [&_p]:max-w-xl [&_p]:pb-6 [&_p]:text-sm [&_p]:leading-relaxed [&_p]:text-landing-ink/65 [&_summary]:flex [&_summary]:cursor-pointer [&_summary]:list-none [&_summary]:items-center [&_summary]:justify-between [&_summary]:gap-4 [&_summary]:py-6 [&_summary]:font-semibold [&_summary::-webkit-details-marker]:hidden">
             <details>
               <summary>
                 What is Coop for?
@@ -393,7 +393,7 @@ export function LandingPage() {
           </div>
           <Link
             href="/signup"
-            className="inline-flex items-center gap-10 bg-landing-paper px-5 py-4 text-sm font-semibold !text-landing-ink hover:bg-landing-blue"
+            className="inline-flex items-center gap-10 bg-landing-paper px-5 py-4 text-sm font-semibold text-landing-ink! hover:bg-landing-blue"
           >
             Get started <ArrowUpRight size={18} />
           </Link>
@@ -402,12 +402,12 @@ export function LandingPage() {
           <Brand />
           <p className="text-sm text-landing-ink/60">A little more together.</p>
           <div className="flex gap-7 text-sm font-semibold">
-            <Link href="/login" className="hover:!text-landing-blue">
+            <Link href="/login" className="hover:text-landing-blue!">
               Log in
             </Link>
             <Link
               href="/signup"
-              className="inline-flex items-center gap-2 hover:!text-landing-blue"
+              className="inline-flex items-center gap-2 hover:text-landing-blue!"
             >
               Get started <ArrowUpRight size={16} />
             </Link>

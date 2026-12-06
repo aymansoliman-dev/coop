@@ -41,8 +41,6 @@ export async function getRoles(): Promise<string[]> {
     }
 
     throw new Error("Invalid roles response");
-  } catch (err) {
-    throw err;
   } finally {
     clearTimeout(timeoutId);
   }

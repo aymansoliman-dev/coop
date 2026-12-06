@@ -16,7 +16,7 @@ import { CountryPreview } from "@/shared/components/ui/country-flag";
 import { UserSocialLinks } from "@/features/profiles/components/user-social-links";
 
 export function BasicInfo() {
-  const { data: profile, isPending } = useProfile();
+  const { data: profile } = useProfile();
 
   return (
     <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-end">

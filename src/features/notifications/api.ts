@@ -24,8 +24,6 @@ export async function getNotifications() {
       throw new Error(data.error || "Failed to fetch notifications!");
 
     return data;
-  } catch (err) {
-    throw err;
   } finally {
     clearTimeout(timeoutId);
   }
