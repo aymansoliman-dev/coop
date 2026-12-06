@@ -32,8 +32,6 @@ export async function fetchStackCatalog() {
       .map((icon) => ({
         name: icon.name,
       }));
-  } catch (err) {
-    throw err;
   } finally {
     clearTimeout(timeoutId);
   }

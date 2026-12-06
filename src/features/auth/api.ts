@@ -30,8 +30,6 @@ export async function signup(data: SignupData) {
     }
 
     return responseData;
-  } catch (err) {
-    throw err;
   } finally {
     clearTimeout(timeoutId);
   }

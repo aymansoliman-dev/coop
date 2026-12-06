@@ -9,8 +9,6 @@ import {
   SidebarMenu,
   SidebarMenuButton,
 } from "@/shared/components/ui/sidebar";
-import { UsersIcon } from "lucide-react";
-
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
