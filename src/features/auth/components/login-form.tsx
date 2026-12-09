@@ -11,9 +11,7 @@ import {
 } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
 import { Spinner } from "@/shared/components/ui/spinner";
-import { type ComponentProps, useEffect } from "react";
-import Image from "next/image";
-import coop from "@/../public/coop.svg";
+import { type ComponentProps, useState } from "react";
 import { useLogin } from "@/features/auth/hooks/use-login";
 import { useAuthUiStore } from "@/features/auth/stores/auth-ui-store";
 import { EyeClosedIcon, EyeIcon } from "lucide-react";
@@ -44,12 +42,9 @@ export function LoginForm({ className, ...props }: ComponentProps<"div">) {
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <form method="POST" onSubmit={handleSubmit}>
         <FieldGroup>
-          <div className="flex flex-col items-center gap-2 text-center">
-            <div className="flex size-8 items-center justify-center">
-              <Image src={coop} alt="coop" />
-            </div>
-            <span className="sr-only">coop</span>
-            <h1 className="text-xl font-bold">coop.</h1>
+          <div className="flex flex-col gap-3">
+            <span className="text-xs font-semibold uppercase tracking-widest text-landing-blue">Your workspace awaits</span>
+            <h1 className="text-balance text-4xl font-medium tracking-tight">Welcome back.</h1>
             <FieldDescription>
               Don&apos;t have an account? <Link href="/signup">Sign up</Link>
             </FieldDescription>
@@ -91,6 +86,8 @@ export function LoginForm({ className, ...props }: ComponentProps<"div">) {
                 required
               />
               <Button
+                type="button"
+                aria-label={passwordIsVisible ? "Hide password" : "Show password"}
                 variant="secondary"
                 onClick={togglePasswordVisible}
                 className="border-none h-full aspect-square py-[.7rem]"
@@ -102,7 +99,7 @@ export function LoginForm({ className, ...props }: ComponentProps<"div">) {
           </Field>
           <Field>
             <Button type="submit" disabled={isPending} className="h-10">
-              {isPending ? <Spinner color="black" /> : <span>Log in</span>}
+              {isPending ? <Spinner /> : <span>Log in</span>}
             </Button>
           </Field>
           <FieldSeparator>Or</FieldSeparator>

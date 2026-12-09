@@ -49,7 +49,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <AppSidebar variant="inset" />
       </div>
 
-      <div className="workspace-glow">
+      <div className="min-h-0 min-w-0 bg-background text-foreground">
         <SiteHeader />
 
         <SidebarInset>

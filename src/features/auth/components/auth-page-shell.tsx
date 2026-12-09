@@ -1,0 +1,35 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { LandingThemeToggle } from "@/shared/components/landing-theme-toggle";
+
+export function AuthPageShell({ children }: { children: React.ReactNode }) {
+  return (
+    <main className="landing-page flex min-h-svh flex-col bg-landing-paper text-landing-ink lg:flex-row">
+      <aside className="flex flex-col justify-between gap-8 bg-landing-surface p-6 sm:p-10 lg:min-h-svh lg:w-[46%] lg:gap-16 lg:p-12">
+        <Link href="/" aria-label="Coop home" className="inline-flex w-fit items-center gap-2">
+          <Image src="/coop.svg" width={34} height={34} alt="" />
+          <span className="text-3xl font-bold tracking-tight">coop.</span>
+        </Link>
+        <div className="flex max-w-xl flex-col gap-6">
+          <span className="text-xs font-semibold uppercase tracking-widest text-landing-blue">A home for making things</span>
+          <p className="text-balance text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+            Good ideas are better together<span className="text-landing-blue">.</span>
+          </p>
+          <p className="max-w-md text-base leading-relaxed text-landing-ink/70">
+            Bring your projects, your people, and your progress together in one place.
+          </p>
+        </div>
+        <div className="flex items-center justify-between gap-4 border-t border-landing-ink/20 pt-5">
+          <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium hover:text-landing-blue">
+            Back to home <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+          <LandingThemeToggle />
+        </div>
+      </aside>
+      <section className="flex flex-1 items-center justify-center px-6 py-12 sm:px-10">
+        <div className="w-full max-w-md">{children}</div>
+      </section>
+    </main>
+  );
+}

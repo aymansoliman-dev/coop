@@ -8,7 +8,7 @@ export function SiteHeader() {
   const title = useHeaderTitle();
 
   return (
-    <header className="z-50 h-(--header-height) flex justify-between border-b transition-[width,height] ease-linear overflow-hidden">
+    <header className="z-50 flex h-(--header-height) justify-between overflow-hidden border-b bg-background text-foreground transition-[width,height] ease-linear">
       <SidebarTrigger
         className="aspect-square p-6"
         style={{ borderRight: "1px solid var(--border)" }}

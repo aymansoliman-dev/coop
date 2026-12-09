@@ -10,9 +10,7 @@ import {
 } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
 import { Spinner } from "@/shared/components/ui/spinner";
-import { type ComponentProps, useEffect } from "react";
-import Image from "next/image";
-import coop from "@/../public/coop.svg";
+import { type ComponentProps, useState } from "react";
 import { useSignup } from "@/features/auth/hooks/use-signup";
 import {
   CheckCircle2,
@@ -65,13 +63,10 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
         onSubmit={handleSubmit(onSubmit)}
         className="flex flex-col gap-4"
       >
-        <div className="flex flex-col items-center gap-2 text-center">
-          <div className="flex size-8 items-center justify-center">
-            <Image src={coop} alt="coop" />
-          </div>
-          <span className="sr-only">coop</span>
-          <h1 className="text-xl font-bold">coop.</h1>
-          <p className="text-muted-foreground text-sm">
+        <div className="flex flex-col gap-3">
+          <span className="text-xs font-semibold uppercase tracking-widest text-landing-blue">Let&apos;s make something</span>
+          <h1 className="text-balance text-4xl font-medium tracking-tight">Get started.</h1>
+          <p className="text-sm text-muted-foreground">
             Already have an account? <Link href="/login">Log in</Link>
           </p>
         </div>
@@ -221,6 +216,7 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
               />
               <Button
                 type="button"
+                aria-label={passwordIsVisible ? "Hide password" : "Show password"}
                 variant="secondary"
                 onClick={togglePasswordVisible}
                 className="border-none h-full aspect-square py-[.7rem]"
@@ -234,7 +230,7 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
         <FieldGroup>
           <Field>
             <Button type="submit" disabled={isPending} className="h-10">
-              {isPending ? <Spinner color="black" /> : <span>Sign up</span>}
+              {isPending ? <Spinner /> : <span>Sign up</span>}
             </Button>
           </Field>
           <FieldSeparator>Or</FieldSeparator>
