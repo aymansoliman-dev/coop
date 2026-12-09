@@ -11,7 +11,7 @@ import {
 } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
 import { Spinner } from "@/shared/components/ui/spinner";
-import { type ComponentProps, useState } from "react";
+import { type ComponentProps, useEffect } from "react";
 import { useLogin } from "@/features/auth/hooks/use-login";
 import { useAuthUiStore } from "@/features/auth/stores/auth-ui-store";
 import { EyeClosedIcon, EyeIcon } from "lucide-react";

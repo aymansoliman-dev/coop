@@ -10,7 +10,7 @@ import {
 } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
 import { Spinner } from "@/shared/components/ui/spinner";
-import { type ComponentProps, useState } from "react";
+import { type ComponentProps, useEffect } from "react";
 import { useSignup } from "@/features/auth/hooks/use-signup";
 import {
   CheckCircle2,
