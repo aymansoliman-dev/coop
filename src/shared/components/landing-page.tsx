@@ -40,7 +40,7 @@ const steps = [
 ];
 
 const primaryButton =
-  "inline-flex items-center justify-between gap-8 bg-landing-ink px-5 py-4 text-sm font-semibold !text-landing-paper transition-colors hover:bg-landing-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-blue";
+  "inline-flex min-h-12 items-center justify-between gap-8 rounded-md bg-landing-ink px-5 py-3 text-sm font-semibold !text-landing-paper transition-colors hover:bg-landing-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-blue";
 const eyebrow = "text-xs font-semibold uppercase tracking-[.12em]";
 
 function Brand({ inverse = false }: { inverse?: boolean }) {
@@ -68,71 +68,50 @@ function Brand({ inverse = false }: { inverse?: boolean }) {
 
 function ProjectPreview() {
   return (
-    <div className="relative flex min-h-97.5 items-center justify-center overflow-hidden bg-landing-blue p-6 text-landing-ink sm:min-h-120 sm:p-10 lg:min-h-142.5">
-      <div
-        className="absolute -top-16 -right-12 size-64 bg-landing-cyan sm:size-80"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute -bottom-20 -left-16 size-56 border-48 border-landing-cyan sm:size-72 sm:border-64"
-        aria-hidden="true"
-      />
-      <div className="relative w-full max-w-107.5 bg-landing-paper p-5 shadow-[12px_12px_0_0_rgba(23,33,39,0.2)] sm:p-7">
-        <div className="flex items-center justify-between border-b border-landing-ink/15 pb-4 text-xs font-medium text-landing-ink/60">
-          <span>YOUR WORKSPACE</span>
-          <span>•••</span>
-        </div>
-        <div className="flex items-start justify-between gap-4 pt-7">
-          <div>
-            <p className="text-xs font-semibold tracking-wider text-landing-blue">
-              PROJECT OVERVIEW
-            </p>
-            <h3 className="mt-3 text-2xl leading-tight font-semibold tracking-[-.04em] sm:text-3xl">
-              Something good
-              <br />
-              is brewing.
-            </h3>
+    <div className="rounded-lg border border-landing-ink/10 bg-landing-surface p-4 sm:p-8 lg:p-12">
+      <div className="mx-auto max-w-5xl overflow-hidden rounded-md border border-landing-ink/15 bg-landing-paper shadow-xl shadow-landing-ink/5">
+        <div className="flex items-center justify-between gap-4 border-b border-landing-ink/10 px-5 py-4 text-sm sm:px-7">
+          <div className="flex items-center gap-3">
+            <Image src="/coop.svg" alt="" width={26} height={26} />
+            <span className="font-semibold">Your workspace</span>
+            <span className="text-landing-ink/50">/</span>
+            <span className="text-landing-ink/65">Project overview</span>
           </div>
-          <Image
-            src="/coop.svg"
-            alt=""
-            width={52}
-            height={52}
-            className="size-12 sm:size-14"
-          />
+          <span className="hidden rounded-full bg-landing-surface px-3 py-1 text-xs font-medium sm:inline-flex">In progress</span>
         </div>
-        <div className="mt-8 flex items-center justify-between border-b border-landing-ink/15 pb-4">
-          <span className="text-xs font-medium text-landing-ink/60">
-            COLLABORATORS
-          </span>
-          <div
-            className="flex [&_span+span]:-ml-2"
-            aria-label="Three collaborators"
-          >
-            {["A", "J", "M"].map((initial, i) => (
-              <span
-                key={initial}
-                className={`flex size-8 items-center justify-center rounded-full border-2 border-landing-paper text-xs font-bold ${i === 1 ? "bg-landing-cyan text-landing-on-cyan" : "bg-landing-blue text-landing-paper"}`}
-              >
-                {initial}
-              </span>
-            ))}
+        <div className="grid gap-8 p-5 sm:p-7 md:grid-cols-[1fr_1.15fr] md:gap-12">
+          <div className="flex flex-col items-start gap-4">
+            <span className="rounded bg-landing-surface px-2 py-1 font-mono text-xs text-landing-blue">PROJECT / OVERVIEW</span>
+            <h3 className="text-balance text-3xl font-semibold tracking-[-.05em] sm:text-4xl">Something good is brewing.</h3>
+            <p className="max-w-sm text-sm leading-relaxed text-landing-ink/65">A little space for the ideas, people, and details that make a project happen.</p>
+            <div className="flex items-center gap-3 pt-3">
+              <div className="flex [&_span+span]:-ml-2" aria-label="Three collaborators">
+                {["A", "J", "M"].map((initial, i) => (
+                  <span key={initial} className={`flex size-8 items-center justify-center rounded-full border-2 border-landing-paper text-xs font-bold ${i === 1 ? "bg-landing-cyan text-landing-on-cyan" : "bg-landing-blue text-landing-paper"}`}>{initial}</span>
+                ))}
+              </div>
+              <span className="text-xs text-landing-ink/60">Making it together</span>
+            </div>
           </div>
-        </div>
-        <div className="flex items-center justify-between pt-5 pb-3 text-xs font-semibold tracking-wider">
-          <span>THE TO-DO LIST</span>
-          <Plus size={16} />
-        </div>
-        <div className="flex items-center gap-3 border-t border-landing-ink/10 py-3 text-sm">
-          <span className="flex size-5 items-center justify-center bg-landing-blue text-landing-paper">
-            <Check size={14} />
-          </span>
-          <span>Bring the idea to life</span>
-          <span className="ml-auto text-xs text-landing-ink/60">DONE</span>
-        </div>
-        <div className="flex items-center gap-3 border-t border-landing-ink/10 py-3 text-sm">
-          <span className="size-5 border border-landing-ink/30" />
-          <span>Make the next thing happen</span>
+          <div className="rounded-md border border-landing-ink/10 bg-landing-surface/50 p-5">
+            <div className="flex items-center justify-between pb-4 text-sm font-semibold">
+              <span>Next up</span>
+              <Plus size={16} aria-hidden="true" />
+            </div>
+            <div className="flex items-center gap-3 border-t border-landing-ink/10 py-4 text-sm">
+              <span className="flex size-5 items-center justify-center rounded bg-landing-blue text-landing-paper"><Check size={14} aria-hidden="true" /></span>
+              <span>Bring the idea to life</span>
+              <span className="ml-auto text-xs text-landing-ink/60">Done</span>
+            </div>
+            <div className="flex items-center gap-3 border-t border-landing-ink/10 py-4 text-sm">
+              <span className="size-5 rounded border border-landing-ink/30" />
+              <span>Make the next thing happen</span>
+            </div>
+            <div className="flex items-center gap-3 border-t border-landing-ink/10 pt-4 text-sm">
+              <span className="size-5 rounded border border-landing-ink/30" />
+              <span>Share it with the team</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -162,7 +141,7 @@ export function LandingPage() {
             </Link>
             <Link
               href="/signup"
-              className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap bg-landing-blue px-3 py-3 text-landing-paper! transition-colors hover:bg-landing-ink sm:gap-3 sm:px-4"
+              className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-md bg-landing-ink px-3 py-3 text-landing-paper! transition-colors hover:bg-landing-blue sm:gap-3 sm:px-4"
             >
               Get started{" "}
               <ArrowUpRight size={16} className="hidden shrink-0 sm:block" />
@@ -173,33 +152,25 @@ export function LandingPage() {
           </div>
         </header>
 
-        <section className="grid lg:grid-cols-2">
-          <div className="flex min-h-127.5 flex-col items-start justify-center px-6 py-16 sm:px-10 lg:min-h-155 lg:px-12 xl:px-16">
-            <div className="flex items-center gap-3">
-              <span className="size-3 bg-landing-cyan" />
-              <span className={eyebrow}>A place to make things together</span>
-            </div>
-            <h1 className="mt-8 max-w-170 text-[clamp(3.8rem,8vw,7.5rem)] leading-[.91] font-semibold tracking-[-.075em]">
-              Good work
-              <br />
-              happens <span className="text-landing-blue">together.</span>
+        <section className="landing-hero px-6 pt-16 pb-8 sm:px-10 sm:pt-20 lg:px-12 lg:pt-24 xl:px-16">
+          <div className="flex max-w-5xl flex-col items-start">
+            <span className={`${eyebrow} text-landing-blue`}>A place to make things together</span>
+            <h1 className="mt-5 max-w-4xl text-balance text-[clamp(3.5rem,7vw,6.5rem)] leading-[.98] font-medium tracking-[-.065em]">
+              Good work happens together.
             </h1>
-            <p className="mt-7 max-w-100 text-base leading-relaxed text-landing-ink/70 sm:text-lg">
-              For the projects you care about and the people you make them with.
+            <p className="mt-7 max-w-2xl text-base leading-relaxed text-landing-ink/70 sm:text-lg">
+              Bring your projects, tasks, and people together in one clear, collaborative workspace.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-7">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link href="/signup" className={primaryButton}>
                 Get started <ArrowUpRight size={18} />
               </Link>
-              <a
-                href="#features"
-                className="inline-flex items-center gap-3 text-sm font-semibold hover:text-landing-blue!"
-              >
+              <a href="#features" className="inline-flex min-h-12 items-center gap-3 rounded-md border border-landing-ink/30 px-5 text-sm font-semibold transition-colors hover:border-landing-blue hover:text-landing-blue!">
                 Explore Coop <ArrowDown size={17} />
               </a>
             </div>
           </div>
-          <ProjectPreview />
+          <div className="mt-14 sm:mt-20"><ProjectPreview /></div>
         </section>
 
         <div className="flex flex-col gap-8 border-b border-landing-ink/15 bg-landing-surface px-6 py-10 sm:px-10 lg:flex-row lg:items-center lg:justify-between lg:px-12 xl:px-16">
@@ -393,7 +364,7 @@ export function LandingPage() {
           </div>
           <Link
             href="/signup"
-            className="inline-flex items-center gap-10 bg-landing-paper px-5 py-4 text-sm font-semibold text-landing-ink! hover:bg-landing-blue"
+            className="inline-flex items-center gap-10 rounded-md bg-landing-paper px-5 py-4 text-sm font-semibold text-landing-ink! transition-opacity hover:opacity-80"
           >
             Get started <ArrowUpRight size={18} />
           </Link>

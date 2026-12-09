@@ -41,48 +41,12 @@ button {
   }
 }
 
-/* main {
-  height: 100dvh;
-  overflow: hidden;
-} */
-
 main > div {
   flex-grow: 1;
 }
 
 .page-transition {
   animation: fadeIn 0.5s ease;
-}
-
-.banner {
-  --theme: #7ff0ea;
-
-  /* light mode */
-  --banner-base: #f4f8f8;
-  --glow-l: 0.86;
-  --glow-c: 0.09;
-  --glow-a: 0.55;
-  --edge-l: 0.7;
-
-  background:
-    radial-gradient(
-      ellipse 45% 120% at 8% 0%,
-      oklch(
-        from var(--theme) var(--glow-l) min(c, var(--glow-c)) h / var(--glow-a)
-      ),
-      transparent 70%
-    ),
-    var(--banner-base);
-  border-bottom: 1px solid
-    oklch(from var(--theme) var(--edge-l) min(c, 0.08) h / 0.45);
-}
-
-.dark .banner {
-  --banner-base: #0a1214;
-  --glow-l: 0.45;
-  --glow-c: 0.1;
-  --glow-a: 0.28;
-  --edge-l: 0.45;
 }
 
 @keyframes fadeIn {
@@ -169,6 +133,13 @@ main > div {
   --landing-cyan: #00c9dc;
 }
 
+.landing-hero {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--landing-blue) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--landing-blue) 5%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
 @property --theme {
   syntax: "<color>";
   inherits: true;
@@ -176,9 +147,9 @@ main > div {
 }
 
 :root {
-  transition: --theme 300ms ease; /* only the glow reads --theme, so only it animates */
+  transition: --theme 300ms ease;
 
-  --radius: 0;
+  --radius: 0.375rem;
   --background: #ffffff;
   --foreground: #172127;
   --card: #ffffff;
@@ -246,58 +217,6 @@ main > div {
   --sidebar-ring: #83aeff;
 }
 
-/* the only thing that uses --theme */
-.workspace-glow {
-  --glow-l: 0.86;
-  --glow-c: 0.09;
-  --glow-a: 0.55;
-  background: radial-gradient(
-    ellipse 45% 100% at 8% 0%,
-    oklch(
-      from var(--theme) var(--glow-l) min(c, var(--glow-c)) h / var(--glow-a)
-    ),
-    transparent 70%
-  );
-}
-.dark .workspace-glow {
-  --glow-l: 0.45;
-  --glow-c: 0.1;
-  --glow-a: 0.28;
-}
-
-.card-glow {
-  --glow: var(--theme); /* default: the page theme; override per card */
-  --glow-l: 0.86;
-  --glow-c: 0.09;
-  --glow-a: 0.5;
-  --edge-l: 0.7;
-
-  position: relative;
-  isolation: isolate; /* keeps the glow behind the card's content, above its background */
-}
-
-.card-glow::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 70% 90% at 0% 0%,
-    oklch(
-      from var(--glow) var(--glow-l) min(c, var(--glow-c)) h / var(--glow-a)
-    ),
-    transparent 70%
-  );
-}
-
-.dark .card-glow {
-  --glow-l: 0.45;
-  --glow-c: 0.1;
-  --glow-a: 0.28;
-  --edge-l: 0.45;
-}
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -311,13 +230,6 @@ main > div {
 }
 
 @layer components {
-  button,
-  input,
-  textarea,
-  select {
-    border-radius: 0;
-  }
-
   input,
   textarea,
   select,
@@ -333,34 +245,4 @@ main > div {
     background: var(--accent);
     color: var(--accent-foreground);
   }
-}
-
-@keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-
-  100% {
-    transform: translateX(300%);
-  }
-}
-
-.shimmer {
-  position: relative;
-  overflow: hidden;
-}
-
-.shimmer::after {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 45%;
-  content: "";
-  pointer-events: none;
-  background: linear-gradient(
-    110deg,
-    transparent,
-    color-mix(in srgb, white 35%, transparent),
-    transparent
-  );
-  animation: shimmer 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
