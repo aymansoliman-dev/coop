@@ -57,11 +57,11 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
   }
 
   return (
-    <div className={cn("flex flex-col gap-6", className)} {...props}>
+    <div className={cn("flex flex-col gap-4", className)} {...props}>
       <form
         method="POST"
         onSubmit={handleSubmit(onSubmit)}
-        className="flex flex-col gap-4"
+        className="flex flex-col gap-3"
       >
         <div className="flex flex-col gap-3">
           <span className="text-xs font-semibold uppercase tracking-widest text-landing-blue">
@@ -104,7 +104,7 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
             />
           </Field>
         </FieldGroup>
-        <FieldGroup className="gap-4">
+        <FieldGroup className="gap-3">
           <Field className="flex-row gap-0 border">
             <FieldLabel
               htmlFor="email"
@@ -233,31 +233,31 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
             </div>
           </Field>
         </FieldGroup>
-        <FieldGroup>
+        <FieldGroup className="gap-4">
           <Field>
             <Button type="submit" disabled={isPending} className="h-10">
               {isPending ? <Spinner /> : <span>Sign up</span>}
             </Button>
           </Field>
           <FieldSeparator>Or</FieldSeparator>
-          <div className="flex flex-col md:flex-row gap-4">
-            <Field>
+          <div className="flex flex-col gap-3 min-[380px]:flex-row">
+            <Field className="min-w-0">
               <Button
                 variant="outline"
                 type="button"
                 disabled={isPending}
-                className="border"
+                className="border px-2 text-xs sm:text-sm"
               >
                 <GitHubIcon className="size-5" />
                 Continue with GitHub
               </Button>
             </Field>
-            <Field>
+            <Field className="min-w-0">
               <Button
                 variant="outline"
                 type="button"
                 disabled={isPending}
-                className="border"
+                className="border px-2 text-xs sm:text-sm"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                   <path

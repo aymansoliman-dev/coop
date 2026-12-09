@@ -39,9 +39,9 @@ export function LoginForm({ className, ...props }: ComponentProps<"div">) {
   }
 
   return (
-    <div className={cn("flex flex-col gap-6", className)} {...props}>
+    <div className={cn("flex flex-col gap-4", className)} {...props}>
       <form method="POST" onSubmit={handleSubmit}>
-        <FieldGroup>
+        <FieldGroup className="gap-4">
           <div className="flex flex-col gap-3">
             <span className="text-xs font-semibold uppercase tracking-widest text-landing-blue">
               Your workspace awaits
