@@ -40,7 +40,7 @@ const steps = [
 ];
 
 const primaryButton =
-  "inline-flex min-h-12 items-center justify-between gap-8 rounded-md bg-landing-ink px-5 py-3 text-sm font-semibold !text-landing-paper transition-colors hover:bg-landing-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-blue";
+  "inline-flex min-h-12 items-center justify-between gap-8 rounded-md bg-landing-ink px-5 py-3 text-sm font-semibold !text-landing-paper transition-colors hover:bg-landing-purple focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-landing-purple";
 const eyebrow = "text-xs font-semibold uppercase tracking-[.12em]";
 
 function Brand({ inverse = false }: { inverse?: boolean }) {
@@ -68,27 +68,59 @@ function Brand({ inverse = false }: { inverse?: boolean }) {
 
 function FeatureVisual({ index }: { index: number }) {
   return (
-    <div className={`feature-visual feature-visual-${index} flex h-60 items-center justify-center overflow-hidden p-6`} aria-hidden="true">
+    <div
+      className={`feature-visual feature-visual-${index} flex h-60 items-center justify-center overflow-hidden p-6`}
+      aria-hidden="true"
+    >
       {index === 0 ? (
         <div className="w-full max-w-56 rounded-md border border-landing-ink/10 bg-landing-paper p-4 text-landing-ink shadow-xl">
-          <div className="flex items-center justify-between text-xs font-semibold"><span>Brand refresh</span><span className="text-landing-blue">•••</span></div>
-          <div className="mt-6 h-1.5 rounded-full bg-landing-surface"><div className="h-full w-2/3 rounded-full bg-landing-blue" /></div>
-          <div className="mt-3 flex justify-between text-xs text-landing-ink/60"><span>Project progress</span><span>In progress</span></div>
+          <div className="flex items-center justify-between text-xs font-semibold">
+            <span>Brand refresh</span>
+            <span className="text-landing-purple">•••</span>
+          </div>
+          <div className="mt-6 h-1.5 rounded-full bg-landing-surface">
+            <div className="h-full w-2/3 rounded-full bg-landing-purple" />
+          </div>
+          <div className="mt-3 flex justify-between text-xs text-landing-ink/60">
+            <span>Project progress</span>
+            <span>In progress</span>
+          </div>
         </div>
       ) : index === 1 ? (
         <div className="w-full max-w-56 rounded-md border border-landing-ink/10 bg-landing-paper p-4 text-landing-ink shadow-xl">
           <div className="text-xs font-semibold">This week</div>
-          {["Gather ideas", "Review together", "Share the work"].map((task, i) => (
-            <div key={task} className="flex items-center gap-2 border-t border-landing-ink/10 py-3 text-xs first:mt-3">
-              <span className={`flex size-4 items-center justify-center rounded border ${i === 0 ? "border-landing-blue bg-landing-blue text-landing-paper" : "border-landing-ink/25"}`}>{i === 0 && <Check size={12} />}</span>{task}
-            </div>
-          ))}
+          {["Gather ideas", "Review together", "Share the work"].map(
+            (task, i) => (
+              <div
+                key={task}
+                className="flex items-center gap-2 border-t border-landing-ink/10 py-3 text-xs first:mt-3"
+              >
+                <span
+                  className={`flex size-4 items-center justify-center rounded border ${i === 0 ? "border-landing-purple bg-landing-purple text-landing-paper" : "border-landing-ink/25"}`}
+                >
+                  {i === 0 && <Check size={12} />}
+                </span>
+                {task}
+              </div>
+            ),
+          )}
         </div>
       ) : (
         <div className="w-full max-w-56 rounded-md border border-landing-ink/10 bg-landing-paper p-4 text-landing-ink shadow-xl">
           <div className="text-xs font-semibold">Your people</div>
-          <div className="mt-5 flex [&_span+span]:-ml-2">{["A", "J", "M", "+"].map((initial, i) => <span key={initial} className={`flex size-10 items-center justify-center rounded-full border-2 border-landing-paper text-xs font-semibold ${i % 2 ? "bg-landing-cyan text-landing-on-cyan" : "bg-landing-blue text-landing-paper"}`}>{initial}</span>)}</div>
-          <p className="mt-4 text-xs text-landing-ink/60">Better work, together.</p>
+          <div className="mt-5 flex [&_span+span]:-ml-2">
+            {["A", "J", "M", "+"].map((initial, i) => (
+              <span
+                key={initial}
+                className={`flex size-10 items-center justify-center rounded-full border-2 border-landing-paper text-xs font-semibold ${i % 2 ? "bg-landing-lavender text-landing-on-cyan" : "bg-landing-purple text-landing-paper"}`}
+              >
+                {initial}
+              </span>
+            ))}
+          </div>
+          <p className="mt-4 text-xs text-landing-ink/60">
+            Better work, together.
+          </p>
         </div>
       )}
     </div>
@@ -106,20 +138,39 @@ function ProjectPreview() {
             <span className="text-landing-ink/50">/</span>
             <span className="text-landing-ink/65">Project overview</span>
           </div>
-          <span className="hidden rounded-full bg-landing-surface px-3 py-1 text-xs font-medium sm:inline-flex">In progress</span>
+          <span className="hidden rounded-full bg-landing-surface px-3 py-1 text-xs font-medium sm:inline-flex">
+            In progress
+          </span>
         </div>
         <div className="grid gap-8 p-5 sm:p-7 md:grid-cols-[1fr_1.15fr] md:gap-12">
           <div className="flex flex-col items-start gap-4">
-            <span className="rounded bg-landing-surface px-2 py-1 font-mono text-xs text-landing-blue">PROJECT / OVERVIEW</span>
-            <h3 className="text-balance text-3xl font-semibold tracking-[-.05em] sm:text-4xl">Something good is brewing.</h3>
-            <p className="max-w-sm text-sm leading-relaxed text-landing-ink/65">A little space for the ideas, people, and details that make a project happen.</p>
+            <span className="rounded bg-landing-surface px-2 py-1 font-mono text-xs text-landing-purple">
+              PROJECT / OVERVIEW
+            </span>
+            <h3 className="text-balance text-3xl font-semibold tracking-[-.05em] sm:text-4xl">
+              Something good is brewing.
+            </h3>
+            <p className="max-w-sm text-sm leading-relaxed text-landing-ink/65">
+              A little space for the ideas, people, and details that make a
+              project happen.
+            </p>
             <div className="flex items-center gap-3 pt-3">
-              <div className="flex [&_span+span]:-ml-2" aria-label="Three collaborators">
+              <div
+                className="flex [&_span+span]:-ml-2"
+                aria-label="Three collaborators"
+              >
                 {["A", "J", "M"].map((initial, i) => (
-                  <span key={initial} className={`flex size-8 items-center justify-center rounded-full border-2 border-landing-paper text-xs font-bold ${i === 1 ? "bg-landing-cyan text-landing-on-cyan" : "bg-landing-blue text-landing-paper"}`}>{initial}</span>
+                  <span
+                    key={initial}
+                    className={`flex size-8 items-center justify-center rounded-full border-2 border-landing-paper text-xs font-bold ${i === 1 ? "bg-landing-lavender text-landing-on-cyan" : "bg-landing-purple text-landing-paper"}`}
+                  >
+                    {initial}
+                  </span>
                 ))}
               </div>
-              <span className="text-xs text-landing-ink/60">Making it together</span>
+              <span className="text-xs text-landing-ink/60">
+                Making it together
+              </span>
             </div>
           </div>
           <div className="rounded-md border border-landing-ink/10 bg-landing-surface/50 p-5">
@@ -128,7 +179,9 @@ function ProjectPreview() {
               <Plus size={16} aria-hidden="true" />
             </div>
             <div className="flex items-center gap-3 border-t border-landing-ink/10 py-4 text-sm">
-              <span className="flex size-5 items-center justify-center rounded bg-landing-blue text-landing-paper"><Check size={14} aria-hidden="true" /></span>
+              <span className="flex size-5 items-center justify-center rounded bg-landing-purple text-landing-paper">
+                <Check size={14} aria-hidden="true" />
+              </span>
               <span>Bring the idea to life</span>
               <span className="ml-auto text-xs text-landing-ink/60">Done</span>
             </div>
@@ -155,7 +208,7 @@ export function LandingPage() {
           <Brand />
           <nav
             aria-label="Main navigation"
-            className="hidden items-center gap-9 text-sm font-medium lg:flex [&_a:hover]:text-landing-blue!"
+            className="hidden items-center gap-9 text-sm font-medium lg:flex [&_a:hover]:text-landing-purple!"
           >
             <a href="#features">The idea</a>
             <a href="#how-it-works">How it works</a>
@@ -164,13 +217,13 @@ export function LandingPage() {
           <div className="flex shrink-0 items-center justify-end gap-3 text-sm font-semibold sm:gap-5">
             <Link
               href="/login"
-              className="inline-flex min-h-11 items-center whitespace-nowrap hover:text-landing-blue!"
+              className="inline-flex min-h-11 items-center whitespace-nowrap hover:text-landing-purple!"
             >
               Log in
             </Link>
             <Link
               href="/signup"
-              className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-md bg-landing-ink px-3 py-3 text-landing-paper! transition-colors hover:bg-landing-blue sm:gap-3 sm:px-4"
+              className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-md bg-landing-ink px-3 py-3 text-landing-paper! transition-colors hover:bg-landing-purple sm:gap-3 sm:px-4"
             >
               Get started{" "}
               <ArrowUpRight size={16} className="hidden shrink-0 sm:block" />
@@ -183,23 +236,31 @@ export function LandingPage() {
 
         <section className="landing-hero px-6 pt-16 pb-8 sm:px-10 sm:pt-20 lg:px-12 lg:pt-24 xl:px-16">
           <div className="flex max-w-5xl flex-col items-start">
-            <span className={`${eyebrow} text-landing-blue`}>A place to make things together</span>
+            <span className={`${eyebrow} text-landing-purple`}>
+              A place to make things together
+            </span>
             <h1 className="mt-5 max-w-4xl text-balance text-[clamp(3.5rem,7vw,6.5rem)] leading-[.98] font-medium tracking-[-.065em]">
               Good work happens together.
             </h1>
             <p className="mt-7 max-w-2xl text-base leading-relaxed text-landing-ink/70 sm:text-lg">
-              Bring your projects, tasks, and people together in one clear, collaborative workspace.
+              Bring your projects, tasks, and people together in one clear,
+              collaborative workspace.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link href="/signup" className={primaryButton}>
                 Get started <ArrowUpRight size={18} />
               </Link>
-              <a href="#features" className="inline-flex min-h-12 items-center gap-3 rounded-md border border-landing-ink/30 px-5 text-sm font-semibold transition-colors hover:border-landing-blue hover:text-landing-blue!">
+              <a
+                href="#features"
+                className="inline-flex min-h-12 items-center gap-3 rounded-md border border-landing-ink/30 px-5 text-sm font-semibold transition-colors hover:border-landing-purple hover:text-landing-purple!"
+              >
                 Explore Coop <ArrowDown size={17} />
               </a>
             </div>
           </div>
-          <div className="mt-14 sm:mt-20"><ProjectPreview /></div>
+          <div className="mt-14 sm:mt-20">
+            <ProjectPreview />
+          </div>
         </section>
 
         <div className="flex flex-col gap-8 border-b border-landing-ink/15 bg-landing-surface px-6 py-10 sm:px-10 lg:flex-row lg:items-center lg:justify-between lg:px-12 xl:px-16">
@@ -211,10 +272,10 @@ export function LandingPage() {
           </p>
           <div className="flex flex-wrap gap-x-10 gap-y-4 text-xs font-semibold tracking-widest">
             <span className="flex items-center gap-2">
-              <span className="size-2.5 bg-landing-blue" /> PROJECTS
+              <span className="size-2.5 bg-landing-purple" /> PROJECTS
             </span>
             <span className="flex items-center gap-2">
-              <span className="size-2.5 bg-landing-cyan" /> TASKS
+              <span className="size-2.5 bg-landing-lavender" /> TASKS
             </span>
             <span className="flex items-center gap-2">
               <span className="size-2.5 bg-landing-ink" /> PEOPLE
@@ -228,7 +289,7 @@ export function LandingPage() {
         >
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <p className={`${eyebrow} text-landing-blue`}>The good stuff</p>
+              <p className={`${eyebrow} text-landing-purple`}>The good stuff</p>
               <h2 className="mt-4 text-[clamp(2.6rem,5vw,4.8rem)] leading-[.98] font-semibold tracking-[-.065em]">
                 Less getting organized.
                 <br />
@@ -242,12 +303,21 @@ export function LandingPage() {
           </div>
           <div className="mt-14 grid gap-5 md:grid-cols-3">
             {features.map((feature, i) => (
-              <article key={feature.tag} className="overflow-hidden rounded-lg border border-landing-ink/15 bg-landing-paper">
+              <article
+                key={feature.tag}
+                className="overflow-hidden rounded-lg border border-landing-ink/15 bg-landing-paper"
+              >
                 <FeatureVisual index={i} />
                 <div className="flex flex-col gap-3 p-6 sm:p-7">
-                  <span className={`${eyebrow} text-landing-blue`}>{feature.tag}</span>
-                  <h3 className="text-2xl font-semibold tracking-tighter">{feature.title}</h3>
-                  <p className="max-w-75 text-sm leading-relaxed text-landing-ink/65">{feature.copy}</p>
+                  <span className={`${eyebrow} text-landing-purple`}>
+                    {feature.tag}
+                  </span>
+                  <h3 className="text-2xl font-semibold tracking-tighter">
+                    {feature.title}
+                  </h3>
+                  <p className="max-w-75 text-sm leading-relaxed text-landing-ink/65">
+                    {feature.copy}
+                  </p>
                 </div>
               </article>
             ))}
@@ -256,7 +326,7 @@ export function LandingPage() {
 
         <section className="grid bg-landing-surface lg:grid-cols-2">
           <div className="flex flex-col items-start justify-center px-6 py-20 sm:px-10 lg:px-12 xl:px-16">
-            <p className={`${eyebrow} text-landing-blue`}>
+            <p className={`${eyebrow} text-landing-purple`}>
               A home for the whole picture
             </p>
             <h2 className="mt-5 text-[clamp(2.8rem,5vw,5rem)] leading-[.98] font-semibold tracking-[-.065em]">
@@ -272,16 +342,32 @@ export function LandingPage() {
               Make your space <ArrowUpRight size={18} />
             </Link>
           </div>
-          <div className="workspace-visual flex min-h-85 items-center justify-center p-6 sm:min-h-117.5 sm:p-12" aria-hidden="true">
+          <div
+            className="workspace-visual flex min-h-85 items-center justify-center p-6 sm:min-h-117.5 sm:p-12"
+            aria-hidden="true"
+          >
             <div className="w-full max-w-md overflow-hidden rounded-lg border border-landing-ink/10 bg-landing-paper text-landing-ink shadow-2xl">
-              <div className="flex items-center justify-between border-b border-landing-ink/10 px-5 py-4 text-xs font-semibold"><span>Project workspace</span><span className="text-landing-blue">•••</span></div>
+              <div className="flex items-center justify-between border-b border-landing-ink/10 px-5 py-4 text-xs font-semibold">
+                <span>Project workspace</span>
+                <span className="text-landing-purple">•••</span>
+              </div>
               <div className="p-6">
                 <p className="text-xs text-landing-ink/55">YOUR PROJECT</p>
-                <p className="mt-2 text-2xl font-semibold tracking-tight">The next big thing</p>
-                <p className="mt-2 text-sm text-landing-ink/60">Everything in its right place.</p>
+                <p className="mt-2 text-2xl font-semibold tracking-tight">
+                  The next big thing
+                </p>
+                <p className="mt-2 text-sm text-landing-ink/60">
+                  Everything in its right place.
+                </p>
                 <div className="mt-7 grid grid-cols-2 gap-3">
-                  <div className="rounded-md bg-landing-surface p-4"><p className="text-xs text-landing-ink/60">Tasks</p><p className="mt-2 text-lg font-semibold">In motion</p></div>
-                  <div className="rounded-md bg-landing-surface p-4"><p className="text-xs text-landing-ink/60">Team</p><p className="mt-2 text-lg font-semibold">Together</p></div>
+                  <div className="rounded-md bg-landing-surface p-4">
+                    <p className="text-xs text-landing-ink/60">Tasks</p>
+                    <p className="mt-2 text-lg font-semibold">In motion</p>
+                  </div>
+                  <div className="rounded-md bg-landing-surface p-4">
+                    <p className="text-xs text-landing-ink/60">Team</p>
+                    <p className="mt-2 text-lg font-semibold">Together</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -294,7 +380,9 @@ export function LandingPage() {
         >
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <p className={`${eyebrow} text-landing-blue`}>Simple by design</p>
+              <p className={`${eyebrow} text-landing-purple`}>
+                Simple by design
+              </p>
               <h2 className="mt-4 text-[clamp(2.6rem,5vw,4.8rem)] leading-[.98] font-semibold tracking-[-.065em]">
                 From idea to in motion.
               </h2>
@@ -309,7 +397,7 @@ export function LandingPage() {
                 key={step.number}
                 className="grid grid-cols-[3rem_1fr_auto] items-start gap-4 border-b border-landing-ink/20 py-6 md:grid-cols-[4rem_1fr_1fr_auto] md:items-center"
               >
-                <span className="font-mono text-sm text-landing-blue">
+                <span className="font-mono text-sm text-landing-purple">
                   {step.number}
                 </span>
                 <h3 className="text-lg font-semibold tracking-[-.03em]">
@@ -319,7 +407,7 @@ export function LandingPage() {
                   {step.copy}
                 </p>
                 <ArrowUpRight
-                  className="col-start-3 row-start-1 text-landing-blue md:col-auto md:row-auto"
+                  className="col-start-3 row-start-1 text-landing-purple md:col-auto md:row-auto"
                   size={20}
                 />
               </div>
@@ -335,7 +423,7 @@ export function LandingPage() {
           className="grid gap-10 bg-landing-surface px-6 py-20 sm:px-10 lg:grid-cols-2 lg:gap-20 lg:px-12 lg:py-28 xl:px-16"
         >
           <div>
-            <p className={`${eyebrow} text-landing-blue`}>Good to know</p>
+            <p className={`${eyebrow} text-landing-purple`}>Good to know</p>
             <h2 className="mt-4 text-[clamp(2.6rem,5vw,4.8rem)] leading-[.98] font-semibold tracking-[-.065em]">
               A few things
               <br />
@@ -376,7 +464,7 @@ export function LandingPage() {
           </div>
         </section>
 
-        <section className="flex flex-col items-start justify-between gap-8 bg-landing-blue px-6 py-16 text-landing-paper sm:px-10 lg:flex-row lg:items-end lg:px-12 lg:py-20 xl:px-16">
+        <section className="flex flex-col items-start justify-between gap-8 bg-landing-purple px-6 py-16 text-landing-paper sm:px-10 lg:flex-row lg:items-end lg:px-12 lg:py-20 xl:px-16">
           <div>
             <p className={eyebrow}>Good ideas need good company</p>
             <h2 className="mt-5 text-[clamp(3rem,6vw,6rem)] leading-[.95] font-semibold tracking-[-.07em]">
@@ -396,12 +484,12 @@ export function LandingPage() {
           <Brand />
           <p className="text-sm text-landing-ink/60">A little more together.</p>
           <div className="flex gap-7 text-sm font-semibold">
-            <Link href="/login" className="hover:text-landing-blue!">
+            <Link href="/login" className="hover:text-landing-purple!">
               Log in
             </Link>
             <Link
               href="/signup"
-              className="inline-flex items-center gap-2 hover:text-landing-blue!"
+              className="inline-flex items-center gap-2 hover:text-landing-purple!"
             >
               Get started <ArrowUpRight size={16} />
             </Link>
