@@ -20,6 +20,13 @@ export function AuthPageShell({ children }: { children: React.ReactNode }) {
             Bring your projects, your people, and your progress together in one place.
           </p>
         </div>
+        <div className="auth-visual flex min-h-40 items-center justify-center rounded-lg p-6" aria-hidden="true">
+          <div className="w-full max-w-xs rounded-md border border-landing-ink/10 bg-landing-paper p-4 text-landing-ink shadow-xl">
+            <div className="flex items-center justify-between text-xs font-semibold"><span>Your workspace</span><span className="text-landing-blue">•••</span></div>
+            <p className="mt-4 text-sm font-medium">A little more together.</p>
+            <div className="mt-4 flex gap-2"><span className="h-1.5 w-20 rounded-full bg-landing-blue" /><span className="h-1.5 w-12 rounded-full bg-landing-surface" /></div>
+          </div>
+        </div>
         <div className="flex items-center justify-between gap-4 border-t border-landing-ink/20 pt-5">
           <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium hover:text-landing-blue">
             Back to home <ArrowUpRight size={16} aria-hidden="true" />

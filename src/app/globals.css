@@ -140,14 +140,30 @@ main > div {
   background-size: 64px 64px;
 }
 
-.product-surface {
-  background-image: url('/coop-product-surface.png');
+.product-surface,
+.feature-visual,
+.workspace-visual,
+.auth-visual {
   background-position: center;
   background-size: cover;
 }
 
-.dark .product-surface {
-  background-image: linear-gradient(color-mix(in srgb, var(--landing-paper) 78%, transparent), color-mix(in srgb, var(--landing-paper) 78%, transparent)), url('/coop-product-surface.png');
+.product-surface {
+  background-image: url('/coop-dusk.png');
+}
+
+.feature-visual-0,
+.workspace-visual {
+  background-image: url('/coop-landscape.png');
+}
+
+.feature-visual-1 {
+  background-image: url('/coop-dusk.png');
+}
+
+.feature-visual-2,
+.auth-visual {
+  background-image: url('/coop-night.png');
 }
 
 @property --theme {

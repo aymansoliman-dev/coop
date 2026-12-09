@@ -66,6 +66,35 @@ function Brand({ inverse = false }: { inverse?: boolean }) {
   );
 }
 
+function FeatureVisual({ index }: { index: number }) {
+  return (
+    <div className={`feature-visual feature-visual-${index} flex h-60 items-center justify-center overflow-hidden p-6`} aria-hidden="true">
+      {index === 0 ? (
+        <div className="w-full max-w-56 rounded-md border border-landing-ink/10 bg-landing-paper p-4 text-landing-ink shadow-xl">
+          <div className="flex items-center justify-between text-xs font-semibold"><span>Brand refresh</span><span className="text-landing-blue">•••</span></div>
+          <div className="mt-6 h-1.5 rounded-full bg-landing-surface"><div className="h-full w-2/3 rounded-full bg-landing-blue" /></div>
+          <div className="mt-3 flex justify-between text-xs text-landing-ink/60"><span>Project progress</span><span>In progress</span></div>
+        </div>
+      ) : index === 1 ? (
+        <div className="w-full max-w-56 rounded-md border border-landing-ink/10 bg-landing-paper p-4 text-landing-ink shadow-xl">
+          <div className="text-xs font-semibold">This week</div>
+          {["Gather ideas", "Review together", "Share the work"].map((task, i) => (
+            <div key={task} className="flex items-center gap-2 border-t border-landing-ink/10 py-3 text-xs first:mt-3">
+              <span className={`flex size-4 items-center justify-center rounded border ${i === 0 ? "border-landing-blue bg-landing-blue text-landing-paper" : "border-landing-ink/25"}`}>{i === 0 && <Check size={12} />}</span>{task}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="w-full max-w-56 rounded-md border border-landing-ink/10 bg-landing-paper p-4 text-landing-ink shadow-xl">
+          <div className="text-xs font-semibold">Your people</div>
+          <div className="mt-5 flex [&_span+span]:-ml-2">{["A", "J", "M", "+"].map((initial, i) => <span key={initial} className={`flex size-10 items-center justify-center rounded-full border-2 border-landing-paper text-xs font-semibold ${i % 2 ? "bg-landing-cyan text-landing-on-cyan" : "bg-landing-blue text-landing-paper"}`}>{initial}</span>)}</div>
+          <p className="mt-4 text-xs text-landing-ink/60">Better work, together.</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function ProjectPreview() {
   return (
     <div className="product-surface rounded-lg border border-landing-ink/10 bg-landing-surface p-4 sm:p-8 lg:p-12">
@@ -211,26 +240,15 @@ export function LandingPage() {
               something with others.
             </p>
           </div>
-          <div className="mt-14 grid gap-px bg-landing-ink/15 border border-landing-ink/15 md:grid-cols-3 md:grid-rows-[auto_auto_1fr]">
+          <div className="mt-14 grid gap-5 md:grid-cols-3">
             {features.map((feature, i) => (
-              <article
-                key={feature.tag}
-                className="flex min-h-65 flex-col bg-landing-paper p-7 sm:p-8 md:row-span-3 md:grid md:grid-rows-subgrid"
-              >
-                <div className="flex items-center justify-between">
-                  <span className={`${eyebrow} text-landing-ink/55`}>
-                    {feature.tag}
-                  </span>
-                  <span
-                    className={`size-5 ${i === 1 ? "bg-landing-cyan" : i === 2 ? "bg-landing-ink" : "bg-landing-blue"}`}
-                  />
+              <article key={feature.tag} className="overflow-hidden rounded-lg border border-landing-ink/15 bg-landing-paper">
+                <FeatureVisual index={i} />
+                <div className="flex flex-col gap-3 p-6 sm:p-7">
+                  <span className={`${eyebrow} text-landing-blue`}>{feature.tag}</span>
+                  <h3 className="text-2xl font-semibold tracking-tighter">{feature.title}</h3>
+                  <p className="max-w-75 text-sm leading-relaxed text-landing-ink/65">{feature.copy}</p>
                 </div>
-                <h3 className="mt-auto pt-16 text-2xl font-semibold tracking-tighter md:mt-0">
-                  {feature.title}
-                </h3>
-                <p className="mt-3 max-w-75 text-sm leading-relaxed text-landing-ink/65">
-                  {feature.copy}
-                </p>
               </article>
             ))}
           </div>
@@ -254,14 +272,19 @@ export function LandingPage() {
               Make your space <ArrowUpRight size={18} />
             </Link>
           </div>
-          <div className="flex min-h-85 items-center justify-center bg-landing-paper p-12 text-landing-ink sm:min-h-117.5">
-            <Image
-              src="/coop.svg"
-              width={360}
-              height={360}
-              alt=""
-              className="w-full max-w-82.5"
-            />
+          <div className="workspace-visual flex min-h-85 items-center justify-center p-6 sm:min-h-117.5 sm:p-12" aria-hidden="true">
+            <div className="w-full max-w-md overflow-hidden rounded-lg border border-landing-ink/10 bg-landing-paper text-landing-ink shadow-2xl">
+              <div className="flex items-center justify-between border-b border-landing-ink/10 px-5 py-4 text-xs font-semibold"><span>Project workspace</span><span className="text-landing-blue">•••</span></div>
+              <div className="p-6">
+                <p className="text-xs text-landing-ink/55">YOUR PROJECT</p>
+                <p className="mt-2 text-2xl font-semibold tracking-tight">The next big thing</p>
+                <p className="mt-2 text-sm text-landing-ink/60">Everything in its right place.</p>
+                <div className="mt-7 grid grid-cols-2 gap-3">
+                  <div className="rounded-md bg-landing-surface p-4"><p className="text-xs text-landing-ink/60">Tasks</p><p className="mt-2 text-lg font-semibold">In motion</p></div>
+                  <div className="rounded-md bg-landing-surface p-4"><p className="text-xs text-landing-ink/60">Team</p><p className="mt-2 text-lg font-semibold">Together</p></div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
