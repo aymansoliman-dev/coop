@@ -6,7 +6,7 @@ import { LandingThemeToggle } from "@/shared/components/landing-theme-toggle";
 export function AuthPageShell({ children }: { children: React.ReactNode }) {
   return (
     <main className="landing-page flex min-h-svh flex-col bg-landing-paper text-landing-ink lg:flex-row">
-      <aside className="flex flex-col justify-between gap-8 bg-landing-surface p-6 sm:p-10 lg:min-h-svh lg:w-[46%] lg:gap-16 lg:p-12">
+      <aside className="landing-hero flex flex-col justify-between gap-8 border-b border-landing-ink/10 bg-landing-surface p-6 sm:p-10 lg:min-h-svh lg:w-[46%] lg:gap-16 lg:border-r lg:border-b-0 lg:p-12">
         <Link href="/" aria-label="Coop home" className="inline-flex w-fit items-center gap-2">
           <Image src="/coop.svg" width={34} height={34} alt="" />
           <span className="text-3xl font-bold tracking-tight">coop.</span>
