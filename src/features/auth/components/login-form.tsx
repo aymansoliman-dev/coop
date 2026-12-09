@@ -53,7 +53,7 @@ export function LoginForm({ className, ...props }: ComponentProps<"div">) {
               Don&apos;t have an account? <Link href="/signup">Sign up</Link>
             </FieldDescription>
           </div>
-          <Field className="flex-row gap-0 border">
+          <Field className="flex-row gap-0 overflow-hidden rounded-md border">
             <FieldLabel
               htmlFor="email"
               className="w-24! px-2 border-r text-muted-foreground"
@@ -71,7 +71,7 @@ export function LoginForm({ className, ...props }: ComponentProps<"div">) {
               required
             />
           </Field>
-          <Field className="flex-row gap-0 border">
+          <Field className="flex-row gap-0 overflow-hidden rounded-md border">
             <FieldLabel
               htmlFor="password"
               className="w-24! text-muted-foreground px-2 border-r"
@@ -96,7 +96,7 @@ export function LoginForm({ className, ...props }: ComponentProps<"div">) {
                 }
                 variant="secondary"
                 onClick={togglePasswordVisible}
-                className="border-none h-full aspect-square py-[.7rem]"
+                className="h-full aspect-square rounded-none border-none py-[.7rem]"
                 disabled={isPending}
               >
                 {passwordIsVisible ? <EyeIcon /> : <EyeClosedIcon />}

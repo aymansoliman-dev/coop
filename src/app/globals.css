@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "lenis/dist/lenis.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -8,6 +9,10 @@ html {
   height: 100%;
   scroll-behavior: smooth;
   font-size: 110%;
+}
+
+html.lenis {
+  scroll-behavior: auto;
 }
 
 html,
@@ -61,6 +66,9 @@ main > div {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .page-transition {
     animation: none;
   }

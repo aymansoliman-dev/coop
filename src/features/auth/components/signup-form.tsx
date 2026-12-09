@@ -75,7 +75,7 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
           </p>
         </div>
         <FieldGroup>
-          <Field className="flex-row gap-0 border">
+          <Field className="flex-row gap-0 overflow-hidden rounded-md border">
             <FieldLabel
               htmlFor="name"
               className="w-21! shrink-0 px-2 border-r text-muted-foreground text-nowrap"
@@ -105,7 +105,7 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
           </Field>
         </FieldGroup>
         <FieldGroup className="gap-3">
-          <Field className="flex-row gap-0 border">
+          <Field className="flex-row gap-0 overflow-hidden rounded-md border">
             <FieldLabel
               htmlFor="email"
               className="w-21! shrink-0 px-2 border-r text-muted-foreground"
@@ -132,7 +132,7 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
               })}
             />
           </Field>
-          <Field className="flex-row gap-0 border">
+          <Field className="flex-row gap-0 overflow-hidden rounded-md border">
             <FieldLabel
               htmlFor="username"
               className="w-21! shrink-0 px-2 border-r text-muted-foreground"
@@ -190,7 +190,7 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
               )}
             </InputGroup>
           </Field>
-          <Field className="flex-row gap-0 border">
+          <Field className="flex-row gap-0 overflow-hidden rounded-md border">
             <FieldLabel
               htmlFor="password"
               className="w-21! shrink-0 text-muted-foreground px-2 border-r"
@@ -225,7 +225,7 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
                 }
                 variant="secondary"
                 onClick={togglePasswordVisible}
-                className="border-none h-full aspect-square py-[.7rem]"
+                className="h-full aspect-square rounded-none border-none py-[.7rem]"
                 disabled={isPending}
               >
                 {passwordIsVisible ? <EyeIcon /> : <EyeClosedIcon />}
