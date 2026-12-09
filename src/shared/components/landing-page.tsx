@@ -68,7 +68,7 @@ function Brand({ inverse = false }: { inverse?: boolean }) {
 
 function ProjectPreview() {
   return (
-    <div className="rounded-lg border border-landing-ink/10 bg-landing-surface p-4 sm:p-8 lg:p-12">
+    <div className="product-surface rounded-lg border border-landing-ink/10 bg-landing-surface p-4 sm:p-8 lg:p-12">
       <div className="mx-auto max-w-5xl overflow-hidden rounded-md border border-landing-ink/15 bg-landing-paper shadow-xl shadow-landing-ink/5">
         <div className="flex items-center justify-between gap-4 border-b border-landing-ink/10 px-5 py-4 text-sm sm:px-7">
           <div className="flex items-center gap-3">
