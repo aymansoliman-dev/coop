@@ -26,9 +26,11 @@ import {
 } from "@/shared/components/ui/tooltip";
 import { OpenPanelLeftIcon, PanelLeftIcon } from "@/assets/icons";
 import { useHotkey } from "@tanstack/react-hotkeys";
+import {
+  readPersistedOpen,
+  useSidebarStore,
+} from "@/shared/stores/sidebar-store";
 
-const SIDEBAR_COOKIE_NAME = "sidebar_state";
-const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
 const SIDEBAR_WIDTH = "16rem";
 const SIDEBAR_WIDTH_MOBILE = "16rem";
 const SIDEBAR_WIDTH_ICON = "2rem";
@@ -45,65 +47,54 @@ type SidebarContextProps = {
   toggleSidebar: () => void;
 };
 
-const SidebarContext = React.createContext<SidebarContextProps | null>(null);
+function useSidebar(): SidebarContextProps {
+  const isMobile = useIsMobile();
+  const open = useSidebarStore((s) => s.open);
+  const openMobile = useSidebarStore((s) => s.openMobile);
+  const setOpen = useSidebarStore((s) => s.setOpen);
+  const setOpenMobile = useSidebarStore((s) => s.setOpenMobile);
+  const toggleOpen = useSidebarStore((s) => s.toggleOpen);
+  const toggleOpenMobile = useSidebarStore((s) => s.toggleOpenMobile);
 
-function useSidebar() {
-  const context = React.useContext(SidebarContext);
-  if (!context) {
-    throw new Error("useSidebar must be used within a SidebarProvider.");
-  }
-
-  return context;
+  return {
+    state: open ? "expanded" : "collapsed",
+    open,
+    setOpen,
+    openMobile,
+    setOpenMobile,
+    isMobile,
+    toggleSidebar: isMobile ? toggleOpenMobile : toggleOpen,
+  };
 }
 
 function SidebarProvider({
   defaultOpen = true,
-  open: openProp,
-  onOpenChange: setOpenProp,
   className,
   style,
   children,
   ...props
 }: React.ComponentProps<"div"> & {
   defaultOpen?: boolean;
-  open?: boolean;
-  onOpenChange?: (open: boolean) => void;
 }) {
-  const isMobile = useIsMobile();
-  const [openMobile, setOpenMobile] = React.useState(false);
   const pathname = usePathname();
+
+  // The store already starts from the saved cookie. `defaultOpen` only
+  // matters when nothing has been saved yet.
+  React.useLayoutEffect(() => {
+    if (readPersistedOpen() === undefined && !defaultOpen) {
+      useSidebarStore.setState({ open: false });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Close the mobile sheet whenever the route changes. Closing on click
   // would unmount dialogs/drawers that live inside the sidebar.
   React.useEffect(() => {
-    setOpenMobile(false);
+    useSidebarStore.getState().setOpenMobile(false);
   }, [pathname]);
 
-  // This is the internal state of the sidebar.
-  // We use openProp and setOpenProp for control from outside the component.
-  const [_open, _setOpen] = React.useState(defaultOpen);
-  const open = openProp ?? _open;
-  const setOpen = React.useCallback(
-    (value: boolean | ((value: boolean) => boolean)) => {
-      const openState = typeof value === "function" ? value(open) : value;
-      if (setOpenProp) {
-        setOpenProp(openState);
-      } else {
-        _setOpen(openState);
-      }
-
-      // This sets the cookie to keep the sidebar state.
-      document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
-    },
-    [setOpenProp, open],
-  );
-
-  // Helper to toggle the sidebar.
-  const toggleSidebar = React.useCallback(() => {
-    return isMobile ? setOpenMobile((open) => !open) : setOpen((open) => !open);
-  }, [isMobile, setOpen, setOpenMobile]);
-
-  // Adds a keyboard shortcut to toggle the sidebar.
+  // Keyboard shortcut to toggle the sidebar.
+  const isMobile = useIsMobile();
   React.useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (
@@ -111,49 +102,32 @@ function SidebarProvider({
         (event.metaKey || event.ctrlKey)
       ) {
         event.preventDefault();
-        toggleSidebar();
+        const { toggleOpen, toggleOpenMobile } = useSidebarStore.getState();
+        if (isMobile) toggleOpenMobile();
+        else toggleOpen();
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [toggleSidebar]);
-
-  // We add a state so that we can do data-state="expanded" or "collapsed".
-  // This makes it easier to style the sidebar with Tailwind classes.
-  const state = open ? "expanded" : "collapsed";
-
-  const contextValue = React.useMemo<SidebarContextProps>(
-    () => ({
-      state,
-      open,
-      setOpen,
-      isMobile,
-      openMobile,
-      setOpenMobile,
-      toggleSidebar,
-    }),
-    [state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar],
-  );
+  }, [isMobile]);
 
   return (
-    <SidebarContext.Provider value={contextValue}>
-      <div
-        data-slot="sidebar-wrapper"
-        style={
-          {
-            "--sidebar-width": SIDEBAR_WIDTH,
-            "--sidebar-width-icon": SIDEBAR_WIDTH_ICON,
-            "--sidebar-item-height": SIDEBAR_ITEM_HEIGHT,
-            ...style,
-          } as React.CSSProperties
-        }
-        className={cn("group/sidebar-wrapper flex min-h-svh w-full", className)}
-        {...props}
-      >
-        {children}
-      </div>
-    </SidebarContext.Provider>
+    <div
+      data-slot="sidebar-wrapper"
+      style={
+        {
+          "--sidebar-width": SIDEBAR_WIDTH,
+          "--sidebar-width-icon": SIDEBAR_WIDTH_ICON,
+          "--sidebar-item-height": SIDEBAR_ITEM_HEIGHT,
+          ...style,
+        } as React.CSSProperties
+      }
+      className={cn("group/sidebar-wrapper flex min-h-svh w-full", className)}
+      {...props}
+    >
+      {children}
+    </div>
   );
 }
 

@@ -1,7 +1,7 @@
 import { useProfile } from "../hooks/use-profile";
 
 export function AboutUser() {
-  const { data: profile, isPending } = useProfile();
+  const { data: profile } = useProfile();
 
   return (
     <div className="empty:hidden">

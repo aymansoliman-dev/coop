@@ -1,7 +1,7 @@
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuTrigger } from "@/shared/components/ui/dropdown-menu";
 import { useNotifications } from "@/features/notifications/hooks/use-notifications"
 import { NotificationsIcon } from "@/assets/icons"
-import { useState } from "react";
+import { useNotificationsStore } from "@/features/notifications/stores/notifications-store";
 import { Button } from "@/shared/components/ui/button";
 
 type Notification = {
@@ -14,7 +14,8 @@ type Notification = {
 }
 
 export function NotificationsBox() {
-	const [open, setOpen] = useState(false)
+	const open = useNotificationsStore((s) => s.open)
+	const setOpen = useNotificationsStore((s) => s.setOpen)
 	const { data: notifications = [] } = useNotifications()
 
 	return (

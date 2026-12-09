@@ -13,12 +13,19 @@ import { Input } from "@/shared/components/ui/input";
 import { Spinner } from "@/shared/components/ui/spinner";
 import { type ComponentProps, useState } from "react";
 import { useLogin } from "@/features/auth/hooks/use-login";
+import { useAuthUiStore } from "@/features/auth/stores/auth-ui-store";
 import { EyeClosedIcon, EyeIcon } from "lucide-react";
 import Link from "next/link";
 import { GitHubIcon } from "@/assets/icons";
 
 export function LoginForm({ className, ...props }: ComponentProps<"div">) {
-  const [passwordIsVisible, setPasswordIsVisible] = useState(false);
+  const passwordIsVisible = useAuthUiStore((s) => s.loginPasswordVisible);
+  const togglePasswordVisible = useAuthUiStore(
+    (s) => s.toggleLoginPasswordVisible,
+  );
+
+  // Never leave the password revealed when coming back to the form.
+  useEffect(() => () => useAuthUiStore.getState().reset(), []);
 
   const { mutate, isPending } = useLogin();
 
@@ -82,7 +89,7 @@ export function LoginForm({ className, ...props }: ComponentProps<"div">) {
                 type="button"
                 aria-label={passwordIsVisible ? "Hide password" : "Show password"}
                 variant="secondary"
-                onClick={() => setPasswordIsVisible(!passwordIsVisible)}
+                onClick={togglePasswordVisible}
                 className="border-none h-full aspect-square py-[.7rem]"
                 disabled={isPending}
               >

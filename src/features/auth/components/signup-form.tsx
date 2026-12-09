@@ -28,9 +28,16 @@ import {
 import { useForm } from "react-hook-form";
 import { checkUsername, type SignupData } from "@/features/auth/api";
 import { GitHubIcon } from "@/assets/icons";
+import { useAuthUiStore } from "@/features/auth/stores/auth-ui-store";
 
 export function SignupForm({ className, ...props }: ComponentProps<"div">) {
-  const [passwordIsVisible, setPasswordIsVisible] = useState(false);
+  const passwordIsVisible = useAuthUiStore((s) => s.signupPasswordVisible);
+  const togglePasswordVisible = useAuthUiStore(
+    (s) => s.toggleSignupPasswordVisible,
+  );
+
+  // Never leave the password revealed when coming back to the form.
+  useEffect(() => () => useAuthUiStore.getState().reset(), []);
   const {
     register,
     handleSubmit,
@@ -211,7 +218,7 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
                 type="button"
                 aria-label={passwordIsVisible ? "Hide password" : "Show password"}
                 variant="secondary"
-                onClick={() => setPasswordIsVisible(!passwordIsVisible)}
+                onClick={togglePasswordVisible}
                 className="border-none h-full aspect-square py-[.7rem]"
                 disabled={isPending}
               >
