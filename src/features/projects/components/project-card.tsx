@@ -8,8 +8,7 @@ export function ProjectCard({ project }: { project: Project }) {
     <Link key={project.id} href={`/project/${project.id}`}>
       <div
         key={project.id}
-        style={{ "--glow": project.theme } as React.CSSProperties}
-        className="p-4 flex flex-col justify-center gap-2 w-full h-full card-glow overflow-hidden border min-h-16"
+        className="flex min-h-16 w-full flex-col justify-center gap-2 overflow-hidden border bg-card p-5 text-card-foreground transition-colors hover:bg-secondary"
       >
         <div className="flex items-center justify-start gap-2.5 w-full">
           <div>

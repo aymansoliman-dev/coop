@@ -71,7 +71,7 @@ export default function OnboardingPage() {
   };
 
   return (
-    <div className="flex min-h-dvh min-w-dvw flex-col items-center justify-center gap-6 p-8">
+    <div className="flex min-h-dvh min-w-dvw flex-col items-center justify-center gap-8 bg-secondary p-8 text-secondary-foreground">
       <div className="flex flex-col items-center justify-center gap-3">
         <Image alt="coop logo" src={coop} width={40} height={40} />
 
