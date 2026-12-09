@@ -11,7 +11,7 @@ import {
 } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
 import { Spinner } from "@/shared/components/ui/spinner";
-import { type ComponentProps, useState } from "react";
+import { type ComponentProps, useEffect } from "react";
 import { useLogin } from "@/features/auth/hooks/use-login";
 import { useAuthUiStore } from "@/features/auth/stores/auth-ui-store";
 import { EyeClosedIcon, EyeIcon } from "lucide-react";
@@ -29,7 +29,7 @@ export function LoginForm({ className, ...props }: ComponentProps<"div">) {
 
   const { mutate, isPending } = useLogin();
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const email = formData.get("email") as string;
@@ -43,8 +43,12 @@ export function LoginForm({ className, ...props }: ComponentProps<"div">) {
       <form method="POST" onSubmit={handleSubmit}>
         <FieldGroup>
           <div className="flex flex-col gap-3">
-            <span className="text-xs font-semibold uppercase tracking-widest text-landing-blue">Your workspace awaits</span>
-            <h1 className="text-balance text-4xl font-medium tracking-tight">Welcome back.</h1>
+            <span className="text-xs font-semibold uppercase tracking-widest text-landing-blue">
+              Your workspace awaits
+            </span>
+            <h1 className="text-balance text-4xl font-medium tracking-tight">
+              Welcome back.
+            </h1>
             <FieldDescription>
               Don&apos;t have an account? <Link href="/signup">Sign up</Link>
             </FieldDescription>
@@ -87,7 +91,9 @@ export function LoginForm({ className, ...props }: ComponentProps<"div">) {
               />
               <Button
                 type="button"
-                aria-label={passwordIsVisible ? "Hide password" : "Show password"}
+                aria-label={
+                  passwordIsVisible ? "Hide password" : "Show password"
+                }
                 variant="secondary"
                 onClick={togglePasswordVisible}
                 className="border-none h-full aspect-square py-[.7rem]"

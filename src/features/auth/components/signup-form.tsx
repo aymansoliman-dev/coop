@@ -10,7 +10,7 @@ import {
 } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
 import { Spinner } from "@/shared/components/ui/spinner";
-import { type ComponentProps, useState } from "react";
+import { type ComponentProps, useEffect } from "react";
 import { useSignup } from "@/features/auth/hooks/use-signup";
 import {
   CheckCircle2,
@@ -64,8 +64,12 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
         className="flex flex-col gap-4"
       >
         <div className="flex flex-col gap-3">
-          <span className="text-xs font-semibold uppercase tracking-widest text-landing-blue">Let&apos;s make something</span>
-          <h1 className="text-balance text-4xl font-medium tracking-tight">Get started.</h1>
+          <span className="text-xs font-semibold uppercase tracking-widest text-landing-blue">
+            Let&apos;s make something
+          </span>
+          <h1 className="text-balance text-4xl font-medium tracking-tight">
+            Get started.
+          </h1>
           <p className="text-sm text-muted-foreground">
             Already have an account? <Link href="/login">Log in</Link>
           </p>
@@ -216,7 +220,9 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
               />
               <Button
                 type="button"
-                aria-label={passwordIsVisible ? "Hide password" : "Show password"}
+                aria-label={
+                  passwordIsVisible ? "Hide password" : "Show password"
+                }
                 variant="secondary"
                 onClick={togglePasswordVisible}
                 className="border-none h-full aspect-square py-[.7rem]"
