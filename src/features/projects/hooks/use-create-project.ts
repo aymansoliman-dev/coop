@@ -25,14 +25,10 @@ export function useCreateProject() {
     },
     onSuccess: (newProject: Project) => {
       queryClient.setQueryData(["projects", newProject.id], newProject);
-      queryClient.setQueryData<Project[]>(
-        ["projects-list"],
-        (projects = []) => {
-          return [newProject, ...projects];
-        },
-      );
-      queryClient.invalidateQueries({ queryKey: ["projects-list"] });
-      queryClient.invalidateQueries({ queryKey: ["projects", newProject.id] });
+      queryClient.setQueryData<Project[]>(["projects"], (projects = []) => {
+        return [newProject, ...projects];
+      });
+      queryClient.invalidateQueries({ queryKey: ["projects"] });
       if (toastIdRef.current !== null) {
         toast.update(toastIdRef.current, {
           type: "success",

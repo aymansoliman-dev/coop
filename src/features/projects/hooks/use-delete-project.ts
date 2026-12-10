@@ -21,14 +21,11 @@ export function useDeleteProject() {
       });
     },
     onSuccess: () => {
-      queryClient.setQueryData<Project[]>(
-        ["projects-list"],
-        (projects = []) => {
-          return projects.filter((project) => project.id !== projectId);
-        },
-      );
+      queryClient.setQueryData<Project[]>(["projects"], (projects = []) => {
+        return projects.filter((project) => project.id !== projectId);
+      });
       queryClient.removeQueries({ queryKey: ["projects", projectId] });
-      queryClient.invalidateQueries({ queryKey: ["projects-list"] });
+      queryClient.invalidateQueries({ queryKey: ["projects"] });
       queryClient.invalidateQueries({ queryKey: ["profile"] });
 
       if (toastIdRef.current !== null) {
