@@ -517,6 +517,7 @@ function TaskRow({
             checked={isSelected}
             onCheckedChange={(value) => onSelectedChange(!!value)}
             aria-label="Select row"
+            className="rounded-md"
           />
         </div>
       </TableCell>
@@ -818,9 +819,9 @@ export function TasksTable() {
   const sortableId = React.useId();
 
   return (
-    <div className="flex h-full min-h-0 w-full flex-col justify-start gap-4 pt-6 pb-3 select-none">
+    <div className="flex h-full min-h-0 w-full flex-col justify-start gap-4 pb-3 select-none">
       {/* Toolbar */}
-      <div className="flex shrink-0 items-center justify-between gap-2 px-4 lg:px-8">
+      <div className="flex shrink-0 items-center justify-between gap-2 px-4 sm:px-5 md:px-6 lg:px-8">
         <div className="flex items-center gap-2">
           <Label htmlFor="sort-by" className="sr-only">
             Sort by
@@ -833,7 +834,7 @@ export function TasksTable() {
             }}
             items={SORT_ITEMS}
           >
-            <SelectTrigger size="sm" className="w-fit border" id="sort-by">
+            <SelectTrigger className="w-fit border rounded-md" id="sort-by">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -849,7 +850,7 @@ export function TasksTable() {
           <Button
             variant="outline"
             size="icon"
-            className="size-8 border"
+            className="size-8 border rounded-md"
             disabled={!isSorted}
             onClick={toggleSortDirection}
           >
@@ -868,7 +869,7 @@ export function TasksTable() {
         <div className="flex items-center gap-2">
           <DropdownMenu>
             <DropdownMenuTrigger
-              render={<Button variant="outline" size="sm" />}
+              render={<Button variant="outline" className="rounded-md" />}
               className="border"
             >
               <Columns3Icon data-icon="inline-start" />
@@ -892,8 +893,8 @@ export function TasksTable() {
       </div>
 
       {/* Table: content-sized, grows with tasks, never passes the parent */}
-      <div className="flex max-h-full min-h-0 flex-col px-4 lg:px-8">
-        <div className="flex max-h-full min-h-0 flex-col border">
+      <div className="flex max-h-full min-h-0 flex-col px-4 sm:px-5 md:px-6 lg:px-8">
+        <div className="flex max-h-full min-h-0 flex-col border rounded-2xl overflow-hidden">
           {/* Header: its own block, it never scrolls vertically */}
           <div className="scrollbar-gutter-stable shrink-0 overflow-y-hidden border-b bg-muted">
             <Table className="table-fixed">
@@ -908,6 +909,7 @@ export function TasksTable() {
                         indeterminate={someSelected && !allSelected}
                         onCheckedChange={(value) => setAllSelected(!!value)}
                         aria-label="Select all"
+                        className="rounded-md"
                       />
                     </div>
                   </TableHead>

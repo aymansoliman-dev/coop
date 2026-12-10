@@ -30,7 +30,7 @@ export function UserStats() {
   ];
 
   return (
-    <div className="grid select-none grid-cols-1 border sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <div className="grid select-none grid-cols-1 border sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 rounded-2xl">
       {stats.map(({ label, value, edges }) => (
         <div key={label} className={`flex items-baseline gap-1 p-4 ${edges}`}>
           <span className="text-2xl font-bold">{value}</span>

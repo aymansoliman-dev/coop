@@ -95,7 +95,7 @@ export function AddTaskForm() {
     >
       <DrawerTrigger
         render={
-          <Button size="sm" className="flex items-center gap-2">
+          <Button className="flex items-center gap-2 rounded-lg">
             <PlusIcon />
             <span className="hidden sm:inline">Add Task</span>
             <KBD

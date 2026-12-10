@@ -41,15 +41,15 @@ export function NavUser() {
           </Avatar>
         </DropdownMenuTrigger>
         <DropdownMenuContent
-          className="min-w-56"
+          className="min-w-56 p-0 rounded-lg border"
           side="bottom"
           align="end"
           sideOffset={4}
         >
           <DropdownMenuGroup>
-            <DropdownMenuLabel className="p-0 font-normal">
-              <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                <Avatar className="size-8">
+            <DropdownMenuLabel className="p-0 font-normal h-10 border-b">
+              <div className="flex items-center gap-2 text-left text-sm h-full">
+                <Avatar className="h-10 w-10">
                   {me.avatar ? (
                     <AvatarImage src={me.avatar} alt={me.name} />
                   ) : (
@@ -59,7 +59,9 @@ export function NavUser() {
                   )}
                 </Avatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">{me.name}</span>
+                  <span className="truncate font-medium text-foreground">
+                    {me.name}
+                  </span>
                   <span className="truncate text-xs text-muted-foreground">
                     {me.email}
                   </span>
@@ -67,8 +69,7 @@ export function NavUser() {
               </div>
             </DropdownMenuLabel>
           </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <DropdownMenuGroup className="**:cursor-pointer **:flex **:items-center **:gap-2">
+          <DropdownMenuGroup className="**:cursor-pointer **:flex **:items-center **:gap-2 *:h-10">
             <DropdownMenuItem
               render={
                 <Link href={`/profile/${me.id}`}>
@@ -90,8 +91,7 @@ export function NavUser() {
               </Link>
             </DropdownMenuItem>*/}
           </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={() => logout()}>
+          <DropdownMenuItem onClick={() => logout()} className="h-10 border-t">
             <LogOutIcon />
             Log out
           </DropdownMenuItem>
