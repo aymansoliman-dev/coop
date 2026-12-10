@@ -1,7 +1,8 @@
 import type { Project } from "@/features/projects/types";
 import Link from "next/link";
 import Image from "next/image";
-import { BoxIcon, RoleIcon } from "@/assets/icons";
+import { RoleIcon } from "@/assets/icons";
+import { BoxIcon } from "lucide-react";
 
 export function ProjectCard({ project }: { project: Project }) {
   return (

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useProjectPageStore } from "@/features/projects/stores/project-page-store";
 import { useParams } from "next/navigation";
-import { BoltIcon } from "lucide-react";
+import { SettingsIcon } from "lucide-react";
 import { useProject } from "@/features/projects/hooks/use-project";
 import {
   Tabs,
@@ -14,7 +14,7 @@ import {
 } from "@/shared/components/ui/tabs";
 import ProjectOverview from "@/features/projects/components/project-overview";
 import ProjectSettings from "@/features/projects/components/project-settings";
-import { HomeIcon } from "@/assets/icons";
+import { HomeIcon } from "lucide-react";
 import { EmptyPage } from "@/shared/components/empty-page";
 import { getSelectionForeground } from "@/shared/lib/utils";
 import { KBD } from "@/shared/components/kbd";
@@ -61,7 +61,7 @@ export default function Project() {
               Overview
             </TabsTrigger>
             <TabsTrigger value="settings" ref={settingsTabRef}>
-              <BoltIcon />
+              <SettingsIcon />
               Settings
               <KBD
                 action={() => settingsTabRef.current?.click()}

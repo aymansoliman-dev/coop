@@ -18,7 +18,7 @@ import { Textarea } from "@/shared/components/ui/textarea";
 import { FieldGroup, Field } from "@/shared/components/ui/field";
 import { Label } from "@/shared/components/ui/label";
 import { Switch } from "@/shared/components/ui/switch";
-import { LockIcon, LockOpenIcon } from "@/assets/icons";
+import { LockIcon, LockOpenIcon } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,

@@ -24,7 +24,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/shared/components/ui/tooltip";
-import { OpenPanelLeftIcon, PanelLeftIcon } from "@/assets/icons";
+import { PanelLeftOpenIcon, PanelLeftCloseIcon } from "lucide-react";
 import { useHotkey } from "@tanstack/react-hotkeys";
 import {
   readPersistedOpen,
@@ -212,7 +212,7 @@ function Sidebar({
         data-slot="sidebar-container"
         data-side={side}
         className={cn(
-          "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:-left-(--sidebar-width) data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:-right-(--sidebar-width) md:flex border-r",
+          "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:-left-(--sidebar-width) data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:-right-(--sidebar-width) md:flex",
           // Adjust the padding for floating and inset variants.
           variant === "floating" || variant === "inset"
             ? "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4)))]"
@@ -262,7 +262,7 @@ function SidebarTrigger({
       }}
       {...props}
     >
-      {!isOpen ? <PanelLeftIcon /> : <OpenPanelLeftIcon />}
+      {isOpen ? <PanelLeftCloseIcon /> : <PanelLeftOpenIcon />}
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
   );
@@ -298,7 +298,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
     <main
       data-slot="sidebar-inset"
       className={cn(
-        "relative grid h-[calc(100dvh-var(--header-height))]! min-h-0 min-w-0",
+        "relative grid h-[calc(100dvh-var(--header-height))]! min-h-0 min-w-0 md:rounded-tl-4xl! overflow-hidden",
         className,
       )}
       {...props}
@@ -362,7 +362,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="sidebar-content"
       data-sidebar="content"
       className={cn(
-        "no-scrollbar flex min-h-0 flex-1 flex-col gap-0 overflow-auto group-data-[collapsible=icon]:overflow-hidden",
+        "no-scrollbar flex min-h-0 flex-1 flex-col gap-0 group-data-[collapsible=icon]:overflow-hidden border-t md:border-r md:rounded-tr-4xl overflow-hidden",
         className,
       )}
       {...props}

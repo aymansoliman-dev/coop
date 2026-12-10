@@ -1,4 +1,4 @@
-import { BoxIcon, BoxIconSkeleton } from "@/assets/icons";
+import { BoxIcon } from "lucide-react";
 import { useProject } from "@/features/projects/hooks/use-project";
 import { ProjectStatement } from "@/features/projects/components/ui/project-statement";
 import { ProjectCollaborators } from "@/features/collaborations/components/project-collaborators";
@@ -8,19 +8,13 @@ import Image from "next/image";
 import { cn } from "cn";
 
 export default function ProjectOverview({ className }: { className?: string }) {
-  const { data: project = {}, isPending } = useProject();
+  const { data: project = {} } = useProject();
 
   return (
     <div className={cn(className, "flex flex-col h-full")}>
       <div className="relative z-20 flex items-center gap-4 pt-6 pb-8 px-4 lg:px-8">
         <div className="w-24 aspect-square select-none">
-          {isPending ? (
-            <BoxIconSkeleton
-              size="full"
-              className="text-muted-foreground/30"
-              strokeWidth={1}
-            />
-          ) : project.logo ? (
+          {project.logo ? (
             <Image
               quality={100}
               src={project.logo}
@@ -32,8 +26,8 @@ export default function ProjectOverview({ className }: { className?: string }) {
             />
           ) : (
             <BoxIcon
-              color={project.theme}
-              fill={project.theme}
+              color={project.theme ?? ""}
+              fill={project.theme ?? ""}
               size="full"
               strokeWidth={1}
               className="stroke-foreground"

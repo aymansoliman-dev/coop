@@ -14,8 +14,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/shared/components/ui/dropdown-menu";
-import { User2Icon } from "lucide-react";
-import { LogoutIcon } from "@/assets/icons";
+import { User2Icon, LogOutIcon } from "lucide-react";
 import { useMe } from "@/features/auth/hooks/use-me";
 import { avatarFallbackText } from "@/shared/lib/utils";
 import { UserSkeleton } from "@/features/auth/components/ui/user-skeleton";
@@ -93,7 +92,7 @@ export function NavUser() {
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => logout()}>
-            <LogoutIcon />
+            <LogOutIcon />
             Log out
           </DropdownMenuItem>
         </DropdownMenuContent>

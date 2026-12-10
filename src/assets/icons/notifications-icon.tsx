@@ -1,16 +1,24 @@
 import * as React from "react";
+import { MailIcon, MailOpenIcon, type LucideIcon } from "lucide-react";
+import { cn } from "@/shared/lib/utils";
 
-export interface NotificationIconProps
-  extends React.ComponentPropsWithoutRef<"svg"> {
-  /** Icon size in pixels, or "full" to fill the parent. Defaults to 24. */
+export interface NotificationIconProps extends Omit<
+  React.ComponentPropsWithoutRef<"span">,
+  "color"
+> {
+  /** Icon shown normally. Any lucide-react icon. Defaults to MailIcon (closed envelope). */
+  icon?: LucideIcon;
+  /** Icon shown while `filled` is true. Any lucide-react icon. Defaults to MailOpenIcon (open envelope). */
+  filledIcon?: LucideIcon;
+  /** Icon size in pixels, any CSS size ("1.5rem"), or "full" to fill the parent. Defaults to 24. */
   size?: number | string;
-  /** Stroke color of the square. Defaults to currentColor. */
+  /** Stroke color. Defaults to currentColor (the surrounding text color). */
   color?: string;
   /** Line thickness. Defaults to 2. */
   strokeWidth?: number | string;
-  /** Fill the square. Uses `color` unless you also pass a `fill` color. Defaults to false (outline). */
+  /** Switch to the open-envelope icon (`filledIcon`). Defaults to false (closed envelope). */
   filled?: boolean;
-  /** Fill color of the square. "none" (default) is an outline; pass a color to fill it with something other than `color`. */
+  /** Fill color of the icon. "none" (default) is an outline; pass any color to fill it. */
   fill?: string;
   /** Show the dot over the top-right corner. Hidden when false. */
   hasNew?: boolean;
@@ -21,36 +29,32 @@ export interface NotificationIconProps
 }
 
 /**
- * Notifications icon: a sharp square with a stroke, and an optional red dot
- * drawn on top of its top-right corner, with a pulse behind it.
+ * Notifications icon built on native lucide-react icons: a closed envelope
+ * (MailIcon) normally and an open envelope (MailOpenIcon) when `filled` is
+ * true, with an optional dot on its top-right corner and a pulse behind it.
  *
- * The square is a real stroke (miter joins, square corners), like BoxIcon, so
- * it takes `color` and `strokeWidth`. Fill it with the `filled` boolean (uses
- * `color`), or with `fill` (any color, same as on BoxIcon, "none" by default).
- * If both are given, `fill` wins.
+ * `color`, `strokeWidth` and `fill` behave exactly as they do on any lucide
+ * icon. `filled` does not color anything in; it only swaps the glyph, so the
+ * icon stays an outline either way. Pass `fill` if you also want a solid color.
  *
- * Drawn on a 24 grid. The square's outer edge spans 2-22 (the path is centered
- * on 3-21 with a 2-unit stroke). The dot is a circle at (19.75, 4.25), radius
- * 4.25, so it fully covers the outer corner at (22, 2) and sticks out 2 units
- * past the top and right edges, ending exactly at the edge of the 24 box. It is
- * rendered only when `hasNew` is true. For a bigger or smaller dot, change cx,
- * cy and r together on both circles, keeping cx + r = 24 and cy - r = 0.
+ * The dot is a small round span positioned at the top-right corner of the
+ * icon's box. Its diameter is about 35% of the icon size, so it scales with
+ * `size`. Pulse: a second span of the same size and color, at half opacity,
+ * sits behind the dot and uses Tailwind's `animate-ping`; `motion-reduce`
+ * turns it off for people who ask their OS for reduced motion. A parent with
+ * `overflow-hidden` will clip the pulse.
  *
- * Pulse: a second circle of the same size and color, at half opacity (so it
- * reads as a lighter shade), sits behind the dot and uses Tailwind's
- * `animate-ping` (grows to 2x while fading out, 1s, repeating). It scales
- * around its own center via `transform-box: fill-box`. The svg gets
- * `overflow-visible` so the pulse isn't clipped at the edge of the 24 box; a
- * parent with `overflow-hidden` will still clip it. `motion-reduce` turns the
- * animation off for people who ask their OS for reduced motion, and the idle
- * circle is hidden exactly behind the dot.
+ * Pass `icon` and `filledIcon` to use other lucide icons. `className` goes on
+ * the wrapper, so text color utilities work as usual.
  */
 export const NotificationsIcon = React.forwardRef<
-  SVGSVGElement,
+  HTMLSpanElement,
   NotificationIconProps
 >(
   (
     {
+      icon = MailIcon,
+      filledIcon = MailOpenIcon,
       size = 24,
       color = "currentColor",
       strokeWidth = 2,
@@ -60,65 +64,57 @@ export const NotificationsIcon = React.forwardRef<
       dotColor = "#ef4444",
       pulse = true,
       className,
+      style,
       ...props
     },
-    ref
+    ref,
   ) => {
     const dimension = size === "full" ? "100%" : size;
-    // `filled` fills with the stroke color unless a `fill` color is given
-    const squareFill = filled && fill === "none" ? color : fill;
+    const Icon = filled ? filledIcon : icon;
 
     return (
-      <svg
+      <span
         ref={ref}
-        xmlns="http://www.w3.org/2000/svg"
-        width={dimension}
-        height={dimension}
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke={color}
-        strokeWidth={strokeWidth}
-        strokeLinecap="butt"
-        strokeLinejoin="miter"
-        strokeMiterlimit={10}
         aria-hidden="true"
-        className={[
-          "lucide lucide-notification-sharp",
-          hasNew && pulse && "overflow-visible",
-          className,
-        ]
-          .filter(Boolean)
-          .join(" ")}
+        className={cn("relative inline-flex shrink-0", className)}
+        style={{ width: dimension, height: dimension, ...style }}
         {...props}
       >
-        <path d="M3 3H21V21H3Z" fill={squareFill} />
+        {/* Centered icon */}
+        <span className="absolute inset-0 flex items-center justify-center">
+          <Icon
+            size="100%"
+            color={color}
+            strokeWidth={strokeWidth}
+            fill={fill}
+          />
+        </span>
+
+        {/* Notification indicator */}
         {hasNew && (
-          <>
+          <span
+            className="absolute right-0 top-0 z-10"
+            style={{
+              width: "30%",
+              height: "30%",
+            }}
+          >
             {pulse && (
-              // Behind the dot (drawn first). style, not the fill attribute,
-              // so CSS variables work.
-              <circle
-                cx="19.75"
-                cy="4.25"
-                r="4.25"
-                stroke="none"
-                fillOpacity={0.5}
-                className="origin-center transform-fill animate-ping motion-reduce:animate-none"
-                style={{ fill: dotColor }}
+              <span
+                className="absolute inset-0 rounded-full opacity-50 animate-ping motion-reduce:animate-none"
+                style={{ backgroundColor: dotColor }}
               />
             )}
-            <circle
-              cx="19.75"
-              cy="4.25"
-              r="4.25"
-              stroke="none"
-              style={{ fill: dotColor }}
+
+            <span
+              className="absolute inset-0 rounded-full"
+              style={{ backgroundColor: dotColor }}
             />
-          </>
+          </span>
         )}
-      </svg>
+      </span>
     );
-  }
+  },
 );
 
 NotificationsIcon.displayName = "NotificationsIcon";

@@ -2,7 +2,7 @@
 
 import { useDefaultTheme } from "@/shared/hooks/use-default-theme";
 import { ChartAreaInteractive } from "@/shared/components/chart-area-interactive";
-import { LayoutDashboardIcon } from "@/assets/icons";
+import { LayoutDashboardIcon } from "lucide-react";
 
 export default function Dashboard() {
   useDefaultTheme();

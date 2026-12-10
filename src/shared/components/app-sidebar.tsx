@@ -12,7 +12,7 @@ import {
   SidebarHeader,
   SidebarMenuButton,
 } from "@/shared/components/ui/sidebar";
-import { LogoutIcon } from "@/assets/icons";
+import { LogOutIcon } from "lucide-react";
 import Image from "next/image";
 import coop from "../../../public/coop.svg";
 import { NewProjectForm } from "@/features/projects/components/new-project-form";
@@ -24,7 +24,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
     // add collapsible to settings
     <Sidebar className="select-none" collapsible="icon" {...props}>
-      <SidebarHeader className="flex-row items-center gap-4 border-b h-12 px-4 overflow-hidden">
+      <SidebarHeader className="flex-row items-center gap-4 h-12 px-3 overflow-hidden">
         {/*<CommandIcon className="size-5!"*/}
         <Image
           src={coop}
@@ -39,22 +39,21 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <Documents />
         <NewProjectForm />
         <NavSecondary />
+        <SidebarFooter className="gap-0">
+          <SidebarMenuButton
+            className="p-0 gap-0"
+            tooltip="Logout"
+            onClick={() => logout()}
+          >
+            <div className="w-12 p-4">
+              <LogOutIcon />
+            </div>
+            <span className="group-data-[collapsible=icon]:hidden h-full grow flex items-center">
+              Logout
+            </span>
+          </SidebarMenuButton>
+        </SidebarFooter>
       </SidebarContent>
-
-      <SidebarFooter className="gap-0">
-        <SidebarMenuButton
-          className="p-0 gap-0"
-          tooltip="Logout"
-          onClick={() => logout()}
-        >
-          <div className="w-12 p-4">
-            <LogoutIcon />
-          </div>
-          <span className="group-data-[collapsible=icon]:hidden h-full grow flex items-center">
-            Logout
-          </span>
-        </SidebarMenuButton>
-      </SidebarFooter>
     </Sidebar>
   );
 }

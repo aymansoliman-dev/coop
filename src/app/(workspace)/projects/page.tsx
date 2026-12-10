@@ -6,7 +6,7 @@ import { useProjects } from "@/features/projects/hooks/use-projects";
 import Masonry from "react-masonry-css";
 import { ProjectCard } from "@/features/projects/components/project-card";
 import type { Project } from "@/features/projects/types";
-import { ProjectsIcon } from "@/assets/icons";
+import { BoxesIcon } from "lucide-react";
 
 const breakpoints = { default: 4, 1280: 3, 1024: 2, 640: 1 };
 
@@ -25,7 +25,7 @@ export default function ProjectsPage() {
   return (
     <div className="relative z-20 flex flex-col gap-4 pt-6 pb-8 px-4 lg:px-8">
       <div className="flex gap-3 items-center">
-        <ProjectsIcon size={20} />
+        <BoxesIcon size={20} strokeWidth={1.5} />
         <h2 className="text-xl">Projects</h2>
       </div>
       <Masonry

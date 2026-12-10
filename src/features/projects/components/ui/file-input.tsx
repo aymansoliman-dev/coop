@@ -6,7 +6,7 @@ import {
   FileUploadItemPreview,
   FileUploadItemDelete,
 } from "@/shared/components/ui/file-upload";
-import { XIcon } from "lucide-react";
+import { ImagePlusIcon, XIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
@@ -14,7 +14,6 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/shared/components/ui/tooltip";
-import { ImageFrameIcon } from "@/assets/icons";
 import { cn } from "cn";
 
 export function FileInput({
@@ -46,7 +45,7 @@ export function FileInput({
             accept="image/jpeg,image/jpg,image/png,image/avif,image/svg+xml,image/gif"
             className={cn(
               className,
-              "hover:grayscale! transition-all duration-500",
+              "hover:grayscale! transition-all duration-500 hover:**:data-[slot=file-upload-preview]:opacity-25 **:transition-all",
             )}
             value={files}
             onValueChange={setFiles}
@@ -61,9 +60,9 @@ export function FileInput({
                 className="object-cover grayscale dark:brightness-20 block"
               />
               <div
-                className={`flex items-center justify-center z-10 w-full h-full bg-card ${files.length === 1 ? "opacity-0 hover:opacity-60 transition-all duration-500" : ""}`}
+                className={`flex items-center justify-center z-10 w-full h-full bg-none ${files.length === 1 ? "opacity-0 hover:opacity-60 transition-all duration-500" : ""}`}
               >
-                <ImageFrameIcon className="size-3/5" />
+                <ImagePlusIcon className="size-3/5" strokeWidth={1} />
               </div>
               <FileUploadList className="absolute inset-0 h-full">
                 {files.map((file) => (

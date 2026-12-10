@@ -1,8 +1,6 @@
 "use client";
 
-import { ProjectsIcon } from "@/assets/icons";
-import { LayoutDashboardIcon } from "@/assets/icons/layout-dashboard-icon";
-import { CollaboratorIcon } from "@/assets/icons/role-icon";
+import { LayoutDashboardIcon, Users2Icon, BoxesIcon } from "lucide-react";
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -16,17 +14,18 @@ const items = [
   {
     title: "Dashboard",
     url: "/dashboard",
-    icon: <LayoutDashboardIcon />,
+    icon: LayoutDashboardIcon,
   },
   {
     title: "Projects",
     url: "/projects",
-    icon: <ProjectsIcon />,
+    icon: BoxesIcon,
+    strokeWidth: 1.5,
   },
   {
     title: "Team",
     url: "/team",
-    icon: <CollaboratorIcon />,
+    icon: Users2Icon,
   },
 ];
 
@@ -45,7 +44,9 @@ export function NavMain() {
               render={<Link href={item.url} />}
               isActive={item.url === pathname}
             >
-              <div className="w-(--header-height) p-4">{item.icon}</div>
+              <div className="w-(--header-height) p-4">
+                <item.icon strokeWidth={item.strokeWidth ?? 2} />
+              </div>
               <span className="group-data-[collapsible=icon]:hidden grow h-full flex items-center">
                 {item.title}
               </span>

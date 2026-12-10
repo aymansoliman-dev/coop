@@ -3,13 +3,15 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-
-import { BoxIcon, LayoutDashboardIcon, ProjectsIcon } from "@/assets/icons";
-import { CollaboratorIcon } from "@/assets/icons/role-icon";
-
+import {
+  type LucideIcon,
+  LayoutDashboardIcon,
+  BoxesIcon,
+  Users2Icon,
+  BoxIcon,
+} from "lucide-react";
 import { useProject } from "@/features/projects/hooks/use-project";
 import { useProfile } from "@/features/profiles/hooks/use-profile";
-
 import {
   CircleHelpIcon,
   DatabaseIcon,
@@ -19,18 +21,25 @@ import {
   User2Icon,
 } from "lucide-react";
 
-const PAGE_CONFIG = {
+type PageConfig = {
+  title: string;
+  Icon: LucideIcon;
+  strokeWidth?: number;
+};
+
+const PAGE_CONFIG: Record<string, PageConfig> = {
   dashboard: {
     title: "Dashboard",
     Icon: LayoutDashboardIcon,
   },
   projects: {
     title: "Projects",
-    Icon: ProjectsIcon,
+    Icon: BoxesIcon,
+    strokeWidth: 1.5,
   },
   team: {
     title: "Team",
-    Icon: CollaboratorIcon,
+    Icon: Users2Icon,
   },
   "data-library": {
     title: "Data Library",
@@ -52,7 +61,7 @@ const PAGE_CONFIG = {
     title: "Help",
     Icon: CircleHelpIcon,
   },
-} as const;
+} satisfies Record<string, PageConfig>;
 
 export function useHeaderTitle() {
   const pathname = usePathname();
@@ -122,16 +131,15 @@ function PageTitle({ page }: { page: string }) {
     config?.title ??
     page.charAt(0).toUpperCase() + page.slice(1).replace(/-/g, " ");
 
-  const Icon = config?.Icon;
-
   return (
     <HeaderLink href={`/${page}`}>
-      {Icon && <Icon size={16} />}
+      {config && (
+        <config.Icon size={16} strokeWidth={config.strokeWidth ?? 2} />
+      )}
       <span>{title}</span>
     </HeaderLink>
   );
 }
-
 function HeaderLink({
   href,
   children,
