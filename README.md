@@ -96,7 +96,7 @@ npm install
 Create a `.env.local` file in the project root:
 
 ```env
-NEXT_PUBLIC_API_URL=http://localhost:1608
+NEXT_PUBLIC_API_URL=http://localhost:8080
 ```
 
 Set `NEXT_PUBLIC_API_URL` to the URL of your running Coop API. The value above is an example for a local backend; use your deployed API URL when connecting to a hosted environment.
