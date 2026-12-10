@@ -873,7 +873,7 @@ export function TasksTable() {
               className="border"
             >
               <Columns3Icon data-icon="inline-start" />
-              Columns
+              <span className="hidden sm:inline">Columns</span>
               <ChevronDownIcon data-icon="inline-end" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-32">
