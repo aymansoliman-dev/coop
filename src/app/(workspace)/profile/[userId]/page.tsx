@@ -20,7 +20,7 @@ export default function Profile() {
 
   return (
     <div
-      className="px-4 lg:px-8 py-4 h-full"
+      className="px-4 sm:px-5 md:px-6 lg:px-8 py-4 h-full"
       style={
         {
           "--theme": profile.profile_theme,
