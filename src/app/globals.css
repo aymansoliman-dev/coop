@@ -8,6 +8,22 @@ html {
   height: 100%;
   scroll-behavior: smooth;
   font-size: 110%;
+  --cursor: url("/cursor-light.svg") 0 0, auto;
+  cursor: var(--cursor);
+}
+
+html.dark {
+  --cursor: url("/cursor-dark.svg") 0 0, auto;
+}
+
+a,
+button,
+[role="button"],
+select,
+summary,
+label,
+.cursor-pointer {
+  cursor: var(--cursor) !important;
 }
 
 html,
@@ -186,7 +202,7 @@ main > div {
   --radius: 0.375rem;
   --background: #ffffff;
   --foreground: #171717;
-  --card: #ffffff;
+  --card: transparent;
   --card-foreground: #171717;
   --popover: #ffffff;
   --popover-foreground: #171717;
@@ -220,7 +236,7 @@ main > div {
 .dark {
   --background: #151519;
   --foreground: #f5f5f8;
-  --card: #24242b;
+  --card: transparent;
   --card-foreground: #f5f5f8;
   --popover: #24242b;
   --popover-foreground: #f5f5f8;
