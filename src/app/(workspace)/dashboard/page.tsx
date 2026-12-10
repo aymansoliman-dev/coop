@@ -1,12 +1,9 @@
 "use client";
 
-import { useDefaultTheme } from "@/shared/hooks/use-default-theme";
 import { ChartAreaInteractive } from "@/shared/components/chart-area-interactive";
 import { LayoutDashboardIcon } from "lucide-react";
 
 export default function Dashboard() {
-  useDefaultTheme();
-
   return (
     <div className="flex flex-1 flex-col">
       <div className="@container/main flex flex-1 flex-col gap-2 relative">
