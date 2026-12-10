@@ -2,6 +2,17 @@
   "name": "coop",
   "version": "0.1.0",
   "private": true,
+  "description": "A collaborative project management platform for organizing projects, tasks, and teams.",
+  "author": "Ayman Soliman",
+  "keywords": [
+    "coop",
+    "project-management",
+    "collaboration",
+    "task-management",
+    "nextjs",
+    "react",
+    "typescript"
+  ],
   "scripts": {
     "dev": "next dev",
     "build": "next build",
