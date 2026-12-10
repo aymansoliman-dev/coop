@@ -1,27 +1,17 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { login } from "@/features/auth/api";
 import { toast } from "@/shared/components/ui/toast";
-import { useRef } from "react";
 
 export function useLogin() {
   const queryClient = useQueryClient();
-  const toastIdRef = useRef<string | null>(null);
 
   return useMutation({
     mutationFn: login,
-    onMutate: () => {
-      toastIdRef.current = toast.add({
-        type: "loading",
-        description: "Logging in...",
-      });
-    },
     onError: (error: Error) => {
-      if (toastIdRef.current !== null) {
-        toast.update(toastIdRef.current, {
-          type: "error",
-          description: error.message,
-        });
-      }
+      toast.add({
+        type: "error",
+        description: error.message,
+      });
     },
     onSuccess: (data) => {
       if (data) {
@@ -30,7 +20,7 @@ export function useLogin() {
         queryClient.invalidateQueries({ queryKey: ["me"] });
       }
 
-      toast.update(toastIdRef.current!, {
+      toast.add({
         type: "success",
         description: "Logged in",
       });
