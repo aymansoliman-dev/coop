@@ -1,5 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" shape-rendering="geometricPrecision">
-  <rect x="100" width="200" height="200" fill="#6842ee"/>
-  <path d="M0 100h200v200H100V200H0V100Z" fill="#b2a1ff"/>
-  <rect x="100" y="100" width="100" height="100" fill="#b2a1ff"/>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="front" x1="90" y1="145" x2="240" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7545F5"/>
+      <stop offset="1" stop-color="#6842EE"/>
+    </linearGradient>
+    <linearGradient id="middle" x1="145" y1="110" x2="295" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A17AF5"/>
+      <stop offset="1" stop-color="#936CF0"/>
+    </linearGradient>
+    <linearGradient id="back" x1="195" y1="75" x2="350" y2="285" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D9C8FA"/>
+      <stop offset="1" stop-color="#C9B1F5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Back panel -->
+  <path
+    d="M190 73
+       Q184 71 186 83
+       L186 96
+       Q186 104 195 108
+       L286 140
+       Q309 148 309 171
+       L309 287
+       L341 269
+       Q354 262 354 245
+       L354 151
+       Q354 132 337 125
+       Z"
+    fill="url(#back)"
+  />
+
+  <!-- Middle panel -->
+  <path
+    d="M132 106
+       Q129 105 130 117
+       L130 131
+       Q130 139 140 143
+       L232 175
+       Q256 184 256 207
+       L256 326
+       L280 313
+       Q293 306 293 289
+       L293 174
+       Q293 157 277 151
+       Z"
+    fill="url(#middle)"
+  />
+
+  <!-- Front panel -->
+  <path
+    d="M84 140
+       Q63 133 63 154
+       L63 268
+       Q63 284 78 290
+       L226 341
+       Q247 349 247 327
+       L247 211
+       Q247 193 230 187
+       Z"
+    fill="url(#front)"
+  />
 </svg>
+
