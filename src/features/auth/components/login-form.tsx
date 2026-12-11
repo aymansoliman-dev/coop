@@ -43,14 +43,20 @@ export function LoginForm({ className, ...props }: ComponentProps<"div">) {
       <form method="POST" onSubmit={handleSubmit}>
         <FieldGroup className="gap-4">
           <div className="flex flex-col gap-3">
-            <span className="text-xs font-semibold uppercase tracking-widest text-landing-blue">
+            <span className="text-xs font-semibold uppercase tracking-widest text-landing-purple">
               Your workspace awaits
             </span>
             <h1 className="text-balance text-4xl font-medium tracking-tight">
               Welcome back.
             </h1>
             <FieldDescription>
-              Don&apos;t have an account? <Link href="/signup">Sign up</Link>
+              Don&apos;t have an account?{" "}
+              <Link
+                href="/signup"
+                className="dark:text-landing-lavender! text-landing-purple!"
+              >
+                Sign up
+              </Link>
             </FieldDescription>
           </div>
           <Field className="flex-row gap-0 border">

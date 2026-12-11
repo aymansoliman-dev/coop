@@ -64,14 +64,20 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
         className="flex flex-col gap-3"
       >
         <div className="flex flex-col gap-3">
-          <span className="text-xs font-semibold uppercase tracking-widest text-landing-blue">
+          <span className="text-xs font-semibold uppercase tracking-widest text-landing-purple">
             Let&apos;s make something
           </span>
           <h1 className="text-balance text-4xl font-medium tracking-tight">
             Get started.
           </h1>
           <p className="text-sm text-muted-foreground">
-            Already have an account? <Link href="/login">Log in</Link>
+            Already have an account?{" "}
+            <Link
+              href="/login"
+              className="dark:text-landing-lavender! text-landing-purple!"
+            >
+              Log in
+            </Link>
           </p>
         </div>
         <FieldGroup>

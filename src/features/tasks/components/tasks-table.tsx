@@ -338,7 +338,7 @@ function AssigneeCell({
     <div className="flex min-w-0 items-center gap-2">
       <CollaboratorAvatar
         collaborator={collaborator}
-        className="size-6 shrink-0 border"
+        className="size-6 shrink-0 border rounded-xl overflow-hidden"
       />
       <span className="truncate hidden lg:inline text-muted-foreground text-sm">
         {isSelf ? "Self" : collaborator.name}
@@ -451,7 +451,10 @@ function TaskRow({
             : undefined;
 
         return (
-          <Badge variant="outline" className="px-1.5 text-muted-foreground">
+          <Badge
+            variant="outline"
+            className="px-1.5 text-muted-foreground border-none"
+          >
             {config && <config.icon className={config.color} />}
             <span className="hidden lg:inline">{label(task.status)}</span>
           </Badge>
@@ -459,7 +462,10 @@ function TaskRow({
       }
       case "priority":
         return (
-          <Badge variant="outline" className="px-1.5 text-muted-foreground">
+          <Badge
+            variant="outline"
+            className="px-1.5 text-muted-foreground border-none"
+          >
             <PriorityIcon priority={task.priority} colored />
             <span className="hidden lg:inline">{label(task.priority)}</span>
           </Badge>

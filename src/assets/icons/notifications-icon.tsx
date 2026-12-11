@@ -1,6 +1,6 @@
 import * as React from "react";
 import { MailIcon, MailOpenIcon, type LucideIcon } from "lucide-react";
-import { cn } from "@/shared/lib/utils";
+import { cn } from "cn";
 
 export interface NotificationIconProps extends Omit<
   React.ComponentPropsWithoutRef<"span">,
