@@ -7,7 +7,6 @@ import {
   Drawer,
   DrawerTrigger,
   DrawerContent,
-  DrawerHeader,
   DrawerTitle,
   DrawerFooter,
   DrawerClose,
@@ -109,43 +108,39 @@ export function AddTaskForm() {
         }
       />
 
-      <DrawerContent>
-        <DrawerHeader className="gap-1">
-          <DrawerTitle>Add new task</DrawerTitle>
-        </DrawerHeader>
-
-        <div className="grow">
-          <FormProvider {...form}>
-            <form
-              onSubmit={handleSubmit(onSubmit)}
-              className="flex h-full flex-col gap-3 p-4"
-            >
+      <DrawerContent className="bg-background text-foreground data-[swipe-axis=x]:[--drawer-content-width:31rem]">
+        <DrawerTitle className="sr-only">Add new task</DrawerTitle>
+        <FormProvider {...form}>
+          <form onSubmit={handleSubmit(onSubmit)} className="flex min-h-0 flex-1 flex-col">
+            <div className="flex min-h-0 flex-1 flex-col gap-7 overflow-y-auto p-5 sm:p-6">
               <TaskTitleField />
               <TaskDescriptionField />
-              <TaskPriorityField />
-              {/* <TaskCategoryField /> */}
-              <TaskStackField />
-              <TaskAssigneeField />
-              <TaskDueDateField />
-
-              <DrawerFooter className="flex-row p-0 *:grow">
-                <Button type="submit">Add Task</Button>
-                <DrawerClose
-                  render={
-                    <Button
-                      type="button"
-                      variant="outline"
-                      onClick={() => reset()}
-                      className="border"
-                    />
-                  }
-                >
-                  Discard
-                </DrawerClose>
-              </DrawerFooter>
-            </form>
-          </FormProvider>
-        </div>
+              <section className="flex flex-col gap-3" aria-labelledby="new-task-details-heading">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 id="new-task-details-heading" className="text-sm font-medium">The details</h3>
+                  <span className="text-sm text-muted-foreground">At a glance</span>
+                </div>
+                <div className="overflow-hidden rounded-xl border bg-card text-card-foreground">
+                  <TaskPriorityField />
+                  {/* <TaskCategoryField /> */}
+                  <TaskDueDateField />
+                  <TaskAssigneeField />
+                  <TaskStackField />
+                </div>
+              </section>
+            </div>
+            <DrawerFooter className="border-t p-5 sm:p-6">
+              <Button type="submit">Add Task</Button>
+              <DrawerClose
+                render={
+                  <Button type="button" variant="outline" onClick={() => reset()} />
+                }
+              >
+                Discard
+              </DrawerClose>
+            </DrawerFooter>
+          </form>
+        </FormProvider>
       </DrawerContent>
     </Drawer>
   );

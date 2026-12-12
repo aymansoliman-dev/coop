@@ -13,7 +13,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/shared/components/ui/popover";
-import { CalendarIcon, InfoIcon } from "lucide-react";
+import { CalendarDaysIcon, CalendarIcon, InfoIcon } from "lucide-react";
 import { Calendar } from "@/shared/components/ui/calendar";
 import { useFormContext, useWatch } from "react-hook-form";
 
@@ -95,16 +95,16 @@ export function TaskDueDateField() {
   }
 
   return (
-    <div>
-      <Field className="flex-row gap-0 border">
-        <Label
-          htmlFor="due_date"
-          className="w-24! border-r px-2 text-muted-foreground"
-        >
-          Due Date
+    <div className="border-b px-4 py-3">
+      <Field className="min-h-8 flex-row items-center justify-between gap-4">
+        <Label htmlFor="due_date" className="flex shrink-0 items-center gap-3 text-muted-foreground">
+          <span className="flex size-8 items-center justify-center rounded-md bg-secondary text-secondary-foreground">
+            <CalendarDaysIcon className="size-4" aria-hidden="true" />
+          </span>
+          Due date
         </Label>
 
-        <InputGroup className="h-full border-none">
+        <InputGroup className="w-auto min-w-0 max-w-48 flex-1 border-none bg-transparent shadow-none dark:bg-transparent">
           <InputGroupInput
             id="due_date"
             value={value}
@@ -134,6 +134,7 @@ export function TaskDueDateField() {
               }
             }}
             onKeyDown={(event) => {
+              if (event.nativeEvent.isComposing || event.keyCode === 229) return;
               if (event.key === "ArrowDown") {
                 event.preventDefault();
                 setOpen(true);
