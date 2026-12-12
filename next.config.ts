@@ -23,6 +23,16 @@ const nextConfig: NextConfig = {
     ],
     qualities: [75, 100],
   },
+  async redirects() {
+    return [
+      {
+        source: "/",
+        has: [{ type: "header", key: "user-agent", value: ".*CoopMobile.*" }],
+        destination: "/login",
+        permanent: false,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
