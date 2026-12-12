@@ -125,9 +125,9 @@ export function AddTaskForm() {
                   {/* <TaskCategoryField /> */}
                   <TaskDueDateField />
                   <TaskAssigneeField />
-                  <TaskStackField />
                 </div>
               </section>
+              <TaskStackField />
             </div>
             <DrawerFooter className="border-t p-5 sm:p-6">
               <Button type="submit">Add Task</Button>

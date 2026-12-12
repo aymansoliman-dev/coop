@@ -56,7 +56,7 @@ export function TaskAssigneeField() {
     collaborator.id === me?.id ? "Self" : collaborator.name;
 
   return (
-    <Field className="min-h-14 flex-row items-center justify-between gap-4 border-b px-4 py-3">
+    <Field orientation="horizontal" className="min-w-0 min-h-14 justify-between gap-4 px-4 py-3">
       <Label htmlFor="assignee" className="flex shrink-0 items-center gap-3 text-muted-foreground">
         <span className="flex size-8 items-center justify-center rounded-md bg-secondary text-secondary-foreground">
           <UserRoundIcon className="size-4" aria-hidden="true" />

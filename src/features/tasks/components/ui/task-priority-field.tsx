@@ -46,7 +46,7 @@ export function TaskPriorityField() {
   const priority = useWatch({ control, name: "priority" }) as TaskPriority;
 
   return (
-    <Field className="min-h-14 flex-row items-center justify-between gap-4 border-b px-4 py-3">
+    <Field orientation="horizontal" className="min-w-0 min-h-14 justify-between gap-4 border-b px-4 py-3">
       <Label htmlFor="priority" className="flex shrink-0 items-center gap-3 text-muted-foreground">
         <span className="flex size-8 items-center justify-center rounded-md bg-secondary">
           <PriorityIcon priority={priority} size={16} colored />
