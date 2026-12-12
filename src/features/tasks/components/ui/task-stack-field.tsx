@@ -18,7 +18,6 @@ import { TECH_FIRST_ELEMENTS } from "@/features/stack/storage/constants";
 import { useStackCatalog } from "@/features/stack/hooks/use-stack-catalog";
 import { useMemo } from "react";
 import Image from "next/image";
-import { LayersIcon } from "lucide-react";
 
 const EMPTY_STACK_CATALOG: StackCatalogItem[] = [];
 
@@ -55,11 +54,8 @@ export function TaskStackField() {
   const anchor = useComboboxAnchor();
 
   return (
-    <Field className="min-h-14 flex-row items-center justify-between gap-4 px-4 py-3">
-      <Label htmlFor="task-stack" className="flex shrink-0 items-center gap-3 text-muted-foreground">
-        <span className="flex size-8 items-center justify-center rounded-md bg-secondary text-secondary-foreground">
-          <LayersIcon className="size-4" aria-hidden="true" />
-        </span>
+    <Field className="min-w-0 gap-3">
+      <Label htmlFor="task-stack" className="text-sm font-medium">
         Stack
       </Label>
 
@@ -87,7 +83,7 @@ export function TaskStackField() {
             >
               <ComboboxChips
                 ref={anchor}
-                className="max-h-32 min-w-0 flex-1 overflow-y-auto border-0 bg-transparent shadow-none scroll-fade-y dark:bg-transparent"
+                className="max-h-32 min-h-12 w-full min-w-0 overflow-y-auto rounded-xl bg-card text-card-foreground scroll-fade-y"
               >
                 <ComboboxValue>
                   {(items) => (
