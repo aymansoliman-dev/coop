@@ -18,6 +18,7 @@ import {
 import { avatarFallbackText } from "@/shared/lib/utils";
 import type { Collaborator } from "@/features/collaborations/types";
 import { useMe } from "@/features/auth/hooks/use-me";
+import { UserRoundIcon } from "lucide-react";
 
 type TaskFormValues = {
   assignee: string | null;
@@ -55,11 +56,11 @@ export function TaskAssigneeField() {
     collaborator.id === me?.id ? "Self" : collaborator.name;
 
   return (
-    <Field className="flex-row gap-0 border">
-      <Label
-        htmlFor="assignee"
-        className="w-20! border-r px-2 text-muted-foreground"
-      >
+    <Field className="min-h-14 flex-row items-center justify-between gap-4 border-b px-4 py-3">
+      <Label htmlFor="assignee" className="flex shrink-0 items-center gap-3 text-muted-foreground">
+        <span className="flex size-8 items-center justify-center rounded-md bg-secondary text-secondary-foreground">
+          <UserRoundIcon className="size-4" aria-hidden="true" />
+        </span>
         Assignee
       </Label>
 
@@ -102,19 +103,19 @@ export function TaskAssigneeField() {
               ) => a.id === b.id}
               filter={filter}
             >
-              <div className="relative h-10 flex-1">
+              <div className="relative min-w-0 max-w-48 flex-1">
                 {selected && (
                   <CollaboratorAvatar
                     collaborator={selected}
-                    className="pointer-events-none absolute left-0 top-0 z-10 h-10 w-10 border-r"
+                    className="pointer-events-none absolute left-1 top-1 z-10 size-8 rounded-md"
                   />
                 )}
 
                 <ComboboxInput
                   id="assignee"
                   placeholder="Choose an assignee"
-                  className={`h-full border-none ${
-                    selected ? "pl-12" : ""
+                  className={`h-10 w-full border-none bg-transparent shadow-none dark:bg-transparent ${
+                    selected ? "pl-10" : ""
                   }`}
                   onBlur={field.onBlur}
                 />

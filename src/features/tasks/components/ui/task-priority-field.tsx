@@ -1,6 +1,6 @@
 import { Field } from "@/shared/components/ui/field";
 import { Label } from "@/shared/components/ui/label";
-import { Controller, useFormContext } from "react-hook-form";
+import { Controller, useFormContext, useWatch } from "react-hook-form";
 import {
   Select,
   SelectTrigger,
@@ -43,13 +43,14 @@ function PriorityOption({ option }: { option: PriorityOptionData }) {
 
 export function TaskPriorityField() {
   const { control } = useFormContext<TaskFormValues>();
+  const priority = useWatch({ control, name: "priority" }) as TaskPriority;
 
   return (
-    <Field className="flex-row gap-0 border">
-      <Label
-        htmlFor="priority"
-        className="w-24! border-r px-2 text-muted-foreground"
-      >
+    <Field className="min-h-14 flex-row items-center justify-between gap-4 border-b px-4 py-3">
+      <Label htmlFor="priority" className="flex shrink-0 items-center gap-3 text-muted-foreground">
+        <span className="flex size-8 items-center justify-center rounded-md bg-secondary">
+          <PriorityIcon priority={priority} size={16} colored />
+        </span>
         Priority
       </Label>
 
@@ -70,12 +71,12 @@ export function TaskPriorityField() {
             >
               <SelectTrigger
                 id="priority"
-                className="h-full!"
+                className="w-auto max-w-full border-0 bg-transparent text-right font-medium shadow-none dark:bg-transparent"
                 onBlur={field.onBlur}
                 ref={field.ref}
               >
                 <SelectValue placeholder="Select priority">
-                  {selected && <PriorityOption option={selected} />}
+                  {selected?.label}
                 </SelectValue>
               </SelectTrigger>
 

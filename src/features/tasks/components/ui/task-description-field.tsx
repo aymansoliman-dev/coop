@@ -7,18 +7,12 @@ export function TaskDescriptionField() {
   const { register } = useFormContext();
 
   return (
-    <Field className="relative border">
-      <Label
-        htmlFor="description"
-        className="absolute w-24! border-r border-b bg-card px-2 text-muted-foreground"
-      >
-        Description
-      </Label>
-
+    <Field className="gap-2">
+      <Label htmlFor="description" className="text-sm font-medium">Description</Label>
       <Textarea
         id="description"
         {...register("description")}
-        className="h-60! border-none pt-12"
+        className="min-h-24 rounded-xl text-sm leading-relaxed"
         placeholder="Describe your task..."
       />
     </Field>
