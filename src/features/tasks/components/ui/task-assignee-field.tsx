@@ -33,16 +33,15 @@ function CollaboratorAvatar({
 }) {
   return (
     <Avatar className={className}>
-      {collaborator.avatar ? (
+      {collaborator.avatar && (
         <AvatarImage
           src={collaborator.avatar}
           alt={collaborator.name}
         />
-      ) : (
-        <AvatarFallback>
-          {avatarFallbackText(collaborator.name)}
-        </AvatarFallback>
       )}
+      <AvatarFallback>
+        {avatarFallbackText(collaborator.name)}
+      </AvatarFallback>
     </Avatar>
   );
 }
@@ -57,13 +56,6 @@ export function TaskAssigneeField() {
 
   return (
     <Field orientation="horizontal" className="min-w-0 min-h-14 justify-between gap-4 px-4 py-3">
-      <Label htmlFor="assignee" className="flex shrink-0 items-center gap-3 text-muted-foreground">
-        <span className="flex size-8 items-center justify-center rounded-md bg-secondary text-secondary-foreground">
-          <UserRoundIcon className="size-4" aria-hidden="true" />
-        </span>
-        Assignee
-      </Label>
-
       <Controller
         name="assignee"
         control={control}
@@ -86,62 +78,68 @@ export function TaskAssigneeField() {
           };
 
           return (
-            <Combobox
-              autoHighlight
-              items={collaborators}
-              value={selected}
-              onValueChange={(collaborator: Collaborator | null) => {
-                field.onChange(collaborator?.id ?? null);
-              }}
-              itemToStringLabel={getLabel}
-              itemToStringValue={(collaborator: Collaborator) =>
-                String(collaborator.id)
-              }
-              isItemEqualToValue={(
-                a: Collaborator,
-                b: Collaborator
-              ) => a.id === b.id}
-              filter={filter}
-            >
-              <div className="relative min-w-0 max-w-48 flex-1">
-                {selected && (
+            <>
+              <div className="flex min-w-0 flex-1 items-center gap-3">
+                {selected ? (
                   <CollaboratorAvatar
                     collaborator={selected}
-                    className="pointer-events-none absolute left-1 top-1 z-10 size-8 rounded-md"
+                    className="size-8 shrink-0 rounded-md"
                   />
+                ) : (
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-secondary text-secondary-foreground">
+                    <UserRoundIcon className="size-4" aria-hidden="true" />
+                  </span>
                 )}
+                <Combobox
+                  autoHighlight
+                  items={collaborators}
+                  value={selected}
+                  onValueChange={(collaborator: Collaborator | null) => {
+                    field.onChange(collaborator?.id ?? null);
+                  }}
+                  itemToStringLabel={(collaborator: Collaborator) => collaborator.name}
+                  itemToStringValue={(collaborator: Collaborator) =>
+                    String(collaborator.id)
+                  }
+                  isItemEqualToValue={(
+                    a: Collaborator,
+                    b: Collaborator
+                  ) => a.id === b.id}
+                  filter={filter}
+                >
+                  <ComboboxInput
+                    id="assignee"
+                    placeholder="Choose an assignee"
+                    className="h-10 min-w-0 max-w-48 flex-1 border-none bg-transparent shadow-none dark:bg-transparent"
+                    onBlur={field.onBlur}
+                  />
 
-                <ComboboxInput
-                  id="assignee"
-                  placeholder="Choose an assignee"
-                  className={`h-10 w-full border-none bg-transparent shadow-none dark:bg-transparent ${
-                    selected ? "pl-10" : ""
-                  }`}
-                  onBlur={field.onBlur}
-                />
+                  <ComboboxContent className="max-h-32 overflow-y-auto border-b">
+                    <ComboboxEmpty>No collaborators</ComboboxEmpty>
+
+                    <ComboboxList className="p-0">
+                      {(collaborator: Collaborator) => (
+                        <ComboboxItem
+                          key={collaborator.id}
+                          value={collaborator}
+                          className="h-10 cursor-pointer border-t border-x p-0"
+                        >
+                          <CollaboratorAvatar
+                            collaborator={collaborator}
+                            className="h-10 w-10 border-r"
+                          />
+
+                          {getLabel(collaborator)}
+                        </ComboboxItem>
+                      )}
+                    </ComboboxList>
+                  </ComboboxContent>
+                </Combobox>
               </div>
-
-              <ComboboxContent className="max-h-32 overflow-y-auto border-b">
-                <ComboboxEmpty>No collaborators</ComboboxEmpty>
-
-                <ComboboxList className="p-0">
-                  {(collaborator: Collaborator) => (
-                    <ComboboxItem
-                      key={collaborator.id}
-                      value={collaborator}
-                      className="h-10 cursor-pointer border-t border-x p-0"
-                    >
-                      <CollaboratorAvatar
-                        collaborator={collaborator}
-                        className="h-10 w-10 border-r"
-                      />
-
-                      {getLabel(collaborator)}
-                    </ComboboxItem>
-                  )}
-                </ComboboxList>
-              </ComboboxContent>
-            </Combobox>
+              <Label htmlFor="assignee" className="shrink-0 text-muted-foreground">
+                Assignee
+              </Label>
+            </>
           );
         }}
       />
