@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/shared/components/theme-provider";
 import Providers from "@/lib/providers";
 import { Toaster } from "@/shared/components/ui/toast";
 import { ConsoleLogo } from "@/shared/components/console-logo";
+import { MobileAppClass } from "@/shared/components/mobile-app-class";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="antialiased">
+        <MobileAppClass />
         <ConsoleLogo />
         <ThemeProvider
           attribute="class"
