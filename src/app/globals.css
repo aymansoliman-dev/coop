@@ -16,6 +16,10 @@ html.dark {
   --cursor: url("/cursor-dark.svg") 0 0, auto;
 }
 
+html.coop-mobile {
+  touch-action: pan-x pan-y;
+}
+
 a,
 button,
 [role="button"],
