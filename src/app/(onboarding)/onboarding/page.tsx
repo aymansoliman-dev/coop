@@ -11,7 +11,6 @@ import { Button } from "@/shared/components/ui/button";
 import { Field, FieldLabel } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
 import { Textarea } from "@/shared/components/ui/textarea";
-import { StackField } from "@/features/stack/components/stack-field";
 import { RoleField } from "@/features/roles/components/role-field";
 import { CountryField } from "@/shared/components/country-field";
 import Link from "next/link";
@@ -22,14 +21,12 @@ type OnboardingValues = {
   role: string | null;
   country: string | null;
   bio: string | null;
-  stack: string[];
 };
 
 const DEFAULT_VALUES: OnboardingValues = {
   role: null,
   country: null,
   bio: "",
-  stack: [], // an array default, so removing every chip counts as "unchanged"
 };
 
 export default function OnboardingPage() {
@@ -47,14 +44,10 @@ export default function OnboardingPage() {
   const onSubmit: SubmitHandler<OnboardingValues> = (values, event) => {
     const { dirtyFields } = form.formState;
 
-    const stackChanged =
-      JSON.stringify(values.stack) !== JSON.stringify(DEFAULT_VALUES.stack);
-
     const data = {
       role: dirtyFields.role ? values.role?.trim() || null : null,
       country: dirtyFields.country ? values.country : null,
       bio: dirtyFields.bio ? values.bio?.trim() || null : null,
-      stack: stackChanged ? values.stack : null,
     };
 
     // The avatar lives in the FileInput's own <input name="avatar">
@@ -101,48 +94,43 @@ export default function OnboardingPage() {
             }
           }}
         >
-          <div className="flex flex-col gap-4 lg:flex-row">
-            <div className="flex w-68 shrink-0 flex-col border sm:w-160 sm:flex-row">
-              <FileInput
-                name="avatar"
-                className="h-68! w-68! border-b sm:border-r sm:border-b-0 **:data-[slot=file-upload-dropzone]:border-none"
-              />
+          <div className="flex w-68 shrink-0 flex-col border sm:w-160 sm:flex-row">
+            <FileInput
+              name="avatar"
+              className="h-68! w-68! border-b sm:border-r sm:border-b-0 **:data-[slot=file-upload-dropzone]:border-none"
+            />
 
-              <div className="flex grow flex-col">
-                <Field className="flex-row gap-0 border-b">
-                  <FieldLabel
-                    htmlFor="name"
-                    className="h-10 w-18! shrink-0 border-r px-2 text-muted-foreground"
-                  >
-                    Name
-                  </FieldLabel>
-                  <Input id="name" value={me?.name ?? ""} disabled />
-                </Field>
+            <div className="flex grow flex-col">
+              <Field className="flex-row gap-0 border-b">
+                <FieldLabel
+                  htmlFor="name"
+                  className="h-10 w-18! shrink-0 border-r px-2 text-muted-foreground"
+                >
+                  Name
+                </FieldLabel>
+                <Input id="name" value={me?.name ?? ""} disabled />
+              </Field>
 
-                <RoleField />
-                <CountryField />
-                <StackField />
-              </div>
+              <RoleField />
+              <CountryField />
+              <Field className="gap-0 grow hidden sm:flex">
+                <FieldLabel
+                  htmlFor="bio"
+                  className="h-10! border-b px-2 text-muted-foreground"
+                >
+                  Bio
+                </FieldLabel>
+                <Textarea
+                  id="bio"
+                  rows={3}
+                  maxLength={256}
+                  placeholder="Tell us a bit about yourself"
+                  className="resize-none border-none grow"
+                  {...form.register("bio")}
+                />
+              </Field>
             </div>
-
-            <Field className="flex lg:w-68! gap-0 border">
-              <FieldLabel
-                htmlFor="bio"
-                className="h-10! border-b px-2 text-muted-foreground"
-              >
-                Bio
-              </FieldLabel>
-              <Textarea
-                id="bio"
-                rows={3}
-                maxLength={256}
-                placeholder="Tell us a bit about yourself"
-                className="h-58 resize-none border-none"
-                {...form.register("bio")}
-              />
-            </Field>
           </div>
-
           <div className="mt-4 flex gap-2">
             <Button
               type="submit"
