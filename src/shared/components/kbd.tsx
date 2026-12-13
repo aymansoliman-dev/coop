@@ -1,5 +1,6 @@
 import { type RegisterableHotkey, useHotkey } from "@tanstack/react-hotkeys";
 import { Kbd } from "./ui/kbd";
+import { cn } from "cn";
 
 type KBDProps = Omit<React.ComponentPropsWithoutRef<typeof Kbd>, "children"> & {
   children: string;
@@ -24,7 +25,7 @@ export function KBD({
   });
 
   return (
-    <Kbd className={className} {...props}>
+    <Kbd className={cn(className)} {...props}>
       {children}
     </Kbd>
   );
