@@ -35,7 +35,7 @@ export function UserSocialLinks() {
   if (!profile.socialLinks.length) return null;
 
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center justify-end md:justify-start gap-3 h-full w-1/2 md:w-full flex-wrap *:basis-5 md:*:basis-auto">
       {profile.socialLinks.map((link: ProfileSocialLink) => {
         const Icon = socialPlatforms[link.platform];
 
@@ -48,7 +48,7 @@ export function UserSocialLinks() {
             aria-label={link.platform}
             className="text-muted-foreground transition-colors hover:text-foreground z-50"
           >
-            <Icon className="size-4 lg:size-5" />
+            <Icon className="size-5" />
           </Link>
         );
       })}
