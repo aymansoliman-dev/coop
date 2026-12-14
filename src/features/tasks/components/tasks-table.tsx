@@ -584,7 +584,7 @@ function TaskRow({
 function TaskDrawer({
   task,
   assignee,
-  // isSelf,
+  isSelf,
   open,
   onOpenChange,
 }: {
@@ -619,20 +619,22 @@ function TaskDrawer({
             </div>
 
             <div className="scroll-fade-y scrollbar-gutter-stable flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-5 sm:p-6">
-              <section
-                className="flex flex-col gap-2"
-                aria-labelledby="task-description-heading"
-              >
-                <h3
-                  id="task-description-heading"
-                  className="text-sm font-medium"
+              {task.description && (
+                <section
+                  className="flex flex-col gap-2"
+                  aria-labelledby="task-description-heading"
                 >
-                  Description
-                </h3>
-                <DrawerDescription className="min-w-0 wrap-anywhere whitespace-pre-wrap text-sm leading-relaxed bg-input/50! p-3 rounded-xl!">
-                  {task.description || "No description added yet."}
-                </DrawerDescription>
-              </section>
+                  <h3
+                    id="task-description-heading"
+                    className="text-sm font-medium"
+                  >
+                    Description
+                  </h3>
+                  <DrawerDescription className="min-w-0 wrap-anywhere whitespace-pre-wrap text-sm leading-relaxed bg-input/50! p-3 rounded-xl!">
+                    {task.description}
+                  </DrawerDescription>
+                </section>
+              )}
 
               <section
                 className="flex flex-col gap-3"
@@ -678,51 +680,57 @@ function TaskDrawer({
                       Status
                     </dt>
                     <dd className="text-right font-medium">
-                      {status?.label ?? label(task.status)}
+                      {label(task.status)}
                     </dd>
                   </div>
 
-                  <div className="flex min-h-14 items-center justify-between gap-4 border-b px-4 py-3">
-                    <dt className="flex items-center gap-3 text-muted-foreground">
-                      <span className="flex size-8 items-center justify-center rounded-md bg-secondary text-secondary-foreground">
-                        <TagIcon className="size-4" aria-hidden="true" />
-                      </span>
-                      Category
-                    </dt>
-                    <dd className="text-right font-medium">
-                      {task.category ? label(task.category) : "—"}
-                    </dd>
-                  </div>
-                  <div className="flex min-h-14 items-center justify-between gap-4 border-b px-4 py-3">
-                    <dt className="flex items-center gap-3 text-muted-foreground">
-                      <span className="flex size-8 items-center justify-center rounded-md bg-secondary text-secondary-foreground">
-                        <CalendarDaysIcon
-                          className="size-4"
-                          aria-hidden="true"
-                        />
-                      </span>
-                      Due date
-                    </dt>
-                    <dd className="text-right font-medium">
-                      {formatDate(task.due_date)}
-                    </dd>
-                  </div>
-                  <div className="flex min-h-14 items-center justify-between gap-4 px-4 py-3">
-                    <dt className="flex items-center gap-3">
-                      {assignee && (
-                        <>
-                          <CollaboratorAvatar
-                            collaborator={assignee}
-                            className="size-8 shrink-0 rounded-md overflow-hidden"
+                  {task.category && (
+                    <div className="flex min-h-14 items-center justify-between gap-4 border-b px-4 py-3">
+                      <dt className="flex items-center gap-3 text-muted-foreground">
+                        <span className="flex size-8 items-center justify-center rounded-md bg-secondary text-secondary-foreground">
+                          <TagIcon className="size-4" aria-hidden="true" />
+                        </span>
+                        Category
+                      </dt>
+                      <dd className="text-right font-medium">
+                        {label(task.category)}
+                      </dd>
+                    </div>
+                  )}
+
+                  {task.due_date && (
+                    <div className="flex min-h-14 items-center justify-between gap-4 border-b px-4 py-3">
+                      <dt className="flex items-center gap-3 text-muted-foreground">
+                        <span className="flex size-8 items-center justify-center rounded-md bg-secondary text-secondary-foreground">
+                          <CalendarDaysIcon
+                            className="size-4"
+                            aria-hidden="true"
                           />
-                          <span className="truncate">{assignee.name}</span>
-                        </>
-                      )}
-                    </dt>
-                    <dd className="flex min-w-0 items-center gap-2 text-right font-medium text-muted-foreground">
-                      Assignee
-                    </dd>
-                  </div>
+                        </span>
+                        Due date
+                      </dt>
+                      <dd className="text-right font-medium">
+                        {formatDate(task.due_date)}
+                      </dd>
+                    </div>
+                  )}
+
+                  {assignee && (
+                    <div className="flex min-h-14 items-center justify-between gap-4 px-4 py-3">
+                      <dt className="flex items-center gap-3">
+                        <CollaboratorAvatar
+                          collaborator={assignee}
+                          className="size-8 shrink-0 rounded-md overflow-hidden"
+                        />
+                        <span className="truncate">
+                          {isSelf ? "You" : assignee.name}
+                        </span>
+                      </dt>
+                      <dd className="flex min-w-0 items-center gap-2 text-right font-medium text-muted-foreground">
+                        Assignee
+                      </dd>
+                    </div>
+                  )}
                 </dl>
               </section>
               <p className="flex items-center gap-2 text-xs text-muted-foreground">

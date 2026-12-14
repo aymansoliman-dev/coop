@@ -74,7 +74,7 @@ export function TaskPriorityField() {
             >
               <SelectTrigger
                 id="priority"
-                className="w-auto max-w-full border-0 bg-transparent text-right font-medium shadow-none dark:bg-transparent"
+                className="w-auto max-w-full border-0 text-right font-medium shadow-none"
                 onBlur={field.onBlur}
                 ref={field.ref}
               >

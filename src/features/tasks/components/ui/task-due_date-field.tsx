@@ -105,11 +105,11 @@ export function TaskDueDateField() {
           Due date
         </Label>
 
-        <InputGroup className="w-auto min-w-0 max-w-48 flex-1 border-none bg-transparent shadow-none dark:bg-transparent">
+        <InputGroup className="w-auto min-w-0 max-w-48 flex-1 border-none shadow-none">
           <InputGroupInput
             id="due_date"
             value={value}
-            className="placeholder:text-xs"
+            className="placeholder:text-xs text-xs!"
             placeholder="Tomorrow or next week"
             aria-invalid={isInvalid}
             onChange={(event) => {
