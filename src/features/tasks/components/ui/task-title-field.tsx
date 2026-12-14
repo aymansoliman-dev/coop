@@ -23,7 +23,7 @@ export function TaskTitleField() {
         aria-required="true"
         aria-invalid={!!errors.title}
         aria-describedby={errors.title ? "task-title-error" : undefined}
-        className="h-auto p-2 border-0 bg-transparent text-xl! leading-tight font-semibold tracking-tight shadow-none placeholder:text-accent-foreground/60 focus-visible:ring-0 sm:text-xl dark:bg-transparent"
+        className="h-auto p-2 border-0 bg-transparent! text-xl! leading-tight font-semibold tracking-tight shadow-none placeholder:text-accent-foreground/60 focus-visible:ring-0 sm:text-xl dark:bg-transparent"
         placeholder="Enter task title"
       />
       {errors.title && (
