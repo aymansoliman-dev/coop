@@ -49,24 +49,11 @@ export default function ProjectSettings() {
       <ScrollSpy
         offset={28}
         scrollContainer={scrollContainer}
-        className="grid h-full min-h-0 w-full min-w-0 grid-rows-[auto_minmax(0,1fr)] md:grid-cols-[13rem_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]"
+        className="grid h-full min-h-0 w-full min-w-0 grid-rows-[auto_minmax(0,1fr)] md:grid-cols-[11rem_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]"
       >
-        <ScrollSpyNav
-          aria-label="Project settings sections"
-          className="no-scrollbar flex min-w-0 flex-row gap-1 overflow-x-auto border-b bg-muted/20 px-3 py-2 md:flex-col md:gap-1.5 md:overflow-x-visible md:overflow-y-auto md:border-b-0 md:border-r md:px-4 md:py-5"
-        >
-          <p className="hidden px-3 pb-2 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground md:block">
-            Sections
-          </p>
-          {navigationItems.map(({ href, label }, index) => (
-            <ScrollSpyLink
-              key={href}
-              value={href}
-              className="grow-0 whitespace-nowrap rounded-lg border-b-2 border-transparent px-3 py-2 text-sm font-medium transition-colors hover:bg-background/70 data-[state=active]:border-primary data-[state=active]:bg-background data-[state=active]:text-foreground md:border-b-0 md:border-l-2 md:data-[state=active]:border-l-primary"
-            >
-              <span className="mr-2 hidden text-xs tabular-nums text-muted-foreground/70 md:inline">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+        <ScrollSpyNav className="hidden min-h-0 flex-col p-4 md:flex">
+          {navigationItems.map(({ href, label }) => (
+            <ScrollSpyLink key={href} value={href} className="grow-0">
               {label}
             </ScrollSpyLink>
           ))}
@@ -74,25 +61,25 @@ export default function ProjectSettings() {
 
         <ScrollSpyViewport
           ref={setScrollContainer}
-          className="no-scrollbar min-h-0 space-y-4 overflow-y-auto p-4 scroll-fade-y scrollbar-gutter-stable sm:p-6 lg:p-8"
+          className="min-h-0 space-y-4 overflow-y-auto p-4 scroll-fade-y scrollbar-gutter-stable sm:p-6 lg:p-8"
         >
-          <ScrollSpySection value="general" className="scroll-mt-5 rounded-xl border bg-card p-5 shadow-sm sm:p-6 [&_h4]:text-base [&_h4]:font-semibold [&_h4]:tracking-tight">
+          <ScrollSpySection value="general" className="scroll-mt-5">
             <GeneralSettings />
           </ScrollSpySection>
 
-          <ScrollSpySection value="tech-stack" className="scroll-mt-5 rounded-xl border bg-card p-5 shadow-sm sm:p-6 [&_h4]:text-base [&_h4]:font-semibold [&_h4]:tracking-tight">
+          <ScrollSpySection value="tech-stack" className="scroll-mt-5">
             <TechStackSettings />
           </ScrollSpySection>
 
-          <ScrollSpySection value="project-collaborators" className="scroll-mt-5 rounded-xl border bg-card p-5 shadow-sm sm:p-6 [&_h4]:text-base [&_h4]:font-semibold [&_h4]:tracking-tight">
+          <ScrollSpySection value="project-collaborators" className="scroll-mt-5">
             <CollaboratorsSettings />
           </ScrollSpySection>
 
-          <ScrollSpySection value="assets" className="scroll-mt-5 rounded-xl border bg-card p-5 shadow-sm sm:p-6 [&_h4]:text-base [&_h4]:font-semibold [&_h4]:tracking-tight">
+          <ScrollSpySection value="assets" className="scroll-mt-5">
             <AssetsSettings />
           </ScrollSpySection>
 
-          <ScrollSpySection value="danger-zone" className="scroll-mt-5 rounded-xl border border-destructive/30 bg-card p-5 shadow-sm sm:p-6 [&_h4]:text-base [&_h4]:font-semibold [&_h4]:tracking-tight [&_h4]:text-destructive">
+          <ScrollSpySection value="danger-zone" className="scroll-mt-5">
             <DangerZoneSettings />
           </ScrollSpySection>
         </ScrollSpyViewport>
