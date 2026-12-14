@@ -29,16 +29,16 @@ export default function ProjectSettings() {
   return (
     <div className="grid h-full min-h-0 min-w-0 grid-rows-[auto_minmax(0,1fr)] bg-background">
       <header className="flex items-start gap-4 border-b px-4 py-5 sm:px-6 sm:py-6">
-        <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl border bg-muted/50 text-muted-foreground">
-          <SettingsIcon aria-hidden="true" className="size-5" />
-        </span>
         <div className="min-w-0">
           <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
             Workspace
           </p>
-          <h3 className="mt-1 text-2xl font-semibold tracking-tight text-balance">
-            Project settings
-          </h3>
+          <div className="flex gap-4 items-baseline mt-2">
+            <h3 className="text-2xl font-semibold tracking-tight text-balance">
+              Project settings
+            </h3>
+            <SettingsIcon aria-hidden="true" className="size-5" />
+          </div>
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             Manage how this project looks, who can work on it, and what it is
             built with.
@@ -71,7 +71,10 @@ export default function ProjectSettings() {
             <TechStackSettings />
           </ScrollSpySection>
 
-          <ScrollSpySection value="project-collaborators" className="scroll-mt-5">
+          <ScrollSpySection
+            value="project-collaborators"
+            className="scroll-mt-5"
+          >
             <CollaboratorsSettings />
           </ScrollSpySection>
 

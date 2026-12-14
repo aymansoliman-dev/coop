@@ -2,6 +2,7 @@ import { useStackCatalog } from "@/features/stack/hooks/use-stack-catalog";
 import { useProjectStack } from "@/features/stack/hooks/use-project-stack";
 import Image from "next/image";
 import { Button } from "@/shared/components/ui/button";
+import { Spinner } from "@/shared/components/ui/spinner";
 import {
   Combobox,
   ComboboxChip,
@@ -38,7 +39,7 @@ export default function TechStackSettings() {
   const { data: projectStack } = useProjectStack() as {
     data?: ProjectStackItem[];
   };
-  const { mutate } = useUpdateProjectStack();
+  const { mutate, isPending } = useUpdateProjectStack();
   const catalog = stackCatalog ?? EMPTY_STACK_CATALOG;
   const savedStack = projectStack ?? EMPTY_PROJECT_STACK;
 
@@ -100,11 +101,14 @@ export default function TechStackSettings() {
   return (
     <section
       id="tech-stack"
-      className="rounded-lg border bg-card p-5 sm:p-6"
+      className="rounded-2xl border bg-card p-5 sm:p-6"
       aria-labelledby="tech-stack-settings-heading"
     >
       <div className="mb-5 border-b pb-5">
-        <h4 id="tech-stack-settings-heading" className="text-lg font-semibold tracking-tight">
+        <h4
+          id="tech-stack-settings-heading"
+          className="text-lg font-semibold tracking-tight"
+        >
           Tech stack
         </h4>
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
@@ -131,7 +135,10 @@ export default function TechStackSettings() {
               itemToStringValue={(item) => item.name}
               isItemEqualToValue={(item, value) => item.name === value.name}
             >
-              <ComboboxChips ref={anchor} className="min-h-14 w-full bg-background px-3 py-2">
+              <ComboboxChips
+                ref={anchor}
+                className="min-h-14 w-full bg-background px-3 py-2"
+              >
                 <ComboboxValue>
                   {(items) => (
                     <>
@@ -177,7 +184,8 @@ export default function TechStackSettings() {
       </form>
       <div className="mt-5 flex items-center justify-between gap-3 border-t pt-4">
         <p className="text-sm text-muted-foreground">
-          {currentStack.length} {currentStack.length === 1 ? "technology" : "technologies"} selected
+          {currentStack.length}{" "}
+          {currentStack.length === 1 ? "technology" : "technologies"} selected
         </p>
         <div className="flex gap-2">
           <Button
@@ -191,9 +199,9 @@ export default function TechStackSettings() {
           <Button
             type="submit"
             form="tech-stack-settings-form"
-            disabled={!isDirty || isLoading}
+            disabled={!isDirty || isLoading || isPending}
           >
-            Save changes
+            {isPending ? <Spinner /> : <span>Save changes</span>}
           </Button>
         </div>
       </div>

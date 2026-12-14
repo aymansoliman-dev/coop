@@ -3,11 +3,14 @@ import { ImageIcon } from "lucide-react";
 export default function AssetsSettings() {
   return (
     <section
-      className="rounded-lg border bg-card p-5 sm:p-6"
+      className="rounded-2xl border bg-card p-5 sm:p-6"
       aria-labelledby="assets-settings-heading"
     >
       <div className="mb-5 border-b pb-5">
-        <h4 id="assets-settings-heading" className="text-lg font-semibold tracking-tight">
+        <h4
+          id="assets-settings-heading"
+          className="text-lg font-semibold tracking-tight"
+        >
           Assets
         </h4>
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">

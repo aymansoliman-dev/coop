@@ -14,11 +14,14 @@ export default function CollaboratorsSettings() {
 
   return (
     <section
-      className="rounded-lg border bg-card p-5 sm:p-6"
+      className="rounded-2xl border bg-card p-5 sm:p-6"
       aria-labelledby="collaborators-settings-heading"
     >
       <div className="mb-5 border-b pb-5">
-        <h4 id="collaborators-settings-heading" className="text-lg font-semibold tracking-tight">
+        <h4
+          id="collaborators-settings-heading"
+          className="text-lg font-semibold tracking-tight"
+        >
           Collaborators
         </h4>
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
@@ -34,20 +37,28 @@ export default function CollaboratorsSettings() {
               className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0"
             >
               <div className="flex min-w-0 items-center gap-3">
-                <Avatar className="size-10 shrink-0">
-                  <AvatarImage src={collaborator.avatar} alt={collaborator.name} />
+                <Avatar className="size-10 shrink-0 rounded-lg overflow-hidden">
+                  <AvatarImage
+                    src={collaborator.avatar}
+                    alt={collaborator.name}
+                  />
                   <AvatarFallback>
                     {avatarFallbackText(collaborator.name)}
                   </AvatarFallback>
                 </Avatar>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium">{collaborator.name}</p>
+                  <p className="truncate text-sm font-medium">
+                    {collaborator.name}
+                  </p>
                   <p className="truncate text-sm text-muted-foreground">
                     {collaborator.user_role}
                   </p>
                 </div>
               </div>
-              <Badge variant="secondary" className="shrink-0 capitalize">
+              <Badge
+                variant="secondary"
+                className="shrink-0 capitalize rounded-md"
+              >
                 {collaborator.project_role}
               </Badge>
             </li>

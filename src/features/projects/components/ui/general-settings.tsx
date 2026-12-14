@@ -11,12 +11,6 @@ import { Textarea } from "@/shared/components/ui/textarea";
 import { FieldGroup, Field } from "@/shared/components/ui/field";
 import { Label } from "@/shared/components/ui/label";
 import { Switch } from "@/shared/components/ui/switch";
-import { LockIcon, LockOpenIcon } from "lucide-react";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/shared/components/ui/tooltip";
 import { Spinner } from "@/shared/components/ui/spinner";
 
 const schema = z
@@ -85,12 +79,15 @@ export default function GeneralSettings() {
 
   return (
     <section
-      className="rounded-lg border bg-card p-5 sm:p-6"
+      className="rounded-2xl border bg-card p-5 sm:p-6"
       aria-labelledby="general-settings-heading"
     >
       <div className="mb-5 flex flex-col gap-3 border-b pb-5 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h4 id="general-settings-heading" className="text-lg font-semibold tracking-tight">
+          <h4
+            id="general-settings-heading"
+            className="text-lg font-semibold tracking-tight"
+          >
             General
           </h4>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
@@ -102,28 +99,15 @@ export default function GeneralSettings() {
           control={control}
           render={({ field }) => (
             <div className="flex items-center gap-3 rounded-md border bg-background px-3 py-2">
-              <span className="text-sm font-medium">
+              <Label htmlFor="private" className="text-sm font-medium">
                 {field.value ? "Private project" : "Public project"}
-              </span>
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <Switch
-                      id="private"
-                      checked={field.value ?? true}
-                      onCheckedChange={field.onChange}
-                      aria-label="Project visibility"
-                    />
-                  }
-                />
-                <TooltipContent>
-                  {field.value ? "Private" : "Public"}
-                </TooltipContent>
-              </Tooltip>
-              <Label htmlFor="private" className="sr-only">
-                {field.value ? <LockIcon aria-hidden="true" /> : <LockOpenIcon aria-hidden="true" />}
-                Project visibility
               </Label>
+              <Switch
+                id="private"
+                checked={field.value ?? true}
+                onCheckedChange={field.onChange}
+                aria-label="Project visibility"
+              />
             </div>
           )}
         />
@@ -147,7 +131,9 @@ export default function GeneralSettings() {
           <Field className="flex-row items-center justify-between rounded-md border bg-background px-3 py-2">
             <div className="flex flex-col gap-1">
               <Label htmlFor="theme">Project color</Label>
-              <span className="text-xs text-muted-foreground">Used to identify your project</span>
+              <span className="text-xs text-muted-foreground">
+                Used to identify your project
+              </span>
             </div>
             <Input
               id="theme"
@@ -164,7 +150,7 @@ export default function GeneralSettings() {
               {...register("statement")}
               placeholder="What is this project about?"
               maxLength={1000}
-              className="min-h-24 resize-y bg-background"
+              className="min-h-24 resize-y bg-background border-none"
             />
           </Field>
         </FieldGroup>
