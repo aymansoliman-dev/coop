@@ -629,7 +629,7 @@ function TaskDrawer({
                 >
                   Description
                 </h3>
-                <DrawerDescription className="whitespace-pre-wrap text-sm leading-relaxed bg-input/50! p-3 rounded-xl!">
+                <DrawerDescription className="min-w-0 wrap-anywhere whitespace-pre-wrap text-sm leading-relaxed bg-input/50! p-3 rounded-xl!">
                   {task.description || "No description added yet."}
                 </DrawerDescription>
               </section>
