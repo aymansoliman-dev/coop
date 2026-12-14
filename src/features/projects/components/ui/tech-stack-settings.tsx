@@ -3,13 +3,6 @@ import { useProjectStack } from "@/features/stack/hooks/use-project-stack";
 import Image from "next/image";
 import { Button } from "@/shared/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-} from "@/shared/components/ui/card";
-import {
   Combobox,
   ComboboxChip,
   ComboboxChips,
@@ -104,80 +97,73 @@ export default function TechStackSettings() {
   };
 
   return (
-    <Card id="tech-stack" className="rounded-none py-0 block *:p-3 md:*:p-4">
-      <CardHeader className="text-xl font-bold pt-0 pb-0.5! flex items-center gap-2 justify-between">
-        Tech Stack
-      </CardHeader>
-      <CardDescription className="px-(--card-spacing) py-0! text-xs">
-        Manage the technologies used in this project.
-      </CardDescription>
-      <CardContent>
-        <form
-          id="tech-stack-settings-form"
-          onSubmit={handleSubmit(onSubmit)}
-          className="select-none"
-        >
-          <Controller
-            name="stack"
-            control={control}
-            render={({ field }) => (
-              <Combobox
-                multiple
-                autoHighlight
-                items={techFirstCatalog}
-                limit={32}
-                value={field.value}
-                onValueChange={field.onChange}
-                itemToStringLabel={(item) => item.name}
-                itemToStringValue={(item) => item.name}
-                isItemEqualToValue={(item, value) => item.name === value.name}
-              >
-                <ComboboxChips ref={anchor} className="w-full">
-                  <ComboboxValue>
-                    {(items) => (
-                      <>
-                        {items.map((item: StackCatalogItem) => (
-                          <ComboboxChip key={item.name} className={`h-full inline-flex items-center`}>
-                            <Image
-                              src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${item.name}/${item.name}-original.svg`}
-                              alt=""
-                              width={16}
-                              height={16}
-                              loading="lazy"
-                              unoptimized
-                            />
-                            <span>{item.name}</span>
-                          </ComboboxChip>
-                        ))}
-                        <ComboboxChipsInput />
-                      </>
-                    )}
-                  </ComboboxValue>
-                </ComboboxChips>
-                <ComboboxContent anchor={anchor}>
-                  <ComboboxEmpty>No items found.</ComboboxEmpty>
-                  <ComboboxList>
-                    {(item: StackCatalogItem) => (
-                      <ComboboxItem key={item.name} value={item}>
-                        <Image
-                          src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${item.name}/${item.name}-original.svg`}
-                          alt=""
-                          width={20}
-                          height={20}
-                          loading="lazy"
-                          unoptimized
-                        />
-                        <span>{item.name}</span>
-                      </ComboboxItem>
-                    )}
-                  </ComboboxList>
-                </ComboboxContent>
-              </Combobox>
-            )}
-          />
-        </form>
-      </CardContent>
-      <CardFooter className="justify-end rounded-none p-0! *:px-8">
+    <div id="tech-stack">
+      <h4>Tech Stack</h4>
+      <form
+        id="tech-stack-settings-form"
+        onSubmit={handleSubmit(onSubmit)}
+        className="select-none"
+      >
+        <Controller
+          name="stack"
+          control={control}
+          render={({ field }) => (
+            <Combobox
+              multiple
+              autoHighlight
+              items={techFirstCatalog}
+              limit={32}
+              value={field.value}
+              onValueChange={field.onChange}
+              itemToStringLabel={(item) => item.name}
+              itemToStringValue={(item) => item.name}
+              isItemEqualToValue={(item, value) => item.name === value.name}
+            >
+              <ComboboxChips ref={anchor} className="w-full">
+                <ComboboxValue>
+                  {(items) => (
+                    <>
+                      {items.map((item: StackCatalogItem) => (
+                        <ComboboxChip key={item.name}>
+                          <Image
+                            src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${item.name}/${item.name}-original.svg`}
+                            alt=""
+                            width={16}
+                            height={16}
+                            loading="lazy"
+                            unoptimized
+                          />
+                          <span>{item.name}</span>
+                        </ComboboxChip>
+                      ))}
+                      <ComboboxChipsInput />
+                    </>
+                  )}
+                </ComboboxValue>
+              </ComboboxChips>
+              <ComboboxContent anchor={anchor}>
+                <ComboboxEmpty>No items found.</ComboboxEmpty>
+                <ComboboxList>
+                  {(item: StackCatalogItem) => (
+                    <ComboboxItem key={item.name} value={item}>
+                      <Image
+                        src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${item.name}/${item.name}-original.svg`}
+                        alt=""
+                        width={20}
+                        height={20}
+                        loading="lazy"
+                        unoptimized
+                      />
+                      <span>{item.name}</span>
+                    </ComboboxItem>
+                  )}
+                </ComboboxList>
+              </ComboboxContent>
+            </Combobox>
+          )}
+        />
+      </form>
+      <div>
         <Button
           type="reset"
           variant="secondary"
@@ -193,7 +179,7 @@ export default function TechStackSettings() {
         >
           Save
         </Button>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   );
 }

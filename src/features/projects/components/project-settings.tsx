@@ -28,7 +28,7 @@ export default function ProjectSettings() {
 
   return (
     <div className="grid h-full min-h-0 min-w-0 grid-rows-[auto_minmax(0,1fr)] bg-background">
-      <div className="min-h-0 border-b px-4 py-8 lg:px-6">
+      <div className="min-h-0 border-b p-4 sm:p-6">
         <div className="flex items-center gap-2">
           <h3 className="text-2xl font-bold">Project Settings</h3>
           <SettingsIcon />
@@ -44,13 +44,9 @@ export default function ProjectSettings() {
         scrollContainer={scrollContainer}
         className="grid h-full min-h-0 w-full min-w-0 grid-rows-[auto_minmax(0,1fr)] md:grid-cols-[11rem_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]"
       >
-        <ScrollSpyNav className="flex min-h-0 flex-row gap-0 border-b md:h-full md:flex-col md:overflow-y-auto md:border-b-0 md:border-r">
+        <ScrollSpyNav className="hidden md:flex flex-col min-h-0 p-4">
           {navigationItems.map(({ href, label }) => (
-            <ScrollSpyLink
-              key={href}
-              value={href}
-              className="py-3 px-4 rounded-none grow text-center md:text-left md:grow-0"
-            >
+            <ScrollSpyLink key={href} value={href} className="grow-0">
               {label}
             </ScrollSpyLink>
           ))}

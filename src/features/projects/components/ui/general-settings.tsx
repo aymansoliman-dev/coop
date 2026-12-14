@@ -5,13 +5,6 @@ import { useUpdateProject } from "@/features/projects/hooks/use-update-project";
 import { Controller, useForm, SubmitHandler } from "react-hook-form";
 import { useEffect } from "react";
 import { z } from "zod";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-} from "@/shared/components/ui/card";
 import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
 import { Textarea } from "@/shared/components/ui/textarea";
@@ -24,6 +17,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/shared/components/ui/tooltip";
+import { Spinner } from "@/shared/components/ui/spinner";
 
 const schema = z
   .object({
@@ -38,7 +32,7 @@ type Fields = z.infer<typeof schema>;
 
 export default function GeneralSettings() {
   const { data: project } = useProject();
-  const { mutate } = useUpdateProject();
+  const { mutate, isPending } = useUpdateProject();
 
   const {
     control,
@@ -90,99 +84,74 @@ export default function GeneralSettings() {
   };
 
   return (
-    <Card id="general" className="rounded-none py-0 block *:p-3 md:*:p-4">
-      <CardHeader className="text-xl font-bold pt-0 pb-0.5! flex items-center gap-2 justify-between">
-        <h4>General</h4>
-        <Field className="flex-row-reverse gap-2 w-fit cursor-pointer">
-          <Controller
-            name="private"
-            control={control}
-            render={({ field }) => (
-              <>
-                <Tooltip>
-                  <TooltipTrigger
-                    render={
-                      <Switch
-                        id="private"
-                        checked={field.value ?? true}
-                        onCheckedChange={field.onChange}
-                      />
-                    }
-                  />
-                  <TooltipContent>
-                    {field.value ? "Private" : "Public"}
-                  </TooltipContent>
-                </Tooltip>
-                <Label htmlFor="private" className="h-fit!">
-                  {field.value ? (
-                    <LockIcon size={20} />
-                  ) : (
-                    <LockOpenIcon size={20} />
-                  )}
-                </Label>
-              </>
-            )}
-          />
-        </Field>
-      </CardHeader>
-      <CardDescription className="px-(--card-spacing) py-0! text-xs">
-        Shown on the project header and in the sidebar.
-      </CardDescription>
-      <CardContent>
-        <form
-          method="POST"
-          id="general-settings-form"
-          onSubmit={handleSubmit(onSubmit)}
-        >
-          <FieldGroup>
-            <div className="flex justify-between gap-2">
-              <Field className="flex-row gap-0 border">
-                <Label
-                  htmlFor="name"
-                  className="text-nowrap px-2 w-18! text-muted-foreground border-r bg-card"
-                >
-                  Name
-                </Label>
-                <Input
-                  type="text"
-                  id="name"
-                  {...register("name")}
-                  className="border-none"
-                />
-              </Field>
-              <Field className="w-auto border">
-                <Tooltip>
-                  <TooltipTrigger
-                    render={
-                      <Input
-                        id="theme"
-                        type="color"
-                        {...register("theme")}
-                        className="w-(--header-height)! p-0 cursor-pointer"
-                      />
-                    }
-                  />
-                  <TooltipContent>Theme</TooltipContent>
-                </Tooltip>
-              </Field>
-            </div>
-            <Field className="border gap-0">
-              <Label
-                htmlFor="statement"
-                className="px-2 text-muted-foreground border-b bg-card"
-              >
-                Statement
-              </Label>
-              <Textarea
-                id="statement"
-                {...register("statement")}
-                className="border-none text-sm text-muted-foreground focus-within:text-foreground"
-              />
-            </Field>
-          </FieldGroup>
-        </form>
-      </CardContent>
-      <CardFooter className="justify-end rounded-none p-0! *:px-8">
+    <div id="general">
+      <h4>General</h4>
+      <form
+        method="POST"
+        id="general-settings-form"
+        onSubmit={handleSubmit(onSubmit)}
+      >
+        <FieldGroup>
+          <Field>
+            <Controller
+              name="private"
+              control={control}
+              render={({ field }) => (
+                <>
+                  <Tooltip>
+                    <TooltipTrigger
+                      render={
+                        <Switch
+                          id="private"
+                          checked={field.value ?? true}
+                          onCheckedChange={field.onChange}
+                        />
+                      }
+                    />
+                    <TooltipContent>
+                      {field.value ? "Private" : "Public"}
+                    </TooltipContent>
+                  </Tooltip>
+                  <Label htmlFor="private">
+                    {field.value ? (
+                      <LockIcon size={20} />
+                    ) : (
+                      <LockOpenIcon size={20} />
+                    )}
+                  </Label>
+                </>
+              )}
+            />
+          </Field>
+          <Field>
+            <Label htmlFor="name">Name</Label>
+            <Input
+              type="text"
+              id="name"
+              {...register("name")}
+              className="border-none"
+            />
+          </Field>
+          <Field className="flex-row">
+            <Label htmlFor="theme">Theme</Label>
+            <Input
+              id="theme"
+              type="color"
+              {...register("theme")}
+              className="w-(--header-height)! p-0 cursor-pointer"
+            />
+          </Field>
+          <Field>
+            <Label htmlFor="statement">Statement</Label>
+            <Textarea
+              id="statement"
+              {...register("statement")}
+              className="border-none text-sm text-muted-foreground focus-within:text-foreground"
+            />
+          </Field>
+        </FieldGroup>
+      </form>
+      <div>
         <Button
           type="button"
           variant="secondary"
@@ -194,11 +163,11 @@ export default function GeneralSettings() {
         <Button
           type="submit"
           form="general-settings-form"
-          disabled={!isDirty || isLoading}
+          disabled={!isDirty || isLoading || isPending}
         >
-          Save
+          {isPending ? <Spinner /> : <span>Save</span>}
         </Button>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   );
 }
