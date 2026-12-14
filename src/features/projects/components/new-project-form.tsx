@@ -90,51 +90,50 @@ export function NewProjectForm() {
           </SidebarMenuButton>
         }
       />
-      <DrawerContent>
-        <DrawerHeader className="gap-1">
+      <DrawerContent className="bg-background text-foreground data-[swipe-axis=x]:[--drawer-content-width:31rem]">
+        <DrawerHeader className="shrink-0 gap-1 px-5 pt-5 sm:px-6 sm:pt-6">
           <DrawerTitle>Create new project</DrawerTitle>
           <DrawerDescription>
             Add new project details to create a new project
           </DrawerDescription>
         </DrawerHeader>
-        {/*  */}
-        <div className="grow">
-          <FormProvider {...form}>
-            <form onSubmit={createNewProject} className="flex flex-col h-full">
-              <div className="grow p-4 flex flex-col gap-4">
-                <div className="flex">
-                  <ProjectLogoField />
-                  <ProjectNameField />
-                </div>
-                <ProjectPrivacyField />
-                <ProjectStatementField />
-                <p className="text-muted-foreground text-xs flex items-center gap-1">
-                  <InfoIcon size={14} />
-                  These settings can be changed later
-                </p>
+        <FormProvider {...form}>
+          <form
+            onSubmit={createNewProject}
+            className="flex min-h-0 flex-1 flex-col"
+          >
+            <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-5 py-4">
+              <div className="flex min-w-0">
+                <ProjectLogoField />
+                <ProjectNameField />
               </div>
+              <ProjectPrivacyField />
+              <ProjectStatementField />
+              <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                <InfoIcon size={14} aria-hidden="true" />
+                These settings can be changed later
+              </p>
+            </div>
 
-              <DrawerFooter className="flex-row-reverse *:grow">
-                <Button type="submit" disabled={isPending}>
-                  Create project
-                </Button>
-                <DrawerClose
-                  render={
-                    <Button
-                      ref={drawerCloseRef}
-                      variant="outline"
-                      onClick={() => form.reset()}
-                      className="border"
-                    />
-                  }
-                >
-                  Discard
-                </DrawerClose>
-              </DrawerFooter>
-            </form>
-          </FormProvider>
-        </div>
-        {/*  */}
+            <DrawerFooter className="border-t p-5 flex-row *:grow *:rounded-md">
+              <Button type="submit" disabled={isPending}>
+                Create project
+              </Button>
+              <DrawerClose
+                render={
+                  <Button
+                    ref={drawerCloseRef}
+                    variant="outline"
+                    onClick={() => form.reset()}
+                    type="button"
+                  />
+                }
+              >
+                Discard
+              </DrawerClose>
+            </DrawerFooter>
+          </form>
+        </FormProvider>
       </DrawerContent>
     </Drawer>
   );
