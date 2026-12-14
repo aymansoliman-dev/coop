@@ -110,7 +110,7 @@ export function TaskAssigneeField() {
                   <ComboboxInput
                     id="assignee"
                     placeholder="Choose an assignee"
-                    className="min-w-0 max-w-48 flex-1 border-none bg-transparent shadow-none dark:bg-transparent"
+                    className="min-w-0 max-w-48 flex-1 border-none bg-transparent shadow-none dark:bg-transparent placeholder:text-xs"
                     onBlur={field.onBlur}
                   />
 
