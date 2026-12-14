@@ -34,8 +34,6 @@ import {
   CalendarDaysIcon,
   CalendarPlusIcon,
   TagIcon,
-  UserRoundIcon,
-  XIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -61,7 +59,6 @@ import {
   DrawerContent,
   DrawerDescription,
   DrawerFooter,
-  DrawerHeader,
   DrawerTitle,
 } from "@/shared/components/ui/drawer";
 import {
@@ -338,7 +335,7 @@ function AssigneeCell({
     <div className="flex min-w-0 items-center gap-2">
       <CollaboratorAvatar
         collaborator={collaborator}
-        className="size-6 shrink-0 border rounded-xl overflow-hidden"
+        className="size-6 shrink-0 rounded-lg overflow-hidden"
       />
       <span className="truncate hidden lg:inline text-muted-foreground text-sm">
         {isSelf ? "Self" : collaborator.name}
@@ -587,7 +584,7 @@ function TaskRow({
 function TaskDrawer({
   task,
   assignee,
-  isSelf,
+  // isSelf,
   open,
   onOpenChange,
 }: {
@@ -613,8 +610,8 @@ function TaskDrawer({
       <DrawerContent className="bg-background text-foreground data-[swipe-axis=x]:[--drawer-content-width:31rem]">
         {task && (
           <>
-            <div className="flex min-h-0 flex-1 flex-col gap-7 overflow-y-auto p-5 sm:p-6">
-              <div className="rounded-xl border border-ring/20 bg-accent p-5 text-accent-foreground sm:p-6">
+            <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-5 sm:p-6">
+              <div className="rounded-xl bg-accent p-5 text-accent-foreground sm:p-6">
                 <DrawerTitle className="text-balance text-lg leading-tight font-semibold tracking-tight sm:text-xl">
                   {task.title}
                 </DrawerTitle>
@@ -630,7 +627,7 @@ function TaskDrawer({
                 >
                   Description
                 </h3>
-                <DrawerDescription className="whitespace-pre-wrap text-sm leading-relaxed">
+                <DrawerDescription className="whitespace-pre-wrap text-sm leading-relaxed bg-input/50! p-3 rounded-xl!">
                   {task.description || "No description added yet."}
                 </DrawerDescription>
               </section>
@@ -733,7 +730,9 @@ function TaskDrawer({
             </div>
 
             <DrawerFooter className="border-t p-5 sm:p-6">
-              <DrawerClose render={<Button variant="outline" />}>
+              <DrawerClose
+                render={<Button variant="outline" className="rounded-lg" />}
+              >
                 Close details
               </DrawerClose>
             </DrawerFooter>
@@ -976,7 +975,7 @@ export function TasksTable() {
               <span className="hidden sm:inline">Columns</span>
               <ChevronDownIcon data-icon="inline-end" />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-32">
+            <DropdownMenuContent align="end" className="w-32 rounded-md">
               {COLUMNS.filter((c) => c.canHide).map((c) => (
                 <DropdownMenuCheckboxItem
                   key={c.id}

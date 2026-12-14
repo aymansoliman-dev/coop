@@ -94,7 +94,7 @@ export function AddTaskForm() {
     >
       <DrawerTrigger
         render={
-          <Button className="flex items-center gap-2 rounded-lg">
+          <Button className="flex items-center gap-2 rounded-md">
             <PlusIcon />
             <span className="hidden sm:inline">Add Task</span>
             <KBD
@@ -111,14 +111,27 @@ export function AddTaskForm() {
       <DrawerContent className="bg-background text-foreground data-[swipe-axis=x]:[--drawer-content-width:31rem]">
         <DrawerTitle className="sr-only">Add new task</DrawerTitle>
         <FormProvider {...form}>
-          <form onSubmit={handleSubmit(onSubmit)} className="flex min-h-0 flex-1 flex-col">
-            <div className="flex min-h-0 flex-1 flex-col gap-7 overflow-y-auto p-5 sm:p-6">
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="flex min-h-0 flex-1 flex-col"
+          >
+            <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-5 py-4">
               <TaskTitleField />
               <TaskDescriptionField />
-              <section className="flex flex-col gap-3" aria-labelledby="new-task-details-heading">
+              <section
+                className="flex flex-col gap-4 mt-2"
+                aria-labelledby="new-task-details-heading"
+              >
                 <div className="flex items-baseline justify-between gap-4">
-                  <h3 id="new-task-details-heading" className="text-sm font-medium">The details</h3>
-                  <span className="text-sm text-muted-foreground">At a glance</span>
+                  <h3
+                    id="new-task-details-heading"
+                    className="text-sm font-medium"
+                  >
+                    The details
+                  </h3>
+                  <span className="text-sm text-muted-foreground">
+                    At a glance
+                  </span>
                 </div>
                 <div className="overflow-hidden rounded-xl border bg-card text-card-foreground">
                   <TaskPriorityField />
@@ -129,11 +142,15 @@ export function AddTaskForm() {
               </section>
               <TaskStackField />
             </div>
-            <DrawerFooter className="border-t p-5 sm:p-6">
+            <DrawerFooter className="border-t p-5 flex-row *:grow *:rounded-md">
               <Button type="submit">Add Task</Button>
               <DrawerClose
                 render={
-                  <Button type="button" variant="outline" onClick={() => reset()} />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => reset()}
+                  />
                 }
               >
                 Discard

@@ -13,7 +13,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/shared/components/ui/popover";
-import { CalendarDaysIcon, CalendarIcon, InfoIcon } from "lucide-react";
+import { CalendarDaysIcon, CalendarIcon } from "lucide-react";
 import { Calendar } from "@/shared/components/ui/calendar";
 import { useFormContext, useWatch } from "react-hook-form";
 
@@ -66,8 +66,7 @@ export function TaskDueDateField() {
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState("");
 
-  const { control, setValue: setFormValue } =
-    useFormContext<TaskFormValues>();
+  const { control, setValue: setFormValue } = useFormContext<TaskFormValues>();
 
   const dueDate = useWatch({
     control,
@@ -82,22 +81,24 @@ export function TaskDueDateField() {
   function updateDate(next: Date | undefined) {
     const normalized = next ? startOfDay(next) : undefined;
 
-    setFormValue(
-      "due_date",
-      normalized ? toDateString(normalized) : null,
-      {
-        shouldDirty: true,
-        shouldValidate: true,
-      },
-    );
+    setFormValue("due_date", normalized ? toDateString(normalized) : null, {
+      shouldDirty: true,
+      shouldValidate: true,
+    });
 
     setValue(formatDate(normalized));
   }
 
   return (
     <div className="border-b px-4 py-3">
-      <Field orientation="horizontal" className="min-w-0 min-h-8 justify-between gap-4">
-        <Label htmlFor="due_date" className="flex shrink-0 items-center gap-3 text-muted-foreground">
+      <Field
+        orientation="horizontal"
+        className="min-w-0 min-h-8 justify-between gap-4"
+      >
+        <Label
+          htmlFor="due_date"
+          className="flex shrink-0 items-center gap-3 text-muted-foreground"
+        >
           <span className="flex size-8 items-center justify-center rounded-md bg-secondary text-secondary-foreground">
             <CalendarDaysIcon className="size-4" aria-hidden="true" />
           </span>
@@ -108,6 +109,7 @@ export function TaskDueDateField() {
           <InputGroupInput
             id="due_date"
             value={value}
+            className="placeholder:text-xs"
             placeholder="Tomorrow or next week"
             aria-invalid={isInvalid}
             onChange={(event) => {
@@ -118,14 +120,10 @@ export function TaskDueDateField() {
 
               // Only update the form when the input is empty or valid.
               if (!text.trim() || parsed) {
-                setFormValue(
-                  "due_date",
-                  parsed ? toDateString(parsed) : null,
-                  {
-                    shouldDirty: true,
-                    shouldValidate: true,
-                  },
-                );
+                setFormValue("due_date", parsed ? toDateString(parsed) : null, {
+                  shouldDirty: true,
+                  shouldValidate: true,
+                });
               }
             }}
             onBlur={() => {
@@ -134,7 +132,8 @@ export function TaskDueDateField() {
               }
             }}
             onKeyDown={(event) => {
-              if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+              if (event.nativeEvent.isComposing || event.keyCode === 229)
+                return;
               if (event.key === "ArrowDown") {
                 event.preventDefault();
                 setOpen(true);
@@ -155,8 +154,9 @@ export function TaskDueDateField() {
                     type="button"
                     id="date-picker"
                     variant="ghost"
-                    size="icon-xs"
+                    size="icon-md"
                     aria-label="Select date"
+                    className="rounded-md"
                   >
                     <CalendarIcon />
                     <span className="sr-only">Select Date</span>
@@ -165,7 +165,7 @@ export function TaskDueDateField() {
               />
 
               <PopoverContent
-                className="w-auto p-0"
+                className="w-auto p-0 rounded-xl"
                 align="end"
                 sideOffset={8}
               >
@@ -184,21 +184,6 @@ export function TaskDueDateField() {
           </InputGroupAddon>
         </InputGroup>
       </Field>
-
-      <div className="mx-1 mt-2 flex items-center gap-1 text-xs text-muted-foreground">
-        <InfoIcon size={14} />
-
-        {isInvalid ? (
-          "Couldn't understand that date"
-        ) : date ? (
-          <>
-            Your task due date will be set to{" "}
-            <span className="font-medium">{formatDate(date)}</span>
-          </>
-        ) : (
-          "No due date"
-        )}
-      </div>
     </div>
   );
 }

@@ -10,10 +10,7 @@ import {
   SelectGroup,
   SelectItem,
 } from "@/shared/components/ui/select";
-import {
-  type TaskPriority,
-  PriorityIcon,
-} from "@/assets/icons/priority-icon";
+import { type TaskPriority, PriorityIcon } from "@/assets/icons/priority-icon";
 
 type TaskFormValues = {
   priority: string;
@@ -46,8 +43,14 @@ export function TaskPriorityField() {
   const priority = useWatch({ control, name: "priority" }) as TaskPriority;
 
   return (
-    <Field orientation="horizontal" className="min-w-0 min-h-14 justify-between gap-4 border-b px-4 py-3">
-      <Label htmlFor="priority" className="flex shrink-0 items-center gap-3 text-muted-foreground">
+    <Field
+      orientation="horizontal"
+      className="min-w-0 min-h-14 justify-between gap-4 border-b px-4 py-3"
+    >
+      <Label
+        htmlFor="priority"
+        className="flex shrink-0 items-center gap-3 text-muted-foreground"
+      >
         <span className="flex size-8 items-center justify-center rounded-md bg-secondary">
           <PriorityIcon priority={priority} size={16} colored />
         </span>
@@ -60,7 +63,7 @@ export function TaskPriorityField() {
         rules={{ required: true }}
         render={({ field }) => {
           const selected = PRIORITIES.find(
-            (option) => option.value === field.value
+            (option) => option.value === field.value,
           );
 
           return (
@@ -88,7 +91,7 @@ export function TaskPriorityField() {
                     <SelectItem
                       key={option.value}
                       value={option.value}
-                      className="h-10 cursor-pointer"
+                      className="cursor-pointer"
                     >
                       <PriorityOption option={option} />
                     </SelectItem>

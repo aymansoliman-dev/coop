@@ -36,7 +36,7 @@ export function TaskStackField() {
 
   const techFirstCatalog = useMemo(() => {
     const priority = new Map(
-      TECH_FIRST_ELEMENTS.map((slug, index) => [slug.trim(), index])
+      TECH_FIRST_ELEMENTS.map((slug, index) => [slug.trim(), index]),
     );
 
     return [...catalog].sort((a, b) => {
@@ -54,7 +54,7 @@ export function TaskStackField() {
   const anchor = useComboboxAnchor();
 
   return (
-    <Field className="min-w-0 gap-3">
+    <Field className="min-w-0 gap-4">
       <Label htmlFor="task-stack" className="text-sm font-medium">
         Stack
       </Label>
@@ -64,7 +64,7 @@ export function TaskStackField() {
         control={control}
         render={({ field }) => {
           const selectedItems = techFirstCatalog.filter((item) =>
-            (field.value ?? []).includes(item.name)
+            (field.value ?? []).includes(item.name),
           );
 
           return (
@@ -83,7 +83,7 @@ export function TaskStackField() {
             >
               <ComboboxChips
                 ref={anchor}
-                className="max-h-32 min-h-12 w-full min-w-0 overflow-y-auto rounded-xl bg-card text-card-foreground scroll-fade-y"
+                className="max-h-32 p-3 w-full min-w-0 overflow-y-auto bg-card text-card-foreground scroll-fade-y"
               >
                 <ComboboxValue>
                   {(items) => (
@@ -102,7 +102,10 @@ export function TaskStackField() {
                         </ComboboxChip>
                       ))}
 
-                      <ComboboxChipsInput id="task-stack" placeholder={items.length ? undefined : "Choose stack"} />
+                      <ComboboxChipsInput
+                        id="task-stack"
+                        placeholder={items.length ? undefined : "Choose stack"}
+                      />
                     </>
                   )}
                 </ComboboxValue>
