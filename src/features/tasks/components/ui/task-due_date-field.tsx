@@ -154,7 +154,6 @@ export function TaskDueDateField() {
                     type="button"
                     id="date-picker"
                     variant="ghost"
-                    size="icon-md"
                     aria-label="Select date"
                     className="rounded-md"
                   >
