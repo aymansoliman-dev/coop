@@ -99,7 +99,7 @@ export default function GeneralSettings() {
           control={control}
           render={({ field }) => (
             <div className="flex items-center gap-3 rounded-md border bg-background px-3 py-2">
-              <Label htmlFor="private" className="text-sm font-medium">
+              <Label htmlFor="private" className="text-sm font-medium grow">
                 {field.value ? "Private project" : "Public project"}
               </Label>
               <Switch
