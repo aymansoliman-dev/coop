@@ -1,10 +1,22 @@
 import { Field } from "@/shared/components/ui/field";
 import { Label } from "@/shared/components/ui/label";
 import { Textarea } from "@/shared/components/ui/textarea";
-import { useFormContext } from "react-hook-form";
+import { useLayoutEffect, useRef } from "react";
+import { useFormContext, useWatch } from "react-hook-form";
 
 export function TaskDescriptionField() {
-  const { register } = useFormContext();
+  const { control, register } = useFormContext<{ description: string | null }>();
+  const description = useWatch({ control, name: "description" });
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const { ref: registerRef, ...descriptionRegistration } = register("description");
+
+  useLayoutEffect(() => {
+    const textarea = textareaRef.current;
+    if (!textarea) return;
+
+    textarea.style.height = "auto";
+    textarea.style.height = `${textarea.scrollHeight + textarea.offsetHeight - textarea.clientHeight}px`;
+  }, [description]);
 
   return (
     <Field className="gap-4">
@@ -13,8 +25,13 @@ export function TaskDescriptionField() {
       </Label>
       <Textarea
         id="description"
-        {...register("description")}
-        className="min-h-24 text-sm leading-relaxed text-muted-foreground focus-visible:text-foreground border-none"
+        {...descriptionRegistration}
+        ref={(element) => {
+          registerRef(element);
+          textareaRef.current = element;
+        }}
+        wrap="soft"
+        className="min-h-24 min-w-0 resize-none overflow-x-hidden overflow-y-hidden whitespace-pre-wrap break-words text-sm leading-relaxed text-muted-foreground focus-visible:text-foreground border-none"
         placeholder="Describe your task..."
       />
     </Field>
