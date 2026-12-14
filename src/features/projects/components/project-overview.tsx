@@ -1,8 +1,8 @@
 import { BoxIcon } from "lucide-react";
 import { useProject } from "@/features/projects/hooks/use-project";
-import { ProjectStatement } from "@/features/projects/components/ui/project-statement";
-import { ProjectCollaborators } from "@/features/collaborations/components/project-collaborators";
-import { ProjectStack } from "@/features/stack/components/project-stack";
+// import { ProjectStatement } from "@/features/projects/components/ui/project-statement";
+// import { ProjectCollaborators } from "@/features/collaborations/components/project-collaborators";
+// import { ProjectStack } from "@/features/stack/components/project-stack";
 import { TasksTable } from "@/features/tasks/components/tasks-table";
 import Image from "next/image";
 import { cn } from "cn";
@@ -12,7 +12,7 @@ export default function ProjectOverview({ className }: { className?: string }) {
 
   return (
     <div className={cn(className, "flex flex-col h-full")}>
-      <div className="relative z-20 flex items-center gap-4 pt-6 pb-8 px-4 lg:px-8">
+      <div className="relative z-20 flex items-center gap-4 pt-4 pb-5 px-4 sm:px-5 md:px-6 lg:px-8">
         <div className="w-24 aspect-square select-none">
           {project.logo ? (
             <Image
@@ -36,14 +36,8 @@ export default function ProjectOverview({ className }: { className?: string }) {
         </div>
         <div className="flex flex-col gap-4">
           <h2 className="text-[min(9vmin,2.5rem)] font-bold">{project.name}</h2>
-          <ProjectStack />
+          {/*<ProjectStack />*/}
         </div>
-      </div>
-      <div className="flex border mx-4 lg:mx-8 empty:hidden">
-        {(project.is_collaborator || project.is_owner) && (
-          <ProjectStatement statement={project.statement} />
-        )}
-        <ProjectCollaborators />
       </div>
       {!(project.is_collaborator || project.is_owner) && project.statement && (
         <div className="mx-4 lg:mx-8 mt-4 ">
