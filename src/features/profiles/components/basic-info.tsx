@@ -13,28 +13,27 @@ import {
 import { Button } from "@/shared/components/ui/button";
 import { Edit2Icon, Share2Icon, UserPlus2Icon } from "lucide-react";
 import { CountryPreview } from "@/shared/components/ui/country-flag";
-import { UserSocialLinks } from "@/features/profiles/components/user-social-links";
+// import { UserSocialLinks } from "@/features/profiles/components/user-social-links";
 
 export function BasicInfo() {
   const { data: profile } = useProfile();
 
   return (
-    <div className="flex flex-col md:flex-row gap-4 items-start md:items-end">
-      <div className="flex border rounded-2xl overflow-hidden bg-background z-20 w-full md:w-auto">
-        <Avatar className="h-24 w-24 md:w-32 md:h-32 cursor-pointer">
+    <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-end">
+      <div className="flex overflow-hidden bg-background z-20 w-full md:w-auto">
+        <Avatar className="h-28 w-28 md:w-32 md:h-32 rounded-2xl overflow-hidden cursor-pointer">
           <AvatarImage src={profile.avatar} alt={profile.name} />
-          <AvatarFallback className="text-6xl font-extralight">
+          <AvatarFallback className="text-5xl font-extralight">
             {avatarFallbackText(profile.name)}
           </AvatarFallback>
         </Avatar>
-        <div className="flex flex-row-reverse items-center md:items-start md:flex-col h-24 md:h-32 p-4 gap-4 justify-between w-full md:w-auto">
-          <UserSocialLinks />
+        <div className="flex items-center w-full p-6">
           <div className="flex flex-col gap-1">
-            <div className="flex gap-2 items-baseline">
+            <div className="flex flex-col-reverse">
               <h2 className="text-xl md:text-2xl text-nowrap">
                 {profile.name}
               </h2>
-              <span className="text-muted-foreground hidden md:inline-flex">
+              <span className="text-muted-foreground text-sm">
                 @{profile.username}
               </span>
             </div>
@@ -45,7 +44,8 @@ export function BasicInfo() {
           </div>
         </div>
       </div>
-      <div className="ml-auto flex gap-2 items-center w-full md:w-auto *:grow">
+      <div>{/*<UserSocialLinks />*/}</div>
+      <div className="ml-auto flex gap-2 items-center w-full sm:w-auto *:grow">
         {!profile.isMe && (
           <Button>
             <UserPlus2Icon />
@@ -60,12 +60,12 @@ export function BasicInfo() {
                   variant="secondary"
                   className="border aspect-square flex-items-center gap-2 rounded-lg"
                 >
-                  <Edit2Icon className="size-3 md:size-4" />
-                  <span className="md:hidden text-xs">Edit profile</span>
+                  <Edit2Icon className="size-3 sm:size-4" />
+                  <span className="sm:hidden text-xs">Edit profile</span>
                 </Button>
               }
             />
-            <TooltipContent className="hidden md:inline-flex">
+            <TooltipContent className="hidden sm:inline-flex">
               Edit profile
             </TooltipContent>
           </Tooltip>
@@ -77,12 +77,12 @@ export function BasicInfo() {
                 variant="secondary"
                 className="border aspect-square flex items-center gap-2 rounded-lg"
               >
-                <Share2Icon className="size-3 md:size-4" />
-                <span className="md:hidden text-xs">Share profile</span>
+                <Share2Icon className="size-3 sm:size-4" />
+                <span className="sm:hidden text-xs">Share profile</span>
               </Button>
             }
           />
-          <TooltipContent className="hidden md:inline-flex">
+          <TooltipContent className="hidden sm:inline-flex">
             Share profile
           </TooltipContent>
         </Tooltip>

@@ -35,7 +35,7 @@ export function UserSocialLinks() {
   if (!profile.socialLinks.length) return null;
 
   return (
-    <div className="flex items-center justify-end md:justify-start gap-3 h-full w-1/2 md:w-full flex-wrap *:basis-5 md:*:basis-auto">
+    <div>
       {profile.socialLinks.map((link: ProfileSocialLink) => {
         const Icon = socialPlatforms[link.platform];
 
