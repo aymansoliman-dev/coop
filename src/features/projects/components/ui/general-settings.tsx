@@ -84,90 +84,108 @@ export default function GeneralSettings() {
   };
 
   return (
-    <div id="general">
-      <h4>General</h4>
+    <section
+      className="rounded-lg border bg-card p-5 sm:p-6"
+      aria-labelledby="general-settings-heading"
+    >
+      <div className="mb-5 flex flex-col gap-3 border-b pb-5 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h4 id="general-settings-heading" className="text-lg font-semibold tracking-tight">
+            General
+          </h4>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+            Update your project identity, visibility, and appearance.
+          </p>
+        </div>
+        <Controller
+          name="private"
+          control={control}
+          render={({ field }) => (
+            <div className="flex items-center gap-3 rounded-md border bg-background px-3 py-2">
+              <span className="text-sm font-medium">
+                {field.value ? "Private project" : "Public project"}
+              </span>
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <Switch
+                      id="private"
+                      checked={field.value ?? true}
+                      onCheckedChange={field.onChange}
+                      aria-label="Project visibility"
+                    />
+                  }
+                />
+                <TooltipContent>
+                  {field.value ? "Private" : "Public"}
+                </TooltipContent>
+              </Tooltip>
+              <Label htmlFor="private" className="sr-only">
+                {field.value ? <LockIcon aria-hidden="true" /> : <LockOpenIcon aria-hidden="true" />}
+                Project visibility
+              </Label>
+            </div>
+          )}
+        />
+      </div>
       <form
         method="POST"
         id="general-settings-form"
         onSubmit={handleSubmit(onSubmit)}
       >
-        <FieldGroup>
+        <FieldGroup className="grid gap-4 sm:grid-cols-2">
           <Field>
-            <Controller
-              name="private"
-              control={control}
-              render={({ field }) => (
-                <>
-                  <Tooltip>
-                    <TooltipTrigger
-                      render={
-                        <Switch
-                          id="private"
-                          checked={field.value ?? true}
-                          onCheckedChange={field.onChange}
-                        />
-                      }
-                    />
-                    <TooltipContent>
-                      {field.value ? "Private" : "Public"}
-                    </TooltipContent>
-                  </Tooltip>
-                  <Label htmlFor="private">
-                    {field.value ? (
-                      <LockIcon size={20} />
-                    ) : (
-                      <LockOpenIcon size={20} />
-                    )}
-                  </Label>
-                </>
-              )}
-            />
-          </Field>
-          <Field>
-            <Label htmlFor="name">Name</Label>
+            <Label htmlFor="name">Project name</Label>
             <Input
               type="text"
               id="name"
               {...register("name")}
-              className="border-none"
+              className="bg-background"
+              maxLength={50}
             />
           </Field>
-          <Field className="flex-row">
-            <Label htmlFor="theme">Theme</Label>
+          <Field className="flex-row items-center justify-between rounded-md border bg-background px-3 py-2">
+            <div className="flex flex-col gap-1">
+              <Label htmlFor="theme">Project color</Label>
+              <span className="text-xs text-muted-foreground">Used to identify your project</span>
+            </div>
             <Input
               id="theme"
               type="color"
               {...register("theme")}
-              className="w-(--header-height)! p-0 cursor-pointer"
+              className="size-10 cursor-pointer rounded-md border-0 p-1"
+              aria-label="Project color"
             />
           </Field>
-          <Field>
-            <Label htmlFor="statement">Statement</Label>
+          <Field className="sm:col-span-2">
+            <Label htmlFor="statement">Project statement</Label>
             <Textarea
               id="statement"
               {...register("statement")}
-              className="border-none text-sm text-muted-foreground focus-within:text-foreground"
+              placeholder="What is this project about?"
+              maxLength={1000}
+              className="min-h-24 resize-y bg-background"
             />
           </Field>
         </FieldGroup>
       </form>
-      <div>
+      <div className="mt-5 flex items-center justify-end gap-2 border-t pt-4">
         <Button
           type="button"
-          variant="secondary"
+          variant="ghost"
           onClick={resetToProjectDefaults}
           disabled={!isDirty || isLoading}
         >
-          Reset
+          Reset changes
         </Button>
         <Button
           type="submit"
           form="general-settings-form"
           disabled={!isDirty || isLoading || isPending}
         >
-          {isPending ? <Spinner /> : <span>Save</span>}
+          {isPending ? <Spinner /> : <span>Save changes</span>}
         </Button>
       </div>
-    </div>
+    </section>
   );
 }

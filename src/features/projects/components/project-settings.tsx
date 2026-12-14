@@ -28,23 +28,30 @@ export default function ProjectSettings() {
 
   return (
     <div className="grid h-full min-h-0 min-w-0 grid-rows-[auto_minmax(0,1fr)] bg-background">
-      <div className="min-h-0 border-b p-4 sm:p-6">
-        <div className="flex items-center gap-2">
-          <h3 className="text-2xl font-bold">Project Settings</h3>
-          <SettingsIcon />
+      <header className="flex items-start gap-4 border-b px-4 py-5 sm:px-6 sm:py-6">
+        <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl border bg-muted/50 text-muted-foreground">
+          <SettingsIcon aria-hidden="true" className="size-5" />
+        </span>
+        <div className="min-w-0">
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
+            Workspace
+          </p>
+          <h3 className="mt-1 text-2xl font-semibold tracking-tight text-balance">
+            Project settings
+          </h3>
+          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            Manage how this project looks, who can work on it, and what it is
+            built with.
+          </p>
         </div>
-        <p className="text-muted-foreground text-sm">
-          Manage how this project looks, who can work on it, and what it is
-          built with.
-        </p>
-      </div>
+      </header>
 
       <ScrollSpy
         offset={28}
         scrollContainer={scrollContainer}
         className="grid h-full min-h-0 w-full min-w-0 grid-rows-[auto_minmax(0,1fr)] md:grid-cols-[11rem_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]"
       >
-        <ScrollSpyNav className="hidden md:flex flex-col min-h-0 p-4">
+        <ScrollSpyNav className="hidden min-h-0 flex-col p-4 md:flex">
           {navigationItems.map(({ href, label }) => (
             <ScrollSpyLink key={href} value={href} className="grow-0">
               {label}
@@ -54,25 +61,25 @@ export default function ProjectSettings() {
 
         <ScrollSpyViewport
           ref={setScrollContainer}
-          className="min-h-0 space-y-4 overflow-y-auto p-4 scroll-fade-y scrollbar-gutter-stable"
+          className="min-h-0 space-y-4 overflow-y-auto p-4 scroll-fade-y scrollbar-gutter-stable sm:p-6 lg:p-8"
         >
-          <ScrollSpySection value="general">
+          <ScrollSpySection value="general" className="scroll-mt-5">
             <GeneralSettings />
           </ScrollSpySection>
 
-          <ScrollSpySection value="tech-stack">
+          <ScrollSpySection value="tech-stack" className="scroll-mt-5">
             <TechStackSettings />
           </ScrollSpySection>
 
-          <ScrollSpySection value="project-collaborators">
+          <ScrollSpySection value="project-collaborators" className="scroll-mt-5">
             <CollaboratorsSettings />
           </ScrollSpySection>
 
-          <ScrollSpySection value="assets">
+          <ScrollSpySection value="assets" className="scroll-mt-5">
             <AssetsSettings />
           </ScrollSpySection>
 
-          <ScrollSpySection value="danger-zone">
+          <ScrollSpySection value="danger-zone" className="scroll-mt-5">
             <DangerZoneSettings />
           </ScrollSpySection>
         </ScrollSpyViewport>

@@ -15,7 +15,7 @@ import {
   useComboboxAnchor,
 } from "@/shared/components/ui/combobox";
 import { useEffect, useMemo } from "react";
-import { Controller, SubmitHandler, useForm } from "react-hook-form";
+import { Controller, SubmitHandler, useForm, useWatch } from "react-hook-form";
 import type {
   ProjectStackItem,
   StackCatalogItem,
@@ -83,6 +83,7 @@ export default function TechStackSettings() {
       stack: [],
     },
   });
+  const currentStack = useWatch({ control, name: "stack" });
 
   useEffect(() => {
     reset({ stack: selectedStack });
@@ -97,8 +98,19 @@ export default function TechStackSettings() {
   };
 
   return (
-    <div id="tech-stack">
-      <h4>Tech Stack</h4>
+    <section
+      id="tech-stack"
+      className="rounded-lg border bg-card p-5 sm:p-6"
+      aria-labelledby="tech-stack-settings-heading"
+    >
+      <div className="mb-5 border-b pb-5">
+        <h4 id="tech-stack-settings-heading" className="text-lg font-semibold tracking-tight">
+          Tech stack
+        </h4>
+        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+          Choose the tools and technologies this project uses.
+        </p>
+      </div>
       <form
         id="tech-stack-settings-form"
         onSubmit={handleSubmit(onSubmit)}
@@ -119,7 +131,7 @@ export default function TechStackSettings() {
               itemToStringValue={(item) => item.name}
               isItemEqualToValue={(item, value) => item.name === value.name}
             >
-              <ComboboxChips ref={anchor} className="w-full">
+              <ComboboxChips ref={anchor} className="min-h-14 w-full bg-background px-3 py-2">
                 <ComboboxValue>
                   {(items) => (
                     <>
@@ -136,13 +148,13 @@ export default function TechStackSettings() {
                           <span>{item.name}</span>
                         </ComboboxChip>
                       ))}
-                      <ComboboxChipsInput />
+                      <ComboboxChipsInput placeholder="Search technologies..." />
                     </>
                   )}
                 </ComboboxValue>
               </ComboboxChips>
               <ComboboxContent anchor={anchor}>
-                <ComboboxEmpty>No items found.</ComboboxEmpty>
+                <ComboboxEmpty>No matching technologies.</ComboboxEmpty>
                 <ComboboxList>
                   {(item: StackCatalogItem) => (
                     <ComboboxItem key={item.name} value={item}>
@@ -163,23 +175,28 @@ export default function TechStackSettings() {
           )}
         />
       </form>
-      <div>
-        <Button
-          type="reset"
-          variant="secondary"
-          onClick={() => reset({ stack: selectedStack })}
-          disabled={!isDirty || isLoading}
-        >
-          Reset
-        </Button>
-        <Button
-          type="submit"
-          form="tech-stack-settings-form"
-          disabled={!isDirty || isLoading}
-        >
-          Save
-        </Button>
+      <div className="mt-5 flex items-center justify-between gap-3 border-t pt-4">
+        <p className="text-sm text-muted-foreground">
+          {currentStack.length} {currentStack.length === 1 ? "technology" : "technologies"} selected
+        </p>
+        <div className="flex gap-2">
+          <Button
+            type="reset"
+            variant="ghost"
+            onClick={() => reset({ stack: selectedStack })}
+            disabled={!isDirty || isLoading}
+          >
+            Reset
+          </Button>
+          <Button
+            type="submit"
+            form="tech-stack-settings-form"
+            disabled={!isDirty || isLoading}
+          >
+            Save changes
+          </Button>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
