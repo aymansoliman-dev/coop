@@ -83,7 +83,7 @@ export function TaskStackField() {
             >
               <ComboboxChips
                 ref={anchor}
-                className="max-h-32 p-3 w-full min-w-0 overflow-y-auto bg-card text-card-foreground scroll-fade-y"
+                className="max-h-32 min-h-11 w-full min-w-0 overflow-y-auto bg-card text-card-foreground scroll-fade-y"
               >
                 <ComboboxValue>
                   {(items) => (
