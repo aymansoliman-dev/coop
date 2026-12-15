@@ -150,7 +150,7 @@ export default function GeneralSettings() {
               {...register("statement")}
               placeholder="What is this project about?"
               maxLength={1000}
-              className="min-h-24 resize-y bg-background border-none"
+              className="min-h-24 resize-y bg-background border-none text-sm! text-muted-foreground focus-visible:text-foreground"
             />
           </Field>
         </FieldGroup>

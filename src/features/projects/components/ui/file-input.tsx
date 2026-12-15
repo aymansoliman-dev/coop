@@ -51,7 +51,7 @@ export function FileInput({
             onValueChange={setFiles}
           >
             <FileUploadDropzone
-              className={`w-full flex flex-row cursor-pointer p-0 ${files.length === 1 || name === "logo" ? "border-none" : ""}`}
+              className={`w-full rounded-lg overflow-hidden flex flex-row cursor-pointer p-0 ${files.length === 1 || name === "logo" ? "border-none" : ""}`}
             >
               <Image
                 src="https://avatar.vercel.sh/shadcn1"
@@ -60,7 +60,7 @@ export function FileInput({
                 className="object-cover grayscale dark:brightness-20 block"
               />
               <div
-                className={`flex items-center justify-center z-10 w-full h-full bg-none ${files.length === 1 ? "opacity-0 hover:opacity-60 transition-all duration-500" : ""}`}
+                className={`flex items-center justify-center z-10 w-full h-full bg-input! dark:bg-input/30 ${files.length === 1 ? "opacity-0 hover:opacity-60 transition-all duration-500" : ""}`}
               >
                 <ImagePlusIcon className="size-3/5" strokeWidth={1} />
               </div>
@@ -71,9 +71,9 @@ export function FileInput({
                     value={file}
                     className="p-0 h-full w-full border-none static"
                   >
-                    <FileUploadItemPreview className="size-24 [&>svg]:size-12 h-full w-full border-none" />
+                    <FileUploadItemPreview className="size-24 [&>svg]:size-12 h-full w-full border-none rounded-md" />
                     <FileUploadItemDelete
-                      className="absolute -top-2 -left-2 z-10 h-fit p-0 border border-accent bg-foreground text-accent"
+                      className="absolute top-0 left-0 z-10 h-fit p-0 rounded-md bg-foreground text-background"
                       onClick={(e) => e.stopPropagation()}
                       render={<XIcon size={18} />}
                     />

@@ -726,7 +726,7 @@ function TaskDrawer({
                           {isSelf ? "You" : assignee.name}
                         </span>
                       </dt>
-                      <dd className="flex min-w-0 items-center gap-2 text-right font-medium text-muted-foreground">
+                      <dd className="flex min-w-0 items-center gap-2 text-right font-medium">
                         Assignee
                       </dd>
                     </div>
@@ -741,7 +741,7 @@ function TaskDrawer({
 
             <DrawerFooter className="border-t p-5 sm:p-6">
               <DrawerClose
-                render={<Button variant="outline" className="rounded-lg" />}
+                render={<Button variant="secondary" className="rounded-lg" />}
               >
                 Close details
               </DrawerClose>

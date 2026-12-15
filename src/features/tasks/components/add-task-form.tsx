@@ -148,7 +148,7 @@ export function AddTaskForm() {
                 render={
                   <Button
                     type="button"
-                    variant="outline"
+                    variant="secondary"
                     onClick={() => reset()}
                   />
                 }

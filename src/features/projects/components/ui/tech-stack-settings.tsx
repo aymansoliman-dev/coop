@@ -137,7 +137,7 @@ export default function TechStackSettings() {
             >
               <ComboboxChips
                 ref={anchor}
-                className="min-h-14 w-full bg-background px-3 py-2"
+                className="min-h-13 w-full bg-background p-2"
               >
                 <ComboboxValue>
                   {(items) => (

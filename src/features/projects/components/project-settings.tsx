@@ -11,7 +11,6 @@ import {
   ScrollSpySection,
   ScrollSpyViewport,
 } from "@/shared/components/ui/scroll-spy";
-import { SettingsIcon } from "lucide-react";
 
 const navigationItems = [
   { href: "general", label: "General" },
@@ -27,25 +26,7 @@ export default function ProjectSettings() {
   );
 
   return (
-    <div className="grid h-full min-h-0 min-w-0 grid-rows-[auto_minmax(0,1fr)] bg-background">
-      <header className="flex items-start gap-4 border-b px-4 py-5 sm:px-6 sm:py-6">
-        <div className="min-w-0">
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
-            Workspace
-          </p>
-          <div className="flex gap-4 items-baseline mt-2">
-            <h3 className="text-2xl font-semibold tracking-tight text-balance">
-              Project settings
-            </h3>
-            <SettingsIcon aria-hidden="true" className="size-5" />
-          </div>
-          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Manage how this project looks, who can work on it, and what it is
-            built with.
-          </p>
-        </div>
-      </header>
-
+    <div className="grid h-full min-h-0 min-w-0 grid-rows-[auto_minmax(0,1fr)] bg-background border-t">
       <ScrollSpy
         offset={28}
         scrollContainer={scrollContainer}
