@@ -1154,7 +1154,7 @@ function FileUploadItemPreview(props: FileUploadItemPreviewProps) {
       {
         "aria-labelledby": itemContext.nameId,
         className: cn(
-          "relative flex size-10 shrink-0 items-center justify-center overflow-hidden border bg-accent/50 [&>svg]:size-10",
+          "relative flex size-10 shrink-0 items-center justify-center overflow-hidden border [&>svg]:size-10",
           className,
         ),
         children: itemContext.fileState ? (
