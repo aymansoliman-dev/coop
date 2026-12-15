@@ -13,9 +13,6 @@ import {
   DrawerClose,
   DrawerTrigger,
   DrawerContent,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerDescription,
   DrawerFooter,
 } from "@/shared/components/ui/drawer";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
@@ -91,18 +88,12 @@ export function NewProjectForm() {
         }
       />
       <DrawerContent>
-        <DrawerHeader className="gap-1">
-          <DrawerTitle>Create new project</DrawerTitle>
-          <DrawerDescription>
-            Add new project details to create a new project
-          </DrawerDescription>
-        </DrawerHeader>
         {/*  */}
         <div className="grow">
           <FormProvider {...form}>
             <form onSubmit={createNewProject} className="flex flex-col h-full">
               <div className="grow p-4 flex flex-col gap-4">
-                <div className="flex">
+                <div className="flex gap-2">
                   <ProjectLogoField />
                   <ProjectNameField />
                 </div>
@@ -122,7 +113,7 @@ export function NewProjectForm() {
                   render={
                     <Button
                       ref={drawerCloseRef}
-                      variant="outline"
+                      variant="secondary"
                       onClick={() => form.reset()}
                       className="border"
                     />

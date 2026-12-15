@@ -9,11 +9,11 @@ export function ProjectNameField() {
   } = useFormContext<{ name: string }>();
 
   return (
-    <Field className="flex-row gap-0 border">
+    <Field className="flex-row gap-0 grow">
       <Input
         id="name"
         placeholder="Project Name"
-        className="border-0!"
+        className="border-0! text-lg! placeholder:text-lg"
         aria-invalid={Boolean(errors.name)}
         {...register("name", {
           required: "Project name is required",
