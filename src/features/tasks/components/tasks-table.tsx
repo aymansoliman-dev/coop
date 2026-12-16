@@ -610,15 +610,12 @@ function TaskDrawer({
       <DrawerContent className="bg-background text-foreground data-[swipe-axis=x]:[--drawer-content-width:31rem]">
         {task && (
           <>
-            <div className="shrink-0 px-5 pt-5 sm:px-6 sm:pt-6">
+            <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-5 sm:p-6">
               <div className="rounded-xl bg-accent p-5 text-accent-foreground sm:p-6">
-                <DrawerTitle className="text-balance text-lg leading-tight font-semibold tracking-tight sm:text-xl">
+                <DrawerTitle className="min-w-0 wrap-anywhere text-balance text-lg leading-tight font-semibold tracking-tight sm:text-xl">
                   {task.title}
                 </DrawerTitle>
               </div>
-            </div>
-
-            <div className="scroll-fade-y scrollbar-gutter-stable flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-5 sm:p-6">
               {task.description && (
                 <section
                   className="flex flex-col gap-2"
