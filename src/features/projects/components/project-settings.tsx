@@ -26,13 +26,13 @@ export default function ProjectSettings() {
   );
 
   return (
-    <div className="grid h-full min-h-0 min-w-0 grid-rows-[auto_minmax(0,1fr)] bg-background border-t">
+    <div className="h-full border-t">
       <ScrollSpy
         offset={28}
         scrollContainer={scrollContainer}
         className="grid h-full min-h-0 w-full min-w-0 grid-rows-[auto_minmax(0,1fr)] md:grid-cols-[11rem_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]"
       >
-        <ScrollSpyNav className="hidden min-h-0 flex-col p-4 md:flex">
+        <ScrollSpyNav className="hidden flex-col p-4 mt-2 md:flex">
           {navigationItems.map(({ href, label }) => (
             <ScrollSpyLink key={href} value={href} className="grow-0">
               {label}
@@ -42,28 +42,25 @@ export default function ProjectSettings() {
 
         <ScrollSpyViewport
           ref={setScrollContainer}
-          className="min-h-0 space-y-4 overflow-y-auto p-4 scroll-fade-y scrollbar-gutter-stable sm:p-6 lg:p-8"
+          className="space-y-4 overflow-y-auto p-4 scroll-fade-y scrollbar-gutter-stable sm:p-6 lg:p-8"
         >
-          <ScrollSpySection value="general" className="scroll-mt-5">
+          <ScrollSpySection value="general">
             <GeneralSettings />
           </ScrollSpySection>
 
-          <ScrollSpySection value="tech-stack" className="scroll-mt-5">
+          <ScrollSpySection value="tech-stack">
             <TechStackSettings />
           </ScrollSpySection>
 
-          <ScrollSpySection
-            value="project-collaborators"
-            className="scroll-mt-5"
-          >
+          <ScrollSpySection value="project-collaborators">
             <CollaboratorsSettings />
           </ScrollSpySection>
 
-          <ScrollSpySection value="assets" className="scroll-mt-5">
+          <ScrollSpySection value="assets">
             <AssetsSettings />
           </ScrollSpySection>
 
-          <ScrollSpySection value="danger-zone" className="scroll-mt-5">
+          <ScrollSpySection value="danger-zone">
             <DangerZoneSettings />
           </ScrollSpySection>
         </ScrollSpyViewport>
