@@ -19,7 +19,7 @@ export function BasicInfo() {
   const { data: profile } = useProfile();
 
   return (
-    <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-end">
+    <div className="flex flex-col sm:flex-row gap-2 items-start sm:items-end shrink-0">
       <div className="flex overflow-hidden bg-background z-20 w-full md:w-auto">
         <Avatar className="h-28 w-28 md:w-32 md:h-32 rounded-2xl overflow-hidden cursor-pointer">
           <AvatarImage src={profile.avatar} alt={profile.name} />
@@ -27,7 +27,7 @@ export function BasicInfo() {
             {avatarFallbackText(profile.name)}
           </AvatarFallback>
         </Avatar>
-        <div className="flex items-center w-full p-6">
+        <div className="flex items-center w-full px-6">
           <div className="flex flex-col gap-1">
             <div className="flex flex-col-reverse">
               <h2 className="text-xl md:text-2xl text-nowrap">
