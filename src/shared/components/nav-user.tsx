@@ -47,8 +47,8 @@ export function NavUser() {
         >
           <DropdownMenuGroup>
             <DropdownMenuLabel className="p-0 font-normal h-10 border-b">
-              <div className="flex items-center gap-2 text-left text-sm h-full">
-                <Avatar className="h-10 w-10">
+              <div className="flex items-center gap-2 text-left text-sm h-full overflow-hidden">
+                <Avatar className="h-10 w-10 border-r">
                   {me.avatar ? (
                     <AvatarImage src={me.avatar} alt={me.name} />
                   ) : (
