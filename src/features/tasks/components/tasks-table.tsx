@@ -338,7 +338,7 @@ function AssigneeCell({
         className="size-6 shrink-0 rounded-lg overflow-hidden"
       />
       <span className="truncate hidden lg:inline text-muted-foreground text-sm">
-        {isSelf ? "Self" : collaborator.name}
+        {isSelf ? "You" : collaborator.name}
       </span>
     </div>
   );
@@ -610,9 +610,9 @@ function TaskDrawer({
       <DrawerContent className="bg-background text-foreground data-[swipe-axis=x]:[--drawer-content-width:31rem]">
         {task && (
           <>
-            <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-5 sm:p-6">
+            <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-5 sm:p-6 scroll-fade-y scrollbar-gutter-stable">
               <div className="rounded-xl bg-accent p-5 text-accent-foreground sm:p-6">
-                <DrawerTitle className="min-w-0 wrap-anywhere text-balance text-lg leading-tight font-semibold tracking-tight sm:text-xl">
+                <DrawerTitle className="min-w-0 wrap-anywhere text-balance text-lg leading-tight font-semibold tracking-tight">
                   {task.title}
                 </DrawerTitle>
               </div>
@@ -723,7 +723,7 @@ function TaskDrawer({
                           {isSelf ? "You" : assignee.name}
                         </span>
                       </dt>
-                      <dd className="flex min-w-0 items-center gap-2 text-right font-medium text-muted-foreground">
+                      <dd className="flex min-w-0 items-center gap-2 text-right font-medium">
                         Assignee
                       </dd>
                     </div>
