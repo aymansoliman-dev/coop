@@ -26,34 +26,38 @@ export function TaskTitleField() {
   }, [title]);
 
   return (
-    <Field className="rounded-xl bg-accent p-4 text-accent-foreground">
-      <Label htmlFor="title" className="sr-only">
-        Task title
-      </Label>
-      <Textarea
-        id="title"
-        {...titleRegistration}
-        ref={(element) => {
-          registerRef(element);
-          textareaRef.current = element;
-        }}
-        rows={1}
-        wrap="soft"
-        aria-required="true"
-        aria-invalid={!!errors.title}
-        aria-describedby={errors.title ? "task-title-error" : undefined}
-        className="min-h-14 resize-none overflow-hidden whitespace-pre-wrap break-words border-0 bg-transparent! p-2 text-xl! leading-tight font-semibold tracking-tight shadow-none placeholder:text-accent-foreground/60 focus-visible:ring-0 sm:text-xl dark:bg-transparent"
-        placeholder="Enter task title"
-      />
-      {errors.title && (
-        <p
-          id="task-title-error"
-          role="alert"
-          className="text-sm text-destructive"
-        >
-          Enter a task title.
-        </p>
-      )}
-    </Field>
+    <div className="flex flex-col gap-2">
+      <Field className="rounded-xl bg-accent p-4 text-accent-foreground">
+        <Label htmlFor="title" className="sr-only">
+          Task title
+        </Label>
+        <Textarea
+          id="title"
+          {...titleRegistration}
+          ref={(element) => {
+            registerRef(element);
+            textareaRef.current = element;
+          }}
+          rows={1}
+          wrap="soft"
+          aria-required="true"
+          aria-invalid={!!errors.title}
+          aria-describedby={errors.title ? "task-title-error" : undefined}
+          className="min-h-10 text-foreground! bg-transparent! resize-none overflow-hidden whitespace-pre-wrap wrap-break-word border-0 p-2 text-lg! leading-tight font-semibold tracking-tight shadow-none placeholder:text-accent-foreground/60 focus-visible:ring-0 sm:text-xl dark:bg-transparent!"
+          placeholder="Enter task title"
+        />
+      </Field>
+      <span>
+        {errors.title && (
+          <p
+            id="task-title-error"
+            role="alert"
+            className="text-sm text-destructive"
+          >
+            Enter a task title.
+          </p>
+        )}
+      </span>
+    </div>
   );
 }
