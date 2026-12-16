@@ -726,7 +726,7 @@ function TaskDrawer({
                           {isSelf ? "You" : assignee.name}
                         </span>
                       </dt>
-                      <dd className="flex min-w-0 items-center gap-2 text-right font-medium">
+                      <dd className="flex min-w-0 items-center gap-2 text-right font-medium text-muted-foreground">
                         Assignee
                       </dd>
                     </div>
