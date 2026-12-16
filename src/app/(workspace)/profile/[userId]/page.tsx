@@ -19,16 +19,12 @@ export default function Profile() {
     );
 
   return (
-    <div
-      className="px-4 sm:px-5 md:px-6 lg:px-8 py-4 h-full"
-      style={
-        {
-          "--theme": profile.profile_theme,
-        } as React.CSSProperties
-      }
-    >
-      <div className="mt-2 md:mt-4 flex flex-col gap-6">
+    <div className="flex h-full min-h-0 flex-col gap-6 px-4 pt-6 pb-4 sm:px-5 md:px-6 md:pt-8 lg:px-8">
+      <div className="shrink-0">
         <BasicInfo />
+      </div>
+
+      <div className="scroll-fade-y scrollbar-none flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto *:shrink-0">
         <AboutUser />
         <UserStats />
         {(!profile.projects || profile.projects.length !== 0) && (
