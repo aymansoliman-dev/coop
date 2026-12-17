@@ -19,6 +19,7 @@ import {
   TaskStackField,
   TaskDueDateField,
   TaskAssigneeField,
+  TaskCategoryField,
 } from "@/features/tasks/components/ui";
 import { useAddTask } from "@/features/tasks/hooks/use-add-task";
 import { KBD } from "@/shared/components/kbd";
@@ -137,6 +138,7 @@ export function AddTaskForm() {
                   <TaskPriorityField />
                   {/* <TaskCategoryField /> */}
                   <TaskDueDateField />
+                  <TaskCategoryField />
                   <TaskAssigneeField />
                 </div>
               </section>

@@ -26,41 +26,20 @@ import {
   Columns3Icon,
   EllipsisVerticalIcon,
   GripVerticalIcon,
-  LoaderIcon,
-  CheckIcon,
-  CircleDashedIcon,
-  ClockIcon,
-  EyeIcon,
-  CalendarDaysIcon,
-  CalendarPlusIcon,
   TagIcon,
 } from "lucide-react";
 import { toast } from "sonner";
+import { useParams } from "next/navigation";
 
-import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { useTasks } from "@/features/tasks/hooks/use-tasks";
 import { useDeleteTask } from "@/features/tasks/hooks/use-delete-task";
 import { useTasksTableStore } from "@/features/tasks/stores/tasks-table-store";
 import { useProjectCollaborators } from "@/features/collaborations/hooks/use-collaborators";
 import { useMe } from "@/features/auth/hooks/use-me";
 import type { Collaborator } from "@/features/collaborations/types";
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from "@/shared/components/ui/avatar";
-import { avatarFallbackText } from "@/shared/lib/utils";
 import { Badge } from "@/shared/components/ui/badge";
 import { Button } from "@/shared/components/ui/button";
 import { Checkbox } from "@/shared/components/ui/checkbox";
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerTitle,
-} from "@/shared/components/ui/drawer";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -86,34 +65,29 @@ import {
   TableHeader,
   TableRow,
 } from "@/shared/components/ui/table";
-import { AddTaskForm } from "./add-task-form";
 import {
   type TaskPriority,
   PriorityIcon,
   normalizePriority,
 } from "@/assets/icons/priority-icon";
-import { useParams } from "next/navigation";
+import { AddTaskForm } from "@/features/tasks/components/add-task-form";
+import { CollaboratorAvatar } from "@/features/collaborations/components/collaborator-avatar";
+import { TaskDrawer } from "./task-drawer";
+import {
+  formatDate,
+  label,
+  normalizeStatus,
+  statusConfig,
+  categoryConfig,
+  type Task,
+} from "./task-meta";
 
 /* -------------------------------------------------------------------------- */
 /* Types                                                                      */
 /* -------------------------------------------------------------------------- */
 
-// Enum columns are typed as string on purpose: swap in your real
-// task_priority / task_status / task_category unions if you have them.
-export type Task = {
-  id: string;
-  title: string;
-  description: string | null;
-  priority: string;
-  status: string;
-  category: string | null;
-  due_date: string | null;
-  project_id: string;
-  assignee: string | null;
-  created_at: string;
-  // Not a column on tasks: join users in your query if you want a name here.
-  assignee_name?: string | null;
-};
+// Re-exported so existing imports of Task from this file keep working.
+export type { Task };
 
 export type ColumnId =
   "title" | "status" | "priority" | "category" | "due_date" | "assignee";
@@ -143,18 +117,6 @@ const NO_TASKS: Task[] = [];
 /* -------------------------------------------------------------------------- */
 /* Helpers                                                                    */
 /* -------------------------------------------------------------------------- */
-
-const label = (value: string) =>
-  value.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
-
-const dateFormat = new Intl.DateTimeFormat(undefined, {
-  year: "numeric",
-  month: "short",
-  day: "numeric",
-});
-
-const formatDate = (value: string | null) =>
-  value ? dateFormat.format(new Date(value)) : "—";
 
 function readOrder(key: string): string[] {
   try {
@@ -254,10 +216,6 @@ const STATUS_RANK: Record<string, number> = {
   done: 4,
 };
 
-function normalizeStatus(status: string): string {
-  return status.trim().toLowerCase().replace(/_/g, " ");
-}
-
 // Rows with an empty value always go last, in either direction. Ties keep
 // the custom (dragged) order because Array.prototype.sort is stable.
 function sortTasks(tasks: Task[], sortBy: SortBy, direction: SortDirection) {
@@ -274,10 +232,8 @@ function sortTasks(tasks: Task[], sortBy: SortBy, direction: SortDirection) {
       }
       case "category":
         return t.category;
-      case "status": {
-        const normalizedStatus = normalizeStatus(t.status);
-        return STATUS_RANK[normalizedStatus] ?? null;
-      }
+      case "status":
+        return STATUS_RANK[normalizeStatus(t.status)] ?? null;
       default:
         return null;
     }
@@ -295,28 +251,8 @@ function sortTasks(tasks: Task[], sortBy: SortBy, direction: SortDirection) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Assignee display (same look as the combobox item)                          */
+/* Assignee cell                                                              */
 /* -------------------------------------------------------------------------- */
-
-function CollaboratorAvatar({
-  collaborator,
-  className,
-}: {
-  collaborator: Collaborator;
-  className?: string;
-}) {
-  return (
-    <Avatar className={className}>
-      {collaborator.avatar ? (
-        <AvatarImage src={collaborator.avatar} alt={collaborator.name} />
-      ) : (
-        <AvatarFallback className="text-xs">
-          {avatarFallbackText(collaborator.name)}
-        </AvatarFallback>
-      )}
-    </Avatar>
-  );
-}
 
 function AssigneeCell({
   collaborator,
@@ -368,34 +304,6 @@ function ColGroup({ columns }: { columns: ColumnId[] }) {
 /* Row                                                                        */
 /* -------------------------------------------------------------------------- */
 
-const statusConfig = {
-  backlog: {
-    label: "Backlog",
-    icon: CircleDashedIcon,
-    color: "text-slate-400",
-  },
-  pending: {
-    label: "Pending",
-    icon: ClockIcon,
-    color: "text-yellow-500",
-  },
-  "in progress": {
-    label: "In Progress",
-    icon: LoaderIcon,
-    color: "text-blue-500",
-  },
-  "in review": {
-    label: "In Review",
-    icon: EyeIcon,
-    color: "text-purple-500",
-  },
-  done: {
-    label: "Done",
-    icon: CheckIcon,
-    color: "text-green-500",
-  },
-};
-
 function TaskRow({
   task,
   assignee,
@@ -416,8 +324,8 @@ function TaskRow({
   dragDisabled: boolean;
   onSelectedChange: (checked: boolean) => void;
   onView: (task: Task) => void;
-  onEdit?: (task: Task) => void;
-  onDelete?: (task: Task) => void;
+  onEdit: (task: Task) => void;
+  onDelete: (task: Task) => void;
 }) {
   const {
     attributes,
@@ -467,16 +375,26 @@ function TaskRow({
             <span className="hidden lg:inline">{label(task.priority)}</span>
           </Badge>
         );
-      case "category":
-        return task.category ? (
-          <div className="w-32">
-            <Badge variant="outline" className="px-1.5 text-muted-foreground">
-              {label(task.category)}
-            </Badge>
-          </div>
-        ) : (
-          <span className="text-muted-foreground">—</span>
+      case "category": {
+        if (!task.category) {
+          return <span className="text-muted-foreground">—</span>;
+        }
+
+        const category =
+          categoryConfig[task.category as keyof typeof categoryConfig];
+        const CategoryIcon = category?.icon ?? TagIcon;
+        const categoryColor = category?.color ?? "text-slate-400";
+
+        return (
+          <Badge
+            variant="outline"
+            className="px-1.5 text-muted-foreground rounded-md border-none"
+          >
+            <CategoryIcon className={`size-4 ${categoryColor}`} />
+            <span className="hidden lg:inline">{label(task.category)}</span>
+          </Badge>
         );
+      }
       case "due_date":
         return (
           <span className="text-muted-foreground text-xs">
@@ -552,7 +470,7 @@ function TaskRow({
             <DropdownMenuItem onClick={() => onView(task)}>
               View
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => onEdit?.(task)}>
+            <DropdownMenuItem onClick={() => onEdit(task)}>
               Edit
             </DropdownMenuItem>
             <DropdownMenuItem
@@ -566,7 +484,7 @@ function TaskRow({
             <DropdownMenuSeparator />
             <DropdownMenuItem
               variant="destructive"
-              onClick={() => onDelete?.(task)}
+              onClick={() => onDelete(task)}
             >
               Delete
             </DropdownMenuItem>
@@ -574,179 +492,6 @@ function TaskRow({
         </DropdownMenu>
       </TableCell>
     </TableRow>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* Drawer                                                                     */
-/* -------------------------------------------------------------------------- */
-
-function TaskDrawer({
-  task,
-  assignee,
-  isSelf,
-  open,
-  onOpenChange,
-}: {
-  task: Task | null;
-  assignee: Collaborator | null;
-  isSelf: boolean;
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-}) {
-  const isMobile = useIsMobile();
-
-  const status = task
-    ? statusConfig[normalizeStatus(task.status) as keyof typeof statusConfig]
-    : undefined;
-  const StatusIcon = status?.icon ?? CircleDashedIcon;
-
-  return (
-    <Drawer
-      open={open}
-      onOpenChange={onOpenChange}
-      swipeDirection={isMobile ? "down" : "right"}
-    >
-      <DrawerContent className="bg-background text-foreground data-[swipe-axis=x]:[--drawer-content-width:31rem]">
-        {task && (
-          <>
-            <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-5 sm:p-6 scroll-fade-y scrollbar-gutter-stable">
-              <div className="rounded-xl bg-accent p-5 text-accent-foreground sm:p-6">
-                <DrawerTitle className="min-w-0 wrap-anywhere text-balance text-lg leading-tight font-semibold tracking-tight">
-                  {task.title}
-                </DrawerTitle>
-              </div>
-              {task.description && (
-                <section
-                  className="flex flex-col gap-2"
-                  aria-labelledby="task-description-heading"
-                >
-                  <h3
-                    id="task-description-heading"
-                    className="text-sm font-medium"
-                  >
-                    Description
-                  </h3>
-                  <DrawerDescription className="min-w-0 wrap-anywhere whitespace-pre-wrap text-sm leading-relaxed bg-input/50! p-3 rounded-xl!">
-                    {task.description}
-                  </DrawerDescription>
-                </section>
-              )}
-
-              <section
-                className="flex flex-col gap-3"
-                aria-labelledby="task-properties-heading"
-              >
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3
-                    id="task-properties-heading"
-                    className="text-sm font-medium"
-                  >
-                    The details
-                  </h3>
-                  <span className="text-sm text-muted-foreground">
-                    At a glance
-                  </span>
-                </div>
-                <dl className="overflow-hidden rounded-xl border bg-card text-card-foreground">
-                  <div className="flex min-h-14 items-center justify-between gap-4 border-b px-4 py-3">
-                    <dt className="flex items-center gap-3 text-muted-foreground">
-                      <span className="flex size-8 items-center justify-center rounded-md bg-secondary">
-                        <PriorityIcon
-                          priority={task.priority}
-                          size={16}
-                          colored
-                        />
-                      </span>
-                      Priority
-                    </dt>
-                    <dd className="text-right font-medium">
-                      {label(task.priority)}
-                    </dd>
-                  </div>
-
-                  <div className="flex min-h-14 items-center justify-between gap-4 border-b px-4 py-3">
-                    <dt className="flex items-center gap-3 text-muted-foreground">
-                      <span className="flex size-8 items-center justify-center rounded-md bg-secondary">
-                        <StatusIcon
-                          data-icon="inline-start"
-                          aria-hidden="true"
-                          className="size-4"
-                        />
-                      </span>
-                      Status
-                    </dt>
-                    <dd className="text-right font-medium">
-                      {label(task.status)}
-                    </dd>
-                  </div>
-
-                  {task.category && (
-                    <div className="flex min-h-14 items-center justify-between gap-4 border-b px-4 py-3">
-                      <dt className="flex items-center gap-3 text-muted-foreground">
-                        <span className="flex size-8 items-center justify-center rounded-md bg-secondary text-secondary-foreground">
-                          <TagIcon className="size-4" aria-hidden="true" />
-                        </span>
-                        Category
-                      </dt>
-                      <dd className="text-right font-medium">
-                        {label(task.category)}
-                      </dd>
-                    </div>
-                  )}
-
-                  {task.due_date && (
-                    <div className="flex min-h-14 items-center justify-between gap-4 border-b px-4 py-3">
-                      <dt className="flex items-center gap-3 text-muted-foreground">
-                        <span className="flex size-8 items-center justify-center rounded-md bg-secondary text-secondary-foreground">
-                          <CalendarDaysIcon
-                            className="size-4"
-                            aria-hidden="true"
-                          />
-                        </span>
-                        Due date
-                      </dt>
-                      <dd className="text-right font-medium">
-                        {formatDate(task.due_date)}
-                      </dd>
-                    </div>
-                  )}
-
-                  {assignee && (
-                    <div className="flex min-h-14 items-center justify-between gap-4 px-4 py-3">
-                      <dt className="flex items-center gap-3">
-                        <CollaboratorAvatar
-                          collaborator={assignee}
-                          className="size-8 shrink-0 rounded-md overflow-hidden"
-                        />
-                        <span className="truncate">
-                          {isSelf ? "You" : assignee.name}
-                        </span>
-                      </dt>
-                      <dd className="flex min-w-0 items-center gap-2 text-right font-medium">
-                        Assignee
-                      </dd>
-                    </div>
-                  )}
-                </dl>
-              </section>
-              <p className="flex items-center gap-2 text-xs text-muted-foreground">
-                <CalendarPlusIcon className="size-3" aria-hidden="true" />
-                Created {formatDate(task.created_at)}
-              </p>
-            </div>
-
-            <DrawerFooter className="border-t p-5 sm:p-6">
-              <DrawerClose
-                render={<Button variant="secondary" className="rounded-lg" />}
-              >
-                Close details
-              </DrawerClose>
-            </DrawerFooter>
-          </>
-        )}
-      </DrawerContent>
-    </Drawer>
   );
 }
 
@@ -764,11 +509,6 @@ export function TasksTable() {
 
   function handleDelete(taskId: string) {
     deleteTask.mutate(taskId);
-  }
-
-  function handleEdit(task: Task) {
-    // Placeholder: open your edit dialog or navigate to the edit page here.
-    console.log("edit", task.id);
   }
 
   /* ------------------------------- assignees ------------------------------ */
@@ -920,7 +660,17 @@ export function TasksTable() {
   const setDrawerOpen = useTasksTableStore((s) => s.setDrawerOpen);
   const handleView = useTasksTableStore((s) => s.viewTask);
 
-  const viewed = resolveAssignee(viewedTask);
+  const [isEditing, setIsEditing] = React.useState(false);
+
+  function openTask(task: Task, editing: boolean) {
+    setIsEditing(editing);
+    handleView(task);
+  }
+
+  // viewedTask is a snapshot, so read the fresh copy after an update
+  const currentTask =
+    tasks.find((t: Task) => t.id === viewedTask?.id) ?? viewedTask;
+  const viewed = resolveAssignee(currentTask);
 
   const sortableId = React.useId();
 
@@ -1062,9 +812,9 @@ export function TasksTable() {
                             onSelectedChange={(checked) =>
                               setRowSelected(task.id, checked)
                             }
-                            onView={handleView}
-                            onEdit={handleEdit}
-                            onDelete={() => handleDelete(task.id)}
+                            onView={(t) => openTask(t, false)}
+                            onEdit={(t) => openTask(t, true)}
+                            onDelete={(t) => handleDelete(t.id)}
                           />
                         );
                       })}
@@ -1099,10 +849,13 @@ export function TasksTable() {
       </div>
 
       <TaskDrawer
-        task={viewedTask}
+        task={currentTask}
         assignee={viewed.assignee}
         isSelf={viewed.isSelf}
+        collaborators={collaborators}
         open={drawerOpen}
+        isEditing={isEditing}
+        onEditingChange={setIsEditing}
         onOpenChange={setDrawerOpen}
       />
     </div>

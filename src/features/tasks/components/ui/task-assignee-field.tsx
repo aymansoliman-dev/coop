@@ -137,6 +137,7 @@ export function TaskAssigneeField() {
           );
         }}
       />
+      <span className="ml-auto text-muted-foreground">Assignee</span>
     </Field>
   );
 }
