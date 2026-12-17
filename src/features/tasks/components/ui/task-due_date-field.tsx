@@ -91,10 +91,7 @@ export function TaskDueDateField() {
 
   return (
     <div className="border-b px-4 py-3">
-      <Field
-        orientation="horizontal"
-        className="min-w-0 min-h-8 justify-between gap-4"
-      >
+      <Field orientation="horizontal" className="min-w-0 min-h-8 gap-2">
         <Label
           htmlFor="due_date"
           className="flex shrink-0 items-center gap-3 text-muted-foreground"
@@ -102,14 +99,13 @@ export function TaskDueDateField() {
           <span className="flex size-8 items-center justify-center rounded-md bg-secondary text-secondary-foreground">
             <CalendarDaysIcon className="size-4" aria-hidden="true" />
           </span>
-          Due date
         </Label>
 
         <InputGroup className="w-auto min-w-0 max-w-48 flex-1 border-none shadow-none">
           <InputGroupInput
             id="due_date"
             value={value}
-            className="placeholder:text-xs text-xs!"
+            className="placeholder:text-xs"
             placeholder="Tomorrow or next week"
             aria-invalid={isInvalid}
             onChange={(event) => {
@@ -182,6 +178,7 @@ export function TaskDueDateField() {
             </Popover>
           </InputGroupAddon>
         </InputGroup>
+        <span className="ml-auto text-muted-foreground">Due</span>
       </Field>
     </div>
   );

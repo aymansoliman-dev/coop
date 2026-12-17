@@ -45,7 +45,7 @@ export function TaskPriorityField() {
   return (
     <Field
       orientation="horizontal"
-      className="min-w-0 min-h-14 justify-between gap-4 border-b px-4 py-3"
+      className="min-w-0 min-h-14 gap-2 border-b px-4 py-3"
     >
       <Label
         htmlFor="priority"
@@ -54,9 +54,7 @@ export function TaskPriorityField() {
         <span className="flex size-8 items-center justify-center rounded-md bg-secondary">
           <PriorityIcon priority={priority} size={16} colored />
         </span>
-        Priority
       </Label>
-
       <Controller
         name="priority"
         control={control}
@@ -102,6 +100,7 @@ export function TaskPriorityField() {
           );
         }}
       />
+      <span className="ml-auto text-muted-foreground">Priority</span>
     </Field>
   );
 }
