@@ -852,7 +852,6 @@ export function TasksTable() {
         task={currentTask}
         assignee={viewed.assignee}
         isSelf={viewed.isSelf}
-        collaborators={collaborators}
         open={drawerOpen}
         isEditing={isEditing}
         onEditingChange={setIsEditing}
