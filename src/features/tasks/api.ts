@@ -67,6 +67,27 @@ export async function addNewTask(projectId: string, newTaskData: NewTask) {
   }
 }
 
+export async function updateTask({
+  taskId,
+  changes,
+}: {
+  taskId: string;
+  changes: Record<string, string | null>;
+}) {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/tasks/${taskId}`,
+    {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify(changes),
+    },
+  );
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.message ?? "Update failed");
+  return data;
+}
+
 export async function deleteTask(taskId: string) {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => {
