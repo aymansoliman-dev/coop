@@ -1,214 +1,131 @@
 "use client";
 
-import { Controller, useForm, type Control } from "react-hook-form";
+import { FormProvider, useForm, type SubmitHandler } from "react-hook-form";
 import { useUpdateTask } from "@/features/tasks/hooks/use-update-task";
-import type { Collaborator } from "@/features/collaborations/types";
+import {
+  TaskTitleField,
+  TaskDescriptionField,
+  TaskPriorityField,
+  TaskStatusField,
+  TaskDueDateField,
+  TaskAssigneeField,
+} from "@/features/tasks/components/ui";
 import { Button } from "@/shared/components/ui/button";
 import { DrawerFooter, DrawerTitle } from "@/shared/components/ui/drawer";
-import { Input } from "@/shared/components/ui/input";
-import { Label } from "@/shared/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/components/ui/select";
-import { Textarea } from "@/shared/components/ui/textarea";
-import {
-  CATEGORIES,
-  label,
-  PRIORITIES,
-  STATUSES,
-  type Task,
-} from "./task-meta";
-import { Spinner } from "@/shared/components/ui/spinner";
+import type { Task } from "./task-meta";
 
-type FormValues = {
+type TaskFormValues = {
   title: string;
-  description: string;
+  description: string | null;
   priority: string;
   status: string;
-  category: string;
-  due_date: string;
-  assignee: string;
+  assignee: string | null;
+  due_date: string | null; // YYYY-MM-DD
 };
 
-const NONE = "none";
-
-const toOptions = (values: string[]) =>
-  values.map((value) => ({ value, label: label(value) }));
-
-// <input type="date"> needs yyyy-mm-dd in local time
-function toDateInput(value: string | null) {
-  if (!value) return "";
+// The API returns a timestamp; the due date field expects YYYY-MM-DD (local)
+function toDateString(value: string | null) {
+  if (!value) return null;
   const date = new Date(value);
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
   return `${date.getFullYear()}-${month}-${day}`;
 }
 
-function SelectField({
-  control,
-  name,
-  title,
-  options,
-}: {
-  control: Control<FormValues>;
-  name: "priority" | "status" | "category" | "assignee";
-  title: string;
-  options: { value: string; label: string }[];
-}) {
-  return (
-    <Controller
-      control={control}
-      name={name}
-      render={({ field }) => (
-        <div className="flex flex-col gap-2">
-          <Label htmlFor={name}>{title}</Label>
-          <Select
-            items={options}
-            value={field.value}
-            onValueChange={(value) => field.onChange(value ?? field.value)}
-          >
-            <SelectTrigger id={name} className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {options.map((option) => (
-                <SelectItem key={option.value} value={option.value}>
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-      )}
-    />
-  );
-}
-
 export function TaskEditForm({
   task,
-  collaborators,
   onDone,
 }: {
   task: Task;
-  collaborators: Collaborator[];
   onDone: () => void;
 }) {
   const updateTask = useUpdateTask();
-  const {
-    register,
-    control,
-    handleSubmit,
-    formState: { errors, dirtyFields, isDirty },
-  } = useForm<FormValues>({
+
+  const form = useForm<TaskFormValues>({
     defaultValues: {
       title: task.title,
       description: task.description ?? "",
       priority: task.priority,
       status: task.status,
-      category: task.category ?? NONE,
-      due_date: toDateInput(task.due_date),
-      assignee: task.assignee ?? NONE,
+      assignee: task.assignee,
+      due_date: toDateString(task.due_date),
     },
+    mode: "onChange",
   });
 
-  function onSubmit(values: FormValues) {
+  const {
+    handleSubmit,
+    formState: { dirtyFields, isDirty, isValid },
+  } = form;
+
+  const onSubmit: SubmitHandler<TaskFormValues> = (values) => {
     const all = {
       title: values.title.trim(),
-      description: values.description.trim() || null,
+      description: values.description?.trim() || null,
       priority: values.priority,
       status: values.status,
-      category: values.category === NONE ? null : values.category,
+      assignee: values.assignee || null,
       due_date: values.due_date || null,
-      assignee: values.assignee === NONE ? null : values.assignee,
     };
 
     // Send only what changed
     const changes = Object.fromEntries(
       Object.entries(all).filter(
-        ([key]) => dirtyFields[key as keyof FormValues],
+        ([key]) => dirtyFields[key as keyof TaskFormValues],
       ),
     );
 
     updateTask.mutate({ taskId: task.id, changes }, { onSuccess: onDone });
-  }
+  };
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="flex min-h-0 flex-1 flex-col"
-    >
-      <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-5 sm:p-6 scroll-fade-y scrollbar-gutter-stable">
-        <DrawerTitle className="text-lg font-semibold">Edit task</DrawerTitle>
+    <>
+      <DrawerTitle className="sr-only">Edit task</DrawerTitle>
+      <FormProvider {...form}>
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="flex min-h-0 flex-1 flex-col"
+        >
+          <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-5 py-4">
+            <TaskTitleField />
+            <TaskDescriptionField />
+            <section
+              className="mt-2 flex flex-col gap-4"
+              aria-labelledby="edit-task-details-heading"
+            >
+              <div className="flex items-baseline justify-between gap-4">
+                <h3
+                  id="edit-task-details-heading"
+                  className="text-sm font-medium"
+                >
+                  The details
+                </h3>
+                <span className="text-sm text-muted-foreground">
+                  At a glance
+                </span>
+              </div>
+              <div className="overflow-hidden rounded-xl border bg-card text-card-foreground">
+                <TaskPriorityField />
+                <TaskStatusField />
+                <TaskDueDateField />
+                <TaskAssigneeField />
+              </div>
+            </section>
+          </div>
 
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="title">Title</Label>
-          <Input
-            id="title"
-            aria-invalid={!!errors.title}
-            {...register("title", {
-              validate: (value) => !!value.trim() || "Title is required",
-            })}
-          />
-          {errors.title && (
-            <p className="text-sm text-destructive">{errors.title.message}</p>
-          )}
-        </div>
-
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="description">Description</Label>
-          <Textarea id="description" rows={5} {...register("description")} />
-        </div>
-
-        <SelectField
-          control={control}
-          name="priority"
-          title="Priority"
-          options={toOptions(PRIORITIES)}
-        />
-        <SelectField
-          control={control}
-          name="status"
-          title="Status"
-          options={toOptions(STATUSES)}
-        />
-        <SelectField
-          control={control}
-          name="category"
-          title="Category"
-          options={[
-            { value: NONE, label: "No category" },
-            ...toOptions(CATEGORIES),
-          ]}
-        />
-
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="due_date">Due date</Label>
-          <Input id="due_date" type="date" {...register("due_date")} />
-        </div>
-
-        <SelectField
-          control={control}
-          name="assignee"
-          title="Assignee"
-          options={[
-            { value: NONE, label: "Unassigned" },
-            ...collaborators.map((c) => ({ value: c.id, label: c.name })),
-          ]}
-        />
-      </div>
-
-      <DrawerFooter className="border-t p-5 sm:p-6 flex-row *:grow">
-        <Button type="submit" disabled={!isDirty || updateTask.isPending}>
-          {updateTask.isPending ? <Spinner /> : <span>Save changes</span>}
-        </Button>
-        <Button type="button" variant="secondary" onClick={onDone}>
-          Cancel
-        </Button>
-      </DrawerFooter>
-    </form>
+          <DrawerFooter className="flex-row border-t p-5 *:grow *:rounded-md">
+            <Button
+              type="submit"
+              disabled={!isDirty || !isValid || updateTask.isPending}
+            >
+              {updateTask.isPending ? "Saving…" : "Save changes"}
+            </Button>
+            <Button type="button" variant="secondary" onClick={onDone}>
+              Cancel
+            </Button>
+          </DrawerFooter>
+        </form>
+      </FormProvider>
+    </>
   );
 }

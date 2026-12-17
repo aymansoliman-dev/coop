@@ -64,9 +64,15 @@ function parse(text: string) {
 
 export function TaskDueDateField() {
   const [open, setOpen] = useState(false);
-  const [value, setValue] = useState("");
+  const {
+    control,
+    getValues,
+    setValue: setFormValue,
+  } = useFormContext<TaskFormValues>();
 
-  const { control, setValue: setFormValue } = useFormContext<TaskFormValues>();
+  const [value, setValue] = useState(() =>
+    formatDate(fromDateString(getValues("due_date"))),
+  );
 
   const dueDate = useWatch({
     control,

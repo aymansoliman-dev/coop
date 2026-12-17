@@ -11,7 +11,6 @@ export function TaskDrawer({
   task,
   assignee,
   isSelf,
-  collaborators,
   open,
   isEditing,
   onEditingChange,
@@ -20,7 +19,6 @@ export function TaskDrawer({
   task: Task | null;
   assignee: Collaborator | null;
   isSelf: boolean;
-  collaborators: Collaborator[];
   open: boolean;
   isEditing: boolean;
   onEditingChange: (editing: boolean) => void;
@@ -40,7 +38,6 @@ export function TaskDrawer({
             <TaskEditForm
               key={task.id}
               task={task}
-              collaborators={collaborators}
               onDone={() => onEditingChange(false)}
             />
           ) : (
