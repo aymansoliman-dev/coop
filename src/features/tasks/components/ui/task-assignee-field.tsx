@@ -19,10 +19,7 @@ import { avatarFallbackText } from "@/shared/lib/utils";
 import type { Collaborator } from "@/features/collaborations/types";
 import { useMe } from "@/features/auth/hooks/use-me";
 import { UserRoundIcon } from "lucide-react";
-
-type TaskFormValues = {
-  assignee: string | null;
-};
+import type { TaskFormValues } from "@/features/tasks/types";
 
 function CollaboratorAvatar({
   collaborator,
@@ -110,7 +107,7 @@ export function TaskAssigneeField() {
                   <ComboboxInput
                     id="assignee"
                     placeholder="Choose an assignee"
-                    className="w-full border-none shadow-none bg-secondary"
+                    className="w-full border-none shadow-none bg-secondary **:placeholder:text-xs sm:**:placeholder:text-sm **:text-xs! sm:**:text-sm!"
                     onBlur={field.onBlur}
                   />
 
@@ -122,7 +119,7 @@ export function TaskAssigneeField() {
                         <ComboboxItem
                           key={collaborator.id}
                           value={collaborator}
-                          className="cursor-pointer p-0"
+                          className="cursor-pointer p-0 text-sm"
                         >
                           <CollaboratorAvatar collaborator={collaborator} />
 

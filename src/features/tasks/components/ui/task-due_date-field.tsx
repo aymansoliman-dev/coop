@@ -16,10 +16,7 @@ import {
 import { CalendarDaysIcon, CalendarIcon } from "lucide-react";
 import { Calendar } from "@/shared/components/ui/calendar";
 import { useFormContext, useWatch } from "react-hook-form";
-
-type TaskFormValues = {
-  due_date: string | null;
-};
+import type { TaskFormValues } from "@/features/tasks/types";
 
 function formatDate(date: Date | undefined) {
   if (!date) return "";
@@ -39,7 +36,7 @@ function toDateString(date: Date) {
   return `${year}-${month}-${day}`;
 }
 
-function fromDateString(value: string | null): Date | undefined {
+function fromDateString(value: string | null | undefined): Date | undefined {
   if (!value) return undefined;
 
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
@@ -111,7 +108,7 @@ export function TaskDueDateField() {
           <InputGroupInput
             id="due_date"
             value={value}
-            className="placeholder:text-xs"
+            className="text-xs! placeholder:text-xs sm:text-sm! sm:placeholder:text-sm"
             placeholder="Tomorrow or next week"
             aria-invalid={isInvalid}
             onChange={(event) => {

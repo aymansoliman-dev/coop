@@ -1,6 +1,6 @@
-import { type NewTask } from "./types";
+import type { NewTask, Task, TaskChanges } from "./types";
 
-export async function fetchTasks(projectId: string) {
+export async function fetchTasks(projectId: string): Promise<Task[]> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => {
     controller.abort();
@@ -26,14 +26,17 @@ export async function fetchTasks(projectId: string) {
       throw new Error(data.error || "Failed to fetch project!");
     }
 
-    return data;
+    return data as Task[];
   } catch (err) {
     clearTimeout(timeoutId);
     throw err;
   }
 }
 
-export async function addNewTask(projectId: string, newTaskData: NewTask) {
+export async function addNewTask(
+  projectId: string,
+  newTaskData: NewTask,
+): Promise<Task> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => {
     controller.abort();
@@ -60,7 +63,7 @@ export async function addNewTask(projectId: string, newTaskData: NewTask) {
       throw new Error(data.error || "Failed to add task!");
     }
 
-    return data;
+    return data as Task;
   } catch (err) {
     clearTimeout(timeoutId);
     throw err;
@@ -72,7 +75,7 @@ export async function updateTask({
   changes,
 }: {
   taskId: string;
-  changes: Record<string, string | null>;
+  changes: TaskChanges;
 }) {
   const response = await fetch(
     `${process.env.NEXT_PUBLIC_API_URL}/tasks/${taskId}`,

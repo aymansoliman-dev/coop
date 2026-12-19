@@ -11,12 +11,11 @@ import {
   SelectGroup,
   SelectItem,
 } from "@/shared/components/ui/select";
-import { CATEGORIES, categoryConfig, label, type Task } from "../task-meta";
+import { CATEGORIES, categoryConfig, label } from "../task-meta";
+import type { TaskCategory, TaskFormValues } from "@/features/tasks/types";
 
-type TaskFormValues = Pick<Task, "category">;
-
-function CategoryOption({ value }: { value: string }) {
-  const config = categoryConfig[value as keyof typeof categoryConfig];
+function CategoryOption({ value }: { value: TaskCategory }) {
+  const config = categoryConfig[value];
   const Icon = config?.icon;
 
   return (
@@ -32,7 +31,7 @@ export function TaskCategoryField() {
   const category = useWatch({ control, name: "category" });
 
   const selectedCategory = category
-    ? categoryConfig[category as keyof typeof categoryConfig]
+    ? categoryConfig[category]
     : undefined;
 
   const SelectedIcon = selectedCategory?.icon;

@@ -5,7 +5,7 @@ import { Drawer, DrawerContent } from "@/shared/components/ui/drawer";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { TaskDetails } from "@/features/tasks/components/task-details";
 import { TaskEditForm } from "@/features/tasks/components/task-edit-form";
-import type { Task } from "./task-meta";
+import type { Task } from "@/features/tasks/types";
 
 export function TaskDrawer({
   task,

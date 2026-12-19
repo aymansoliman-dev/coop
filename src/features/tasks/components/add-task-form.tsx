@@ -2,7 +2,7 @@ import { Button } from "@/shared/components/ui/button";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { PlusIcon } from "lucide-react";
 import { useAddTaskStore } from "@/features/tasks/stores/add-task-store";
-import { FormProvider, useForm, type SubmitHandler } from "react-hook-form";
+import { FormProvider, useForm } from "react-hook-form";
 import {
   Drawer,
   DrawerTrigger,
@@ -15,37 +15,18 @@ import {
   TaskTitleField,
   TaskDescriptionField,
   TaskPriorityField,
-  // TaskCategoryField,
+  TaskCategoryField,
   TaskStackField,
   TaskDueDateField,
   TaskAssigneeField,
-  TaskCategoryField,
 } from "@/features/tasks/components/ui";
 import { useAddTask } from "@/features/tasks/hooks/use-add-task";
 import { KBD } from "@/shared/components/kbd";
 import { useParams } from "next/navigation";
-import type { NewTask } from "@/features/tasks/types";
-
-type TaskFormValues = {
-  title: string;
-  description: string | null;
-  priority: string;
-  category: string | null;
-  stack: string[] | string | null;
-  assignee: string | null;
-  due_date: string | null; // YYYY-MM-DD
-};
-
-function toStack(value: TaskFormValues["stack"]): string[] {
-  if (Array.isArray(value)) return value;
-  return (value ?? "")
-    .split(",")
-    .map((s) => s.trim())
-    .filter((s) => s.length > 0);
-}
+import type { NewTask, TaskFormValues } from "@/features/tasks/types";
 
 export function AddTaskForm() {
-  const { projectId } = useParams() as { projectId: string };
+  const { projectId } = useParams<{ projectId: string }>();
   const isMobile = useIsMobile();
   const open = useAddTaskStore((s) => s.open);
   const setOpen = useAddTaskStore((s) => s.setOpen);
@@ -57,7 +38,7 @@ export function AddTaskForm() {
       description: "",
       priority: "medium",
       category: null,
-      stack: null,
+      stack: [],
       assignee: null,
       due_date: null,
     },
@@ -65,12 +46,13 @@ export function AddTaskForm() {
   });
   const { handleSubmit, reset } = form;
 
-  const onSubmit: SubmitHandler<TaskFormValues> = (values) => {
+  const onSubmit = (values: TaskFormValues) => {
     const newTaskData: NewTask = {
       title: values.title.trim(),
       description: values.description,
-      priority: values.priority.toLowerCase() as NewTask["priority"],
-      stack: toStack(values.stack) as NewTask["stack"],
+      priority: values.priority,
+      category: values.category,
+      stack: values.stack,
       assignee: values.assignee || null,
       due_date: values.due_date || null,
     };

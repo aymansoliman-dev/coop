@@ -18,12 +18,9 @@ import { TECH_FIRST_ELEMENTS } from "@/features/stack/storage/constants";
 import { useStackCatalog } from "@/features/stack/hooks/use-stack-catalog";
 import { useMemo } from "react";
 import Image from "next/image";
+import type { TaskFormValues } from "@/features/tasks/types";
 
 const EMPTY_STACK_CATALOG: StackCatalogItem[] = [];
-
-type TaskFormValues = {
-  stack: string[];
-};
 
 export function TaskStackField() {
   const { data: stackCatalog = [] } = useStackCatalog() as {

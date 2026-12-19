@@ -13,30 +13,23 @@ import {
   ShieldCheckIcon,
   TagIcon,
 } from "lucide-react";
+import type { TaskCategory, TaskPriority, TaskStatus } from "../types";
 
-export type Task = {
-  id: string;
-  title: string;
-  description: string | null;
-  priority: string;
-  status: string;
-  category: string | null;
-  due_date: string | null;
-  project_id: string;
-  assignee: string | null;
-  created_at: string;
-  assignee_name?: string | null;
-};
-
-export const PRIORITIES = ["lowest", "low", "medium", "high", "highest"];
-export const STATUSES = [
+export const PRIORITIES: TaskPriority[] = [
+  "lowest",
+  "low",
+  "medium",
+  "high",
+  "highest",
+];
+export const STATUSES: TaskStatus[] = [
   "backlog",
   "pending",
   "in progress",
   "in review",
   "done",
 ];
-export const CATEGORIES = [
+export const CATEGORIES: TaskCategory[] = [
   "Frontend",
   "UI/UX",
   "Backend",
@@ -98,8 +91,10 @@ export const categoryConfig = {
   },
 };
 
-export const label = (value: string) =>
-  value.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
+export const label = (value: string | null | undefined) =>
+  value
+    ? value.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase())
+    : "—";
 
 export const normalizeStatus = (status: string) =>
   status.trim().toLowerCase().replace(/_/g, " ");
@@ -110,5 +105,5 @@ const dateFormat = new Intl.DateTimeFormat(undefined, {
   day: "numeric",
 });
 
-export const formatDate = (value: string | null) =>
+export const formatDate = (value: string | null | undefined) =>
   value ? dateFormat.format(new Date(value)) : "—";

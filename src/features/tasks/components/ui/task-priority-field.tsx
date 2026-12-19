@@ -10,11 +10,8 @@ import {
   SelectGroup,
   SelectItem,
 } from "@/shared/components/ui/select";
-import { type TaskPriority, PriorityIcon } from "@/assets/icons/priority-icon";
-
-type TaskFormValues = {
-  priority: string;
-};
+import { PriorityIcon } from "@/assets/icons/priority-icon";
+import type { TaskFormValues, TaskPriority } from "@/features/tasks/types";
 
 type PriorityOptionData = {
   value: TaskPriority;
@@ -40,7 +37,7 @@ function PriorityOption({ option }: { option: PriorityOptionData }) {
 
 export function TaskPriorityField() {
   const { control } = useFormContext<TaskFormValues>();
-  const priority = useWatch({ control, name: "priority" }) as TaskPriority;
+  const priority: TaskPriority = useWatch({ control, name: "priority" });
 
   return (
     <Field

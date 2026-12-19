@@ -3,13 +3,14 @@ import { Label } from "@/shared/components/ui/label";
 import { Textarea } from "@/shared/components/ui/textarea";
 import { useLayoutEffect, useRef } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
+import type { TaskFormValues } from "@/features/tasks/types";
 
 export function TaskTitleField() {
   const {
     control,
     register,
     formState: { errors },
-  } = useFormContext<{ title: string }>();
+  } = useFormContext<TaskFormValues>();
   const title = useWatch({ control, name: "title" });
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const { ref: registerRef, ...titleRegistration } = register("title", {
@@ -43,11 +44,11 @@ export function TaskTitleField() {
           aria-required="true"
           aria-invalid={!!errors.title}
           aria-describedby={errors.title ? "task-title-error" : undefined}
-          className="min-h-10 text-foreground! bg-transparent! resize-none overflow-hidden whitespace-pre-wrap wrap-break-word border-0 p-2 text-lg! leading-tight font-semibold tracking-tight shadow-none placeholder:text-accent-foreground/60 focus-visible:ring-0 sm:text-xl dark:bg-transparent!"
+          className="min-h-0 text-foreground! bg-transparent! resize-none overflow-hidden whitespace-pre-wrap wrap-break-word border-0 p-2 text-lg! leading-tight font-semibold tracking-tight shadow-none placeholder:text-accent-foreground/60 focus-visible:ring-0 dark:bg-transparent!"
           placeholder="Enter task title"
         />
       </Field>
-      <span>
+      <span className="empty:hidden">
         {errors.title && (
           <p
             id="task-title-error"

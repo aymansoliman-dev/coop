@@ -2,10 +2,11 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import { updateTask } from "@/features/tasks/api";
 import { toast } from "sonner";
+import type { TaskChanges } from "@/features/tasks/types";
 
 export function useUpdateTask() {
   const queryClient = useQueryClient();
-  const { projectId } = useParams();
+  const { projectId } = useParams<{ projectId: string }>();
 
   return useMutation({
     mutationFn: async ({
@@ -13,7 +14,7 @@ export function useUpdateTask() {
       changes,
     }: {
       taskId: string;
-      changes: Record<string, string | null>;
+      changes: TaskChanges;
     }) => updateTask({ taskId, changes }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({

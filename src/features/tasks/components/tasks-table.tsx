@@ -72,16 +72,15 @@ import {
 } from "@/assets/icons/priority-icon";
 import { AddTaskForm } from "@/features/tasks/components/add-task-form";
 import { CollaboratorAvatar } from "@/features/collaborations/components/collaborator-avatar";
-import { TaskDrawer } from "./task-drawer";
+import { TaskDrawer } from "@/features/tasks/components/task-drawer";
 import {
   formatDate,
   label,
   normalizeStatus,
   statusConfig,
   categoryConfig,
-  type Task,
 } from "./task-meta";
-
+import type { Task } from "@/features/tasks/types";
 /* -------------------------------------------------------------------------- */
 /* Types                                                                      */
 /* -------------------------------------------------------------------------- */
@@ -349,11 +348,7 @@ function TaskRow({
           </Button>
         );
       case "status": {
-        const normalizedStatus = normalizeStatus(task.status);
-        const config =
-          normalizedStatus in statusConfig
-            ? statusConfig[normalizedStatus as keyof typeof statusConfig]
-            : undefined;
+        const config = statusConfig[task.status];
 
         return (
           <Badge
@@ -380,8 +375,7 @@ function TaskRow({
           return <span className="text-muted-foreground">—</span>;
         }
 
-        const category =
-          categoryConfig[task.category as keyof typeof categoryConfig];
+        const category = categoryConfig[task.category];
         const CategoryIcon = category?.icon ?? TagIcon;
         const categoryColor = category?.color ?? "text-slate-400";
 
@@ -406,7 +400,6 @@ function TaskRow({
           <AssigneeCell
             collaborator={assignee}
             isSelf={isSelf}
-            fallbackName={task.assignee_name}
           />
         );
     }

@@ -12,9 +12,8 @@ import {
 } from "@/shared/components/ui/select";
 import { useWatch } from "react-hook-form";
 import { CircleDashedIcon } from "lucide-react";
-import { normalizeStatus, statusConfig } from "../task-meta";
-
-type TaskFormValues = { status: string };
+import { statusConfig } from "../task-meta";
+import type { TaskFormValues } from "@/features/tasks/types";
 
 const STATUSES = Object.entries(statusConfig).map(([value, config]) => ({
   value,
@@ -25,8 +24,7 @@ export function TaskStatusField() {
   const { control } = useFormContext<TaskFormValues>();
   const status = useWatch({ control, name: "status" });
 
-  const current =
-    statusConfig[normalizeStatus(status) as keyof typeof statusConfig];
+  const current = statusConfig[status];
   const CurrentIcon = current?.icon ?? CircleDashedIcon;
 
   return (
