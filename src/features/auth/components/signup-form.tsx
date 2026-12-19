@@ -81,10 +81,10 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
           </p>
         </div>
         <FieldGroup>
-          <Field className="flex-row gap-0 border">
+          <Field className="flex-row">
             <FieldLabel
               htmlFor="name"
-              className="w-21! shrink-0 px-2 border-r text-muted-foreground text-nowrap"
+              className="w-21! shrink-0 px-2 text-muted-foreground bg-muted rounded-md text-nowrap"
             >
               Name
             </FieldLabel>
@@ -111,10 +111,10 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
           </Field>
         </FieldGroup>
         <FieldGroup className="gap-3">
-          <Field className="flex-row gap-0 border">
+          <Field className="flex-row">
             <FieldLabel
               htmlFor="email"
-              className="w-21! shrink-0 px-2 border-r text-muted-foreground"
+              className="w-21! shrink-0 px-2 bg-muted rounded-md text-muted-foreground"
             >
               Email
             </FieldLabel>
@@ -138,10 +138,10 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
               })}
             />
           </Field>
-          <Field className="flex-row gap-0 border">
+          <Field className="flex-row">
             <FieldLabel
               htmlFor="username"
-              className="w-21! shrink-0 px-2 border-r text-muted-foreground"
+              className="w-21! shrink-0 px-2 bg-muted rounded-md text-muted-foreground"
             >
               Username
             </FieldLabel>
@@ -196,14 +196,14 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
               )}
             </InputGroup>
           </Field>
-          <Field className="flex-row gap-0 border">
+          <Field className="flex-row">
             <FieldLabel
               htmlFor="password"
-              className="w-21! shrink-0 text-muted-foreground px-2 border-r"
+              className="w-21! shrink-0 text-muted-foreground px-2 bg-muted rounded-md"
             >
               Password
             </FieldLabel>
-            <div className="flex">
+            <div className="flex gap-2">
               <Input
                 id="password"
                 type={passwordIsVisible ? "text" : "password"}

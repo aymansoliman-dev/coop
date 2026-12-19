@@ -59,10 +59,10 @@ export function LoginForm({ className, ...props }: ComponentProps<"div">) {
               </Link>
             </FieldDescription>
           </div>
-          <Field className="flex-row gap-0 border">
+          <Field className="flex-row">
             <FieldLabel
               htmlFor="email"
-              className="w-24! px-2 border-r text-muted-foreground"
+              className="w-24! px-2 text-muted-foreground bg-muted rounded-md"
             >
               Email
             </FieldLabel>
@@ -77,14 +77,14 @@ export function LoginForm({ className, ...props }: ComponentProps<"div">) {
               required
             />
           </Field>
-          <Field className="flex-row gap-0 border">
+          <Field className="flex-row">
             <FieldLabel
               htmlFor="password"
-              className="w-24! text-muted-foreground px-2 border-r"
+              className="w-24! text-muted-foreground px-2 bg-muted rounded-md"
             >
               Password
             </FieldLabel>
-            <div className="flex">
+            <div className="flex gap-2">
               <Input
                 id="password"
                 name="password"
