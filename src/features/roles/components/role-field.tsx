@@ -27,10 +27,10 @@ export function RoleField() {
   }
 
   return (
-    <Field className="flex-row gap-0 border-b">
+    <Field className="flex-row gap-0 **:h-10!">
       <FieldLabel
         htmlFor="role"
-        className="h-10 w-18! shrink-0 border-r px-2 text-muted-foreground"
+        className="w-18! shrink-0 px-2 bg-accent rounded-l-md"
       >
         Role
       </FieldLabel>
@@ -46,7 +46,7 @@ export function RoleField() {
         <ComboboxInput
           id="role"
           placeholder="Choose or type your role"
-          className="h-full border-none"
+          className="h-full bg-input/50 border-none rounded-l-none"
           maxLength={30}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
             commit(e.target.value)

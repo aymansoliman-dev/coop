@@ -65,7 +65,7 @@ async function countryFromGeolocation(): Promise<string | null> {
     `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${coords.latitude}&longitude=${coords.longitude}&localityLanguage=en`,
     {
       method: "GET",
-    }
+    },
   );
   if (!res.ok) return null;
   const data = (await res.json()) as { countryCode?: string };
@@ -135,10 +135,10 @@ export function CountryField() {
   }, [countries, getValues, setValue]);
 
   return (
-    <Field className="flex-row gap-0 border-b">
+    <Field className="flex-row gap-0">
       <FieldLabel
         htmlFor="country"
-        className="h-10 w-18! shrink-0 border-r px-2 text-muted-foreground"
+        className="h-10 w-18! shrink-0 px-2 bg-accent rounded-l-md"
       >
         Country
       </FieldLabel>
@@ -163,7 +163,7 @@ export function CountryField() {
           <ComboboxInput
             id="country"
             placeholder="Choose your country"
-            className={`h-full border-none ${previewed ? "pl-11 *:data-[slot=input-group-control]:px-0" : ""}`}
+            className={`h-full border-none bg-input/50 **:text-sm rounded-l-none ${previewed ? "pl-11 *:data-[slot=input-group-control]:px-0" : ""}`}
             onBlur={field.onBlur}
           />
         </div>

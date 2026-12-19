@@ -67,11 +67,11 @@ export default function OnboardingPage() {
   };
 
   return (
-    <div className="flex min-h-dvh min-w-dvw flex-col items-center justify-center gap-8 bg-secondary p-8 text-secondary-foreground">
+    <div className="flex min-h-dvh min-w-dvw flex-col items-center justify-center gap-4 bg-secondary p-8 text-secondary-foreground">
       <div className="flex flex-col items-center justify-center gap-3">
         <Image alt="coop logo" src={coop} width={40} height={40} />
 
-        <h1 className="text-4xl">Your ID Card</h1>
+        <h1 className="text-3xl">Your ID Card</h1>
 
         <div className="flex items-center gap-1 text-xs text-muted-foreground">
           <InfoIcon size={12} />
@@ -94,38 +94,41 @@ export default function OnboardingPage() {
             }
           }}
         >
-          <div className="flex w-68 shrink-0 flex-col border sm:w-160 sm:flex-row">
+          <div className="flex w-68 shrink-0 flex-col gap-2 sm:w-160 sm:flex-row">
             <FileInput
               name="avatar"
-              className="h-68! w-68! border-b sm:border-r sm:border-b-0 **:data-[slot=file-upload-dropzone]:border-none"
+              className="h-68! w-68! **:data-[slot=file-upload-dropzone]:border-none"
             />
 
-            <div className="flex grow flex-col">
-              <Field className="flex-row gap-0 border-b">
+            {/* sm:h-68 matches the avatar height, so this column can never be
+                taller than it. Keep the two values in sync. */}
+            <div className="flex min-h-0 grow flex-col gap-2 sm:h-68">
+              <Field className="flex-row gap-0">
                 <FieldLabel
                   htmlFor="name"
-                  className="h-10 w-18! shrink-0 border-r px-2 text-muted-foreground"
+                  className="h-10 w-18! shrink-0 rounded-l-md bg-accent px-2"
                 >
                   Name
                 </FieldLabel>
-                <Input id="name" value={me?.name ?? ""} disabled />
+                <Input
+                  id="name"
+                  value={me?.name ?? ""}
+                  disabled
+                  className="rounded-l-none"
+                />
               </Field>
 
               <RoleField />
               <CountryField />
-              <Field className="gap-0 grow hidden sm:flex">
-                <FieldLabel
-                  htmlFor="bio"
-                  className="h-10! border-b px-2 text-muted-foreground"
-                >
-                  Bio
-                </FieldLabel>
+
+              {/* Fills the space left under the rows above and scrolls
+                  instead of growing with its text. */}
+              <Field className="hidden min-h-0 grow gap-0 sm:flex">
                 <Textarea
                   id="bio"
-                  rows={3}
                   maxLength={256}
                   placeholder="Tell us a bit about yourself"
-                  className="resize-none border-none grow"
+                  className="min-h-0 grow resize-none overflow-y-auto border-none [field-sizing:fixed]"
                   {...form.register("bio")}
                 />
               </Field>
@@ -140,7 +143,7 @@ export default function OnboardingPage() {
             </Button>
             <Button
               type="button"
-              variant="outline"
+              variant="secondary"
               onClick={() => onboard()}
               disabled={isPending}
             >
