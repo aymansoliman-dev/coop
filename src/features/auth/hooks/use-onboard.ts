@@ -1,32 +1,25 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { completeOnboarding } from "@/features/auth/api";
 import { useRef } from "react";
-import { toast } from "@/shared/components/ui/toast";
+import { toast } from "sonner";
 
 export function useOnboard() {
   const queryClient = useQueryClient();
-  const toastIdRef = useRef<string | null>(null);
+  const toastIdRef = useRef<string | number | null>(null);
 
   return useMutation({
     mutationFn: completeOnboarding,
     onMutate: () => {
-      toastIdRef.current = toast.add({
-        type: "loading",
-        description: "Onboarding...",
-      });
+      toastIdRef.current = toast.loading("Onboarding...");
     },
     onSuccess: (user) => {
       queryClient.setQueryData(["me"], user);
       queryClient.invalidateQueries({ queryKey: ["roles"] });
-      toast.update(toastIdRef.current!, {
-        type: "success",
-        description: "You are ready",
-      });
+      toast.success("You are ready", { id: toastIdRef.current ?? undefined });
     },
     onError: (error: Error) => {
-      toast.update(toastIdRef.current!, {
-        type: "error",
-        description: error.message || "Failed to complete onboarding",
+      toast.error(error.message || "Failed to complete onboarding", {
+        id: toastIdRef.current ?? undefined,
       });
     },
   });

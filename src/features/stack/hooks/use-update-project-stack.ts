@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { updateProjectStack } from "@/features/stack/api";
-import { toast } from "@/shared/components/ui/toast";
+import { toast } from "sonner";
 import type { StackItem } from "@/features/stack/types";
 import { useParams } from "next/navigation";
 
@@ -16,17 +16,12 @@ export function useUpdateProjectStack() {
       queryClient.invalidateQueries({
         queryKey: ["projects", projectId, "stack"],
       });
-      toast.add({
-        type: "success",
-        description: "Project stack updated!",
-      });
+      toast.success("Project stack updated!");
     },
     onError: (error: Error) => {
-      toast.add({
-        type: "error",
-        description:
-          error.message || "Failed to update project stack. Please try again.",
-      });
+      toast.error(
+        error.message || "Failed to update project stack. Please try again.",
+      );
     },
     retry: false,
   });

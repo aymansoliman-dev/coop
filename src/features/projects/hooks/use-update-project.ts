@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { updateProject } from "@/features/projects/api";
-import { toast } from "@/shared/components/ui/toast";
+import { toast } from "sonner";
 import type { Project, ProjectUpdate } from "@/features/projects/types";
 import { useParams } from "next/navigation";
 
@@ -26,17 +26,12 @@ export function useUpdateProject() {
       }
 
       queryClient.invalidateQueries({ queryKey: ["projects"] });
-      toast.add({
-        type: "success",
-        description: "Project Updated!",
-      });
+      toast.success("Project Updated!");
     },
     onError: (error: Error) => {
-      toast.add({
-        type: "error",
-        description:
-          error.message || "Failed to update project. Please try again.",
-      });
+      toast.error(
+        error.message || "Failed to update project. Please try again.",
+      );
     },
     retry: false,
   });

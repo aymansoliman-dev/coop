@@ -1,27 +1,23 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { signup } from "@/features/auth/api";
-import { toast } from "@/shared/components/ui/toast";
+import { toast } from "sonner";
 import { useRef } from "react";
 
 export function useSignup() {
   const queryClient = useQueryClient();
-  const toastIdRef = useRef<string | null>(null);
+  const toastIdRef = useRef<string | number | null>(null);
 
   return useMutation({
     mutationFn: signup,
     onMutate: () => {
-      toastIdRef.current = toast.add({
-        type: "loading",
-        description: "Creating your account...",
-      });
+      toastIdRef.current = toast.loading("Creating your account...");
     },
     onError: (error: Error) => {
       if (toastIdRef.current !== null) {
-        toast.update(toastIdRef.current, {
-          type: "error",
-          description:
-            error.message || "Failed to create your account. Please try again.",
-        });
+        toast.error(
+          error.message || "Failed to create your account. Please try again.",
+          { id: toastIdRef.current },
+        );
       }
     },
     onSuccess: (data) => {
@@ -31,9 +27,8 @@ export function useSignup() {
         queryClient.invalidateQueries({ queryKey: ["me"] });
       }
 
-      toast.update(toastIdRef.current!, {
-        type: "success",
-        description: "Great to have you here",
+      toast.success("Great to have you here", {
+        id: toastIdRef.current ?? undefined,
       });
     },
   });

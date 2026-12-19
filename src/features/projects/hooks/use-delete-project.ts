@@ -1,24 +1,21 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteProject } from "@/features/projects/api";
 import { useParams, usePathname, useRouter } from "next/navigation";
-import { toast } from "@/shared/components/ui/toast";
+import { toast } from "sonner";
 import { useRef } from "react";
 import type { Project } from "@/features/projects/types";
 
 export function useDeleteProject() {
   const queryClient = useQueryClient();
   const router = useRouter();
-  const toastIdRef = useRef<string | null>(null);
+  const toastIdRef = useRef<string | number | null>(null);
   const pathname = usePathname();
   const { projectId } = useParams();
 
   return useMutation({
     mutationFn: () => deleteProject(projectId as string),
     onMutate: () => {
-      toastIdRef.current = toast.add({
-        type: "loading",
-        description: "Deleting project...",
-      });
+      toastIdRef.current = toast.loading("Deleting project...");
     },
     onSuccess: () => {
       queryClient.setQueryData<Project[]>(["projects"], (projects = []) => {
@@ -29,20 +26,16 @@ export function useDeleteProject() {
       queryClient.invalidateQueries({ queryKey: ["profile"] });
 
       if (toastIdRef.current !== null) {
-        toast.update(toastIdRef.current, {
-          type: "success",
-          description: "Project Deleted!",
-        });
+        toast.success("Project Deleted!", { id: toastIdRef.current });
       }
       if (pathname === `/project/${projectId}`) router.back();
     },
     onError: (error: Error) => {
       if (toastIdRef.current !== null) {
-        toast.update(toastIdRef.current, {
-          type: "error",
-          description:
-            error.message || "Failed to delete project. Please try again.",
-        });
+        toast.error(
+          error.message || "Failed to delete project. Please try again.",
+          { id: toastIdRef.current },
+        );
       }
     },
     retry: false,

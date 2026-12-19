@@ -4,7 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/shared/components/theme-provider";
 import Providers from "@/lib/providers";
-import { Toaster } from "@/shared/components/ui/toast";
+import { Toaster } from "@/shared/components/ui/sonner";
 import { ConsoleLogo } from "@/shared/components/console-logo";
 import { MobileAppClass } from "@/shared/components/mobile-app-class";
 
@@ -74,8 +74,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           disableTransitionOnChange
         >
           <Providers>{children}</Providers>
+          <Toaster />
         </ThemeProvider>
-        <Toaster />
       </body>
     </html>
   );
