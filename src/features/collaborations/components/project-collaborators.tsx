@@ -23,7 +23,7 @@ export function ProjectCollaborators() {
 
   return (
     <div className="ml-auto">
-      <AvatarGroup className="flex gap-2 items-center">
+      <AvatarGroup className="flex gap-4 items-center">
         {collaborators.map((collaborator: Collaborator) => (
           <HoverCard key={collaborator.id}>
             <HoverCardTrigger
@@ -31,7 +31,7 @@ export function ProjectCollaborators() {
             >
               <Avatar
                 key={collaborator.id}
-                className="border-l cursor-pointer grayscale"
+                className="cursor-pointer grayscale rounded-md overflow-hidden"
               >
                 <AvatarImage
                   src={collaborator.avatar}

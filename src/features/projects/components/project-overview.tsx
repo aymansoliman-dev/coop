@@ -1,7 +1,7 @@
 import { BoxIcon } from "lucide-react";
 import { useProject } from "@/features/projects/hooks/use-project";
 // import { ProjectStatement } from "@/features/projects/components/ui/project-statement";
-// import { ProjectCollaborators } from "@/features/collaborations/components/project-collaborators";
+import { ProjectCollaborators } from "@/features/collaborations/components/project-collaborators";
 // import { ProjectStack } from "@/features/stack/components/project-stack";
 import { TasksTable } from "@/features/tasks/components/tasks-table";
 import Image from "next/image";
@@ -36,8 +36,8 @@ export default function ProjectOverview({ className }: { className?: string }) {
         </div>
         <div className="flex flex-col gap-4">
           <h2 className="text-[min(9vmin,2.5rem)] font-bold">{project.name}</h2>
-          {/*<ProjectStack />*/}
         </div>
+        <ProjectCollaborators />
       </div>
       {!(project.is_collaborator || project.is_owner) && project.statement && (
         <div className="mx-4 lg:mx-8 mt-4 ">
