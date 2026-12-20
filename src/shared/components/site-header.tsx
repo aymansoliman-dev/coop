@@ -10,8 +10,10 @@ export function SiteHeader() {
   return (
     <header className="z-50 flex h-(--header-height) justify-between overflow-hidden border-b md:border-l md:rounded-bl-4xl bg-background text-foreground transition-[width,height] ease-linear">
       <SidebarTrigger
-        className="aspect-square p-6"
-        style={{ borderRight: "1px solid var(--border)" }}
+        className="h-full w-12 rounded-none"
+        style={{
+          borderRight: "1px solid var(--border)",
+        }}
       />
       <Button variant="ghost" tabIndex={-1} className="h-full p-0 mr-auto">
         {title}
