@@ -50,7 +50,7 @@ export default function CollaboratorsSettings() {
                   <p className="truncate text-sm font-medium">
                     {collaborator.name}
                   </p>
-                  <p className="truncate text-sm text-muted-foreground">
+                  <p className="truncate text-xs! text-muted-foreground">
                     {collaborator.user_role}
                   </p>
                 </div>
