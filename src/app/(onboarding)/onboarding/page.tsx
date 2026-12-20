@@ -128,7 +128,7 @@ export default function OnboardingPage() {
                   id="bio"
                   maxLength={256}
                   placeholder="Tell us a bit about yourself"
-                  className="min-h-0 grow resize-none overflow-y-auto border-none [field-sizing:fixed]"
+                  className="min-h-0 grow resize-none overflow-y-auto border-none field-sizing:fixed"
                   {...form.register("bio")}
                 />
               </Field>
