@@ -1,9 +1,7 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { createNewProject } from "@/features/projects/api";
+import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { toast } from "sonner";
 import { useRef } from "react";
-import type { Project } from "@/features/projects/types";
+import { toast } from "sonner";
 
 export function useCreateProject() {
   const queryClient = useQueryClient();
@@ -22,10 +20,10 @@ export function useCreateProject() {
     },
     onSuccess: (newProject: Project) => {
       queryClient.setQueryData(["projects", newProject.id], newProject);
-      queryClient.setQueryData<Project[]>(["projects"], (projects = []) => {
-        return [newProject, ...projects];
-      });
-      queryClient.invalidateQueries({ queryKey: ["projects"] });
+      queryClient.setQueryData<Project[]>(["projects"], (projects) =>
+        projects ? [newProject, ...projects] : projects,
+      );
+
       if (toastIdRef.current !== null) {
         toast.success("Project created!", { id: toastIdRef.current });
       }
