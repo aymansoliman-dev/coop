@@ -16,56 +16,78 @@ import Link from "next/link";
 import { RoleIcon } from "@/assets/icons/role-icon";
 import { CountryPreview } from "@/shared/components/ui/country-flag";
 
+function CollaboratorHoverCard({
+  collaborator,
+}: {
+  collaborator: Collaborator;
+}) {
+  return (
+    <HoverCard>
+      <HoverCardTrigger
+        render={
+          <Link
+            href={`/profile/${collaborator.id}`}
+            aria-label={`View ${collaborator.name}'s profile`}
+          />
+        }
+      >
+        <Avatar className="cursor-pointer grayscale rounded-md overflow-hidden">
+          <AvatarImage src={collaborator.avatar} alt={collaborator.name} />
+          <AvatarFallback>
+            {avatarFallbackText(collaborator.name)}
+          </AvatarFallback>
+        </Avatar>
+      </HoverCardTrigger>
+      <HoverCardContent side="top" className="p-0 flex">
+        <Avatar className="w-16 h-16">
+          <AvatarImage src={collaborator.avatar} alt={collaborator.name} />
+          <AvatarFallback>
+            {avatarFallbackText(collaborator.name)}
+          </AvatarFallback>
+        </Avatar>
+        <div className="p-2 flex flex-col gap-1">
+          <div className="flex gap-2 items-center">
+            <h4 className="m-0">{collaborator.name}</h4>
+            <CountryPreview name={collaborator.country} exact />
+            <RoleIcon role={collaborator.project_role} size={16} />
+          </div>
+          <span className="text-muted-foreground text-sm">
+            {collaborator.user_role}
+          </span>
+        </div>
+      </HoverCardContent>
+    </HoverCard>
+  );
+}
+
 export function ProjectCollaborators() {
   const { data: collaborators = [] } = useProjectCollaborators();
+  const owner = collaborators.find(
+    (collaborator: Collaborator) => collaborator.project_role === "owner",
+  );
+  const members = collaborators.filter(
+    (collaborator: Collaborator) => collaborator.project_role !== "owner",
+  );
 
-  if (collaborators.length === 0) return null;
+  if (!owner && members.length === 0) return null;
 
   return (
-    <div className="ml-auto">
-      <AvatarGroup className="flex gap-4 items-center">
-        {collaborators.map((collaborator: Collaborator) => (
-          <HoverCard key={collaborator.id}>
-            <HoverCardTrigger
-              render={<Link href={`/profile/${collaborator.id}`} />}
-            >
-              <Avatar
-                key={collaborator.id}
-                className="cursor-pointer grayscale rounded-md overflow-hidden"
-              >
-                <AvatarImage
-                  src={collaborator.avatar}
-                  alt={collaborator.name}
-                />
-                <AvatarFallback>
-                  {avatarFallbackText(collaborator.name)}
-                </AvatarFallback>
-              </Avatar>
-            </HoverCardTrigger>
-            <HoverCardContent side="top" className="p-0 flex">
-              <Avatar key={collaborator.id} className="w-16 h-16">
-                <AvatarImage
-                  src={collaborator.avatar}
-                  alt={collaborator.name}
-                />
-                <AvatarFallback>
-                  {avatarFallbackText(collaborator.name)}
-                </AvatarFallback>
-              </Avatar>
-              <div className="p-2 flex flex-col gap-1">
-                <div className="flex gap-2 items-center">
-                  <h4 className="m-0">{collaborator.name}</h4>
-                  <CountryPreview name={collaborator.country} exact />
-                  <RoleIcon role={collaborator.project_role} size={16} />
-                </div>
-                <span className="text-muted-foreground text-sm">
-                  {collaborator.user_role}
-                </span>
-              </div>
-            </HoverCardContent>
-          </HoverCard>
-        ))}
-      </AvatarGroup>
+    <div className="ml-auto flex items-center gap-2">
+      {owner && (
+        <div className="flex items-center gap-2">
+          <CollaboratorHoverCard collaborator={owner} />
+        </div>
+      )}
+      {members.length > 0 && (
+        <AvatarGroup className="flex items-center gap-4">
+          {members.map((collaborator: Collaborator) => (
+            <CollaboratorHoverCard
+              key={collaborator.id}
+              collaborator={collaborator}
+            />
+          ))}
+        </AvatarGroup>
+      )}
     </div>
   );
 }
