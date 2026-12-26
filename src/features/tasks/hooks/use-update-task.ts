@@ -1,6 +1,8 @@
 import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
+import { updateTask } from "@/features/tasks/api";
 import { toast } from "sonner";
+import type { Task, TaskChanges } from "@/features/tasks/types";
 
 export function useUpdateTask() {
   const queryClient = useQueryClient();
