@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { fetchTasks } from "@/features/tasks/api";
+import { taskQueryKeys } from "@/features/tasks/query-keys";
 import type { Task } from "@/features/tasks/types";
 import { useProjects } from "@/features/projects/hooks/use-projects";
 import type { Project } from "@/features/projects/types";
@@ -28,11 +29,16 @@ const TASK_SEARCH_MIN_LENGTH = 2;
 export default function SearchPage() {
   const [query, setQuery] = useState("");
   const normalizedQuery = query.trim().toLocaleLowerCase();
-  const { data: projects, isPending: projectsPending, isError: projectsError } = useProjects();
-  const searchableProjects = normalizedQuery.length >= TASK_SEARCH_MIN_LENGTH ? projects ?? [] : [];
+  const {
+    data: projects,
+    isPending: projectsPending,
+    isError: projectsError,
+  } = useProjects();
+  const searchableProjects =
+    normalizedQuery.length >= TASK_SEARCH_MIN_LENGTH ? (projects ?? []) : [];
   const taskQueries = useQueries({
     queries: searchableProjects.map((project) => ({
-      queryKey: ["projects", project.id, "tasks"],
+      queryKey: taskQueryKeys.projectTasks(project.id),
       queryFn: () => fetchTasks(project.id),
       staleTime: Infinity,
       gcTime: 1000 * 60 * 60,
@@ -77,7 +83,9 @@ export default function SearchPage() {
     <main className="relative z-20 flex h-full min-h-0 flex-col overflow-y-auto px-4 py-6 sm:px-6 lg:px-8">
       <div className="mx-auto flex w-full max-w-4xl flex-col gap-8">
         <header className="flex flex-col gap-2">
-          <h1 className="text-2xl font-semibold tracking-tight text-balance">Search</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-balance">
+            Search
+          </h1>
           <p className="text-sm leading-relaxed text-muted-foreground">
             Find projects and tasks by name or description.
           </p>
@@ -116,16 +124,29 @@ export default function SearchPage() {
               : "Enter at least two characters to search your projects and tasks."}
           </div>
         ) : projectsPending ? (
-          <div className="flex items-center gap-2 py-4 text-sm text-muted-foreground" role="status">
-            <LoaderCircleIcon aria-hidden="true" className="size-4 animate-spin" />
+          <div
+            className="flex items-center gap-2 py-4 text-sm text-muted-foreground"
+            role="status"
+          >
+            <LoaderCircleIcon
+              aria-hidden="true"
+              className="size-4 animate-spin"
+            />
             Loading projects…
           </div>
         ) : projectsError ? (
-          <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-5 text-sm text-destructive" role="alert">
+          <div
+            className="rounded-xl border border-destructive/30 bg-destructive/5 p-5 text-sm text-destructive"
+            role="alert"
+          >
             Search is unavailable right now. Please try again.
           </div>
         ) : (
-          <section aria-live="polite" aria-label="Search results" className="flex flex-col gap-6">
+          <section
+            aria-live="polite"
+            aria-label="Search results"
+            className="flex flex-col gap-6"
+          >
             <p className="text-sm text-muted-foreground">
               {searchingTasks
                 ? "Searching…"
@@ -134,7 +155,8 @@ export default function SearchPage() {
 
             {taskSearchError && (
               <p className="text-sm text-muted-foreground" role="status">
-                Some task results could not be loaded. Project matches are still available.
+                Some task results could not be loaded. Project matches are still
+                available.
               </p>
             )}
 
@@ -158,15 +180,22 @@ export default function SearchPage() {
                       <ListTodoIcon aria-hidden="true" className="size-4" />
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col gap-1">
-                      <span className="break-words font-medium">{task.title}</span>
-                      <span className="text-sm text-muted-foreground">{project.name}</span>
+                      <span className="break-words font-medium">
+                        {task.title}
+                      </span>
+                      <span className="text-sm text-muted-foreground">
+                        {project.name}
+                      </span>
                       {task.description && (
                         <span className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
                           {task.description}
                         </span>
                       )}
                     </span>
-                    <ArrowUpRightIcon aria-hidden="true" className="mt-1 size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
+                    <ArrowUpRightIcon
+                      aria-hidden="true"
+                      className="mt-1 size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                    />
                   </Link>
                 ))}
               </ResultGroup>
@@ -174,7 +203,8 @@ export default function SearchPage() {
 
             {!hasResults && !searchingTasks && (
               <div className="rounded-xl border bg-card p-6 text-sm leading-relaxed text-muted-foreground">
-                No projects or tasks matched “{query.trim()}”. Try a different search.
+                No projects or tasks matched “{query.trim()}”. Try a different
+                search.
               </div>
             )}
           </section>
@@ -201,7 +231,10 @@ function ProjectResult({ project }: { project: Project }) {
           </span>
         )}
       </span>
-      <ArrowUpRightIcon aria-hidden="true" className="mt-1 size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
+      <ArrowUpRightIcon
+        aria-hidden="true"
+        className="mt-1 size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+      />
     </Link>
   );
 }

@@ -1,9 +1,11 @@
 import { Button } from "@/shared/components/ui/button";
 import { useDeleteProject } from "../../hooks/use-delete-project";
 import { AlertTriangleIcon } from "lucide-react";
+import { useParams } from "next/navigation";
 
 export default function DangerZoneSettings() {
   const { mutate: deleteProject } = useDeleteProject();
+  const { projectId } = useParams<{ projectId: string }>();
 
   return (
     <section
@@ -35,7 +37,7 @@ export default function DangerZoneSettings() {
         <Button
           variant="destructive"
           className="shrink-0"
-          onClick={() => deleteProject()}
+          onClick={() => deleteProject(projectId)}
         >
           Delete project
         </Button>

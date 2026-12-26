@@ -91,8 +91,9 @@ export default function TechStackSettings() {
   }, [reset, selectedStack]);
 
   const onSubmit: SubmitHandler<Fields> = (data) => {
-    const updates = data.stack.map((item) => ({
-      name: item.name,
+    const updates = data.stack.map(({ id, name }) => ({
+      id,
+      name,
     }));
 
     mutate({ updates });

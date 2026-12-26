@@ -1,8 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { updateProject } from "@/features/projects/api";
 import { toast } from "sonner";
-import type { Project, ProjectUpdate } from "@/features/projects/types";
+import type { ProjectUpdate } from "@/features/projects/types";
 import { useParams } from "next/navigation";
+import type { Project } from "@/features/projects/types";
 
 export function useUpdateProject() {
   const { projectId } = useParams<{ projectId: string }>();

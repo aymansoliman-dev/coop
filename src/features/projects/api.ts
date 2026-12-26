@@ -139,19 +139,20 @@ export async function deleteProject(projectId: string) {
       },
     );
     clearTimeout(timeoutId);
-    const data = await response.json();
     if (!response.ok) {
+      const data = await response.json();
       throw new Error(data.error || "Failed to delete project!");
     }
-
-    return data;
   } catch (err) {
     clearTimeout(timeoutId);
     throw err;
   }
 }
 
-export async function updateProject(projectId: string, updates: ProjectUpdate) {
+export async function updateProject(
+  projectId: string,
+  updates: ProjectUpdate,
+): Promise<{ project: Project }> {
   if (!projectId) {
     throw new Error("Project ID is required!");
   }
@@ -178,12 +179,10 @@ export async function updateProject(projectId: string, updates: ProjectUpdate) {
     clearTimeout(timeoutId);
 
     const data = await response.json();
-
     if (!response.ok) {
       throw new Error(data.error || "Failed to update project!");
     }
-
-    return data;
+    return data as { project: Project };
   } catch (err) {
     clearTimeout(timeoutId);
     throw err;

@@ -58,11 +58,9 @@ export async function addNewTask(
 
     clearTimeout(timeoutId);
     const data = await response.json();
-
     if (!response.ok) {
       throw new Error(data.error || "Failed to add task!");
     }
-
     return data as Task;
   } catch (err) {
     clearTimeout(timeoutId);
@@ -76,7 +74,7 @@ export async function updateTask({
 }: {
   taskId: string;
   changes: TaskChanges;
-}) {
+}): Promise<void> {
   const response = await fetch(
     `${process.env.NEXT_PUBLIC_API_URL}/tasks/${taskId}`,
     {
@@ -86,12 +84,13 @@ export async function updateTask({
       body: JSON.stringify(changes),
     },
   );
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.message ?? "Update failed");
-  return data;
+  if (!response.ok) {
+    const data = await response.json();
+    throw new Error(data.error || data.message || "Update failed");
+  }
 }
 
-export async function deleteTask(taskId: string) {
+export async function deleteTask(taskId: string): Promise<void> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => {
     controller.abort();
@@ -111,11 +110,10 @@ export async function deleteTask(taskId: string) {
     );
 
     clearTimeout(timeoutId);
-    const data = await response.json();
     if (!response.ok) {
+      const data = await response.json();
       throw new Error(data.error || "Failed to delete task!");
     }
-    return data;
   } catch (err) {
     clearTimeout(timeoutId);
     throw err;

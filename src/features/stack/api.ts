@@ -71,17 +71,14 @@ export async function fetchProjectStack(projectId: string) {
 }
 
 type StackUpdate = {
+  id?: string;
   name: string;
-};
-
-type UpdateProjectStackResponse = {
-  message?: string;
 };
 
 export async function updateProjectStack(
   projectId: string,
   stack: StackUpdate[],
-): Promise<UpdateProjectStackResponse> {
+): Promise<void> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => {
     controller.abort();
@@ -96,32 +93,28 @@ export async function updateProjectStack(
           "Content-Type": "application/json",
         },
         credentials: "include",
-        body: JSON.stringify(stack),
+        body: JSON.stringify(stack.map(({ name }) => ({ name }))),
         signal: controller.signal,
       },
     );
 
     clearTimeout(timeoutId);
-    const responseText = await response.text();
-    let data: UpdateProjectStackResponse & { error?: string } = {};
-
-    if (responseText) {
-      try {
-        data = JSON.parse(responseText);
-      } catch {
-        throw new Error(
-          `Failed to update project stack (${response.status}): ${responseText.slice(0, 200)}`,
-        );
-      }
-    }
-
     if (!response.ok) {
-      throw new Error(
-        data.error || `Failed to update project stack (${response.status})`,
-      );
+      const responseText = await response.text();
+      let errorMessage = `Failed to update project stack (${response.status})`;
+      if (responseText) {
+        try {
+          const data = JSON.parse(responseText) as {
+            error?: string;
+            message?: string;
+          };
+          errorMessage = data.error || data.message || errorMessage;
+        } catch {
+          errorMessage = `${errorMessage}: ${responseText.slice(0, 200)}`;
+        }
+      }
+      throw new Error(errorMessage);
     }
-
-    return data;
   } catch (err) {
     clearTimeout(timeoutId);
     throw err;

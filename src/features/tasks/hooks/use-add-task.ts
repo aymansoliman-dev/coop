@@ -3,6 +3,7 @@ import { addNewTask } from "@/features/tasks/api";
 import { useRef } from "react";
 import { toast } from "sonner";
 import { type NewTask, type Task } from "@/features/tasks/types";
+import { taskQueryKeys } from "@/features/tasks/query-keys";
 
 export function useAddTask() {
   const toastIdRef = useRef<string | number | null>(null);
@@ -19,11 +20,22 @@ export function useAddTask() {
     onMutate: () => {
       toastIdRef.current = toast.loading("Adding new task...");
     },
-    onSuccess: (createdTask: Task, { projectId }) => {
-      queryClient.setQueryData<Task[]>(
-        ["projects", projectId, "tasks"],
-        (oldTasks) => (oldTasks ? [...oldTasks, createdTask] : [createdTask]),
-      );
+    onSuccess: async (task: Task, { projectId }) => {
+      const listQueryKey = taskQueryKeys.projectTasks(projectId);
+      const tasks = queryClient.getQueryData<Task[]>(listQueryKey);
+
+      queryClient.setQueryData(taskQueryKeys.task(projectId, task.id), task);
+      if (tasks) {
+        queryClient.setQueryData<Task[]>(
+          listQueryKey,
+          tasks.some((cachedTask) => cachedTask.id === task.id)
+            ? tasks
+            : [...tasks, task],
+        );
+      } else {
+        await queryClient.invalidateQueries({ queryKey: listQueryKey });
+      }
+
       if (toastIdRef.current !== null) {
         toast.success("Task added!", { id: toastIdRef.current });
       }
