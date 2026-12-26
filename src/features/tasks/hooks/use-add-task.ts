@@ -2,13 +2,11 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { addNewTask } from "@/features/tasks/api";
 import { useRef } from "react";
 import { toast } from "sonner";
-import { useParams } from "next/navigation";
-import { type NewTask } from "@/features/tasks/types";
+import { type NewTask, type Task } from "@/features/tasks/types";
 
 export function useAddTask() {
   const toastIdRef = useRef<string | number | null>(null);
   const queryClient = useQueryClient();
-  const { projectId } = useParams();
 
   return useMutation({
     mutationFn: ({
@@ -21,10 +19,11 @@ export function useAddTask() {
     onMutate: () => {
       toastIdRef.current = toast.loading("Adding new task...");
     },
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["projects", projectId, "tasks"],
-      });
+    onSuccess: (createdTask: Task, { projectId }) => {
+      queryClient.setQueryData<Task[]>(
+        ["projects", projectId, "tasks"],
+        (oldTasks) => (oldTasks ? [...oldTasks, createdTask] : [createdTask]),
+      );
       if (toastIdRef.current !== null) {
         toast.success("Task added!", { id: toastIdRef.current });
       }

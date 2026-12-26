@@ -1,9 +1,7 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { createNewProject } from "@/features/projects/api";
+import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { toast } from "sonner";
 import { useRef } from "react";
-import type { Project } from "@/features/projects/types";
+import { toast } from "sonner";
 
 export function useCreateProject() {
   const queryClient = useQueryClient();

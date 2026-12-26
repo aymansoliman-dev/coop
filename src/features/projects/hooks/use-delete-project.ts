@@ -1,34 +1,34 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { deleteProject } from "@/features/projects/api";
-import { useParams, usePathname, useRouter } from "next/navigation";
-import { toast } from "sonner";
+import { useQueryClient, useMutation } from "@tanstack/react-query";
+import { useRouter, useParams, usePathname } from "next/navigation";
 import { useRef } from "react";
-import type { Project } from "@/features/projects/types";
+import { toast } from "sonner";
 
 export function useDeleteProject() {
   const queryClient = useQueryClient();
   const router = useRouter();
   const toastIdRef = useRef<string | number | null>(null);
   const pathname = usePathname();
-  const { projectId } = useParams();
+  const { projectId } = useParams<{ projectId: string }>();
 
   return useMutation({
-    mutationFn: () => deleteProject(projectId as string),
+    mutationFn: () => deleteProject(projectId),
     onMutate: () => {
       toastIdRef.current = toast.loading("Deleting project...");
     },
     onSuccess: () => {
-      queryClient.setQueryData<Project[]>(["projects"], (projects = []) => {
-        return projects.filter((project) => project.id !== projectId);
-      });
+      // Leave the page first so no active observer sits on the queries we remove
+      if (pathname.startsWith(`/project/${projectId}`)) {
+        router.replace("/projects"); // your projects list route
+      }
+
+      queryClient.setQueryData<Project[]>(["projects"], (projects) =>
+        projects?.filter((project) => project.id !== projectId),
+      );
       queryClient.removeQueries({ queryKey: ["projects", projectId] });
-      queryClient.invalidateQueries({ queryKey: ["projects"] });
-      queryClient.invalidateQueries({ queryKey: ["profile"] });
 
       if (toastIdRef.current !== null) {
-        toast.success("Project Deleted!", { id: toastIdRef.current });
+        toast.success("Project deleted!", { id: toastIdRef.current });
       }
-      if (pathname === `/project/${projectId}`) router.back();
     },
     onError: (error: Error) => {
       if (toastIdRef.current !== null) {

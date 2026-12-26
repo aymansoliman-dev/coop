@@ -5,28 +5,36 @@ import type { Project, ProjectUpdate } from "@/features/projects/types";
 import { useParams } from "next/navigation";
 
 export function useUpdateProject() {
-  const { projectId } = useParams();
+  const { projectId } = useParams<{ projectId: string }>();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({ updates }: { updates: ProjectUpdate }) =>
-      updateProject(projectId as string, updates),
+      updateProject(projectId, updates),
     onSuccess: (data) => {
-      const updatedProject = data?.project;
+      const updatedProject: Project | undefined = data?.project;
 
       if (updatedProject) {
-        queryClient.setQueryData(["projects", projectId], updatedProject);
-        queryClient.setQueryData<Project[]>(["projects"], (projects = []) => {
-          return projects.map((project) =>
+        queryClient.setQueryData<Project>(["projects", projectId], (old) =>
+          old ? { ...old, ...updatedProject } : updatedProject,
+        );
+        queryClient.setQueryData<Project[]>(["projects"], (projects) =>
+          projects?.map((project) =>
             project.id === projectId
               ? { ...project, ...updatedProject }
               : project,
-          );
+          ),
+        );
+      } else {
+        // Response had no project: fall back to marking stale
+        queryClient.invalidateQueries({
+          queryKey: ["projects", projectId],
+          exact: true,
         });
+        queryClient.invalidateQueries({ queryKey: ["projects"], exact: true });
       }
 
-      queryClient.invalidateQueries({ queryKey: ["projects"] });
-      toast.success("Project Updated!");
+      toast.success("Project updated!");
     },
     onError: (error: Error) => {
       toast.error(
