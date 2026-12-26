@@ -39,7 +39,7 @@ function CollaboratorAvatar({
 }
 
 export function TaskAssigneeField() {
-  const { data: collaborators = [] } = useProjectCollaborators();
+  const { data: assignees = [] } = useProjectCollaborators();
   const { data: me } = useMe();
   const { control } = useFormContext<TaskFormValues>();
 
@@ -56,7 +56,7 @@ export function TaskAssigneeField() {
         control={control}
         render={({ field }) => {
           const selected =
-            collaborators.find(
+            assignees.find(
               (collaborator: Collaborator) => collaborator.id === field.value,
             ) ?? null;
 
@@ -88,7 +88,7 @@ export function TaskAssigneeField() {
                 </Label>
                 <Combobox
                   autoHighlight
-                  items={collaborators}
+                  items={assignees}
                   value={selected}
                   onValueChange={(collaborator: Collaborator | null) => {
                     field.onChange(collaborator?.id ?? null);
@@ -112,7 +112,7 @@ export function TaskAssigneeField() {
                   />
 
                   <ComboboxContent className="max-h-32 overflow-y-auto border-b">
-                    <ComboboxEmpty>No collaborators</ComboboxEmpty>
+                    <ComboboxEmpty>No project members</ComboboxEmpty>
 
                     <ComboboxList className="p-0">
                       {(collaborator: Collaborator) => (
