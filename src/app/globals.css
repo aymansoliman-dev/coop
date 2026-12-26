@@ -284,6 +284,13 @@ main > div {
 }
 
 @layer components {
+  .collaboration-request-grid:has(.collaboration-request-card:hover)
+    .collaboration-request-card:not(:hover),
+  .collaboration-request-grid:has(.collaboration-request-card a:focus-visible)
+    .collaboration-request-card:not(:has(a:focus-visible)) {
+    opacity: 0.3;
+  }
+
   input,
   textarea,
   select,

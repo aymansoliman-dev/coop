@@ -34,6 +34,7 @@ import { useParams } from "next/navigation";
 import { useTasks } from "@/features/tasks/hooks/use-tasks";
 import { useDeleteTask } from "@/features/tasks/hooks/use-delete-task";
 import { useTasksTableStore } from "@/features/tasks/stores/tasks-table-store";
+import { useProject } from "@/features/projects/hooks/use-project";
 import { useProjectCollaborators } from "@/features/collaborations/hooks/use-collaborators";
 import { useMe } from "@/features/auth/hooks/use-me";
 import type { Collaborator } from "@/features/collaborations/types";
@@ -89,7 +90,12 @@ import type { Task } from "@/features/tasks/types";
 export type { Task };
 
 export type ColumnId =
-  "title" | "status" | "priority" | "category" | "due_date" | "assignee";
+  | "title"
+  | "status"
+  | "priority"
+  | "category"
+  | "due_date"
+  | "assignee";
 
 const COLUMNS: {
   id: ColumnId;
@@ -309,6 +315,9 @@ function TaskRow({
   isSelf,
   columns,
   isSelected,
+  canEdit,
+  canDelete,
+  editActionLabel,
   dragDisabled,
   onSelectedChange,
   onView,
@@ -320,6 +329,9 @@ function TaskRow({
   isSelf: boolean;
   columns: ColumnId[];
   isSelected: boolean;
+  canEdit: boolean;
+  canDelete: boolean;
+  editActionLabel: string;
   dragDisabled: boolean;
   onSelectedChange: (checked: boolean) => void;
   onView: (task: Task) => void;
@@ -396,12 +408,7 @@ function TaskRow({
           </span>
         );
       case "assignee":
-        return (
-          <AssigneeCell
-            collaborator={assignee}
-            isSelf={isSelf}
-          />
-        );
+        return <AssigneeCell collaborator={assignee} isSelf={isSelf} />;
     }
   }
 
@@ -463,9 +470,11 @@ function TaskRow({
             <DropdownMenuItem onClick={() => onView(task)}>
               View
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => onEdit(task)}>
-              Edit
-            </DropdownMenuItem>
+            {canEdit && (
+              <DropdownMenuItem onClick={() => onEdit(task)}>
+                {editActionLabel}
+              </DropdownMenuItem>
+            )}
             <DropdownMenuItem
               onClick={() => {
                 navigator.clipboard.writeText(task.id);
@@ -474,13 +483,17 @@ function TaskRow({
             >
               Copy ID
             </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem
-              variant="destructive"
-              onClick={() => onDelete(task)}
-            >
-              Delete
-            </DropdownMenuItem>
+            {canDelete && (
+              <>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  variant="destructive"
+                  onClick={() => onDelete(task)}
+                >
+                  Delete
+                </DropdownMenuItem>
+              </>
+            )}
           </DropdownMenuContent>
         </DropdownMenu>
       </TableCell>
@@ -494,15 +507,12 @@ function TaskRow({
 
 export function TasksTable() {
   const { projectId } = useParams();
+  const { data: project } = useProject();
   const storageKey = `tasks-order:${projectId}`;
   const preferencesKey = `tasks-preferences:${projectId}`;
 
   const { data: tasks = NO_TASKS, isPending, error } = useTasks();
   const deleteTask = useDeleteTask();
-
-  function handleDelete(taskId: string) {
-    deleteTask.mutate(taskId);
-  }
 
   /* ------------------------------- assignees ------------------------------ */
 
@@ -521,7 +531,10 @@ export function TasksTable() {
     const assignee = task?.assignee
       ? (collaboratorsById.get(task.assignee) ?? null)
       : null;
-    return { assignee, isSelf: !!assignee && assignee.id === me?.id };
+    return {
+      assignee,
+      isSelf: !!task?.assignee && task.assignee === me?.id,
+    };
   }
 
   /* ----------------------------- saved order ------------------------------ */
@@ -652,6 +665,13 @@ export function TasksTable() {
   const drawerOpen = useTasksTableStore((s) => s.drawerOpen);
   const setDrawerOpen = useTasksTableStore((s) => s.setDrawerOpen);
   const handleView = useTasksTableStore((s) => s.viewTask);
+  function handleDelete(taskId: string) {
+    deleteTask.mutate(taskId, {
+      onSuccess: () => {
+        if (viewedTask?.id === taskId) setDrawerOpen(false);
+      },
+    });
+  }
 
   const [isEditing, setIsEditing] = React.useState(false);
 
@@ -737,7 +757,7 @@ export function TasksTable() {
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
-          <AddTaskForm />
+          {project?.is_owner && <AddTaskForm />}
         </div>
       </div>
 
@@ -801,12 +821,17 @@ export function TasksTable() {
                             isSelf={isSelf}
                             columns={visibleColumns}
                             isSelected={selectedIds.has(task.id)}
+                            canEdit={!!project?.is_owner || isSelf}
+                            canDelete={!!project?.is_owner}
                             dragDisabled={isSorted}
                             onSelectedChange={(checked) =>
                               setRowSelected(task.id, checked)
                             }
                             onView={(t) => openTask(t, false)}
                             onEdit={(t) => openTask(t, true)}
+                            editActionLabel={
+                              project?.is_owner ? "Edit" : "Update status"
+                            }
                             onDelete={(t) => handleDelete(t.id)}
                           />
                         );
@@ -845,6 +870,8 @@ export function TasksTable() {
         task={currentTask}
         assignee={viewed.assignee}
         isSelf={viewed.isSelf}
+        isOwner={!!project?.is_owner}
+        canEdit={!!project?.is_owner || viewed.isSelf}
         open={drawerOpen}
         isEditing={isEditing}
         onEditingChange={setIsEditing}

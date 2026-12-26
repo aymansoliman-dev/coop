@@ -1,6 +1,11 @@
 "use client";
 
-import { LayoutDashboardIcon, Users2Icon, BoxesIcon } from "lucide-react";
+import {
+  LayoutDashboardIcon,
+  UserRoundGroupIcon,
+  BoxesIcon,
+  UsersRoundCollaborationIcon,
+} from "lucide-react";
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -23,9 +28,14 @@ const items = [
     strokeWidth: 1.5,
   },
   {
+    title: "Collaboration Requests",
+    url: "/collaboration-requests",
+    icon: UsersRoundCollaborationIcon,
+  },
+  {
     title: "Team",
     url: "/team",
-    icon: Users2Icon,
+    icon: UserRoundGroupIcon,
   },
 ];
 

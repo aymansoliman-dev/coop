@@ -1,7 +1,9 @@
 import { useQueryClient, useMutation } from "@tanstack/react-query";
+import { deleteProject } from "@/features/projects/api";
 import { useRouter, useParams, usePathname } from "next/navigation";
 import { useRef } from "react";
 import { toast } from "sonner";
+import type { Project } from "@/features/projects/types";
 
 export function useDeleteProject() {
   const queryClient = useQueryClient();

@@ -21,7 +21,7 @@ import { KBD } from "@/shared/components/kbd";
 
 export default function Project() {
   const { projectId } = useParams();
-  const { data: project, isPending, isError } = useProject();
+  const { data: project, isPending, isError } = useProject("always");
   const tab = useProjectPageStore((s) => s.tab);
   const setTab = useProjectPageStore((s) => s.setTab);
   useEffect(() => () => useProjectPageStore.getState().reset(), []);
