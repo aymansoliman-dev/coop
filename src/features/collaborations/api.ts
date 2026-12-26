@@ -238,3 +238,50 @@ export async function rejectCollaborationRequest(
     throw err;
   }
 }
+
+export async function kickCollaborator(
+  collaboratorId: string,
+  projectId: string,
+) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => {
+    controller.abort();
+  }, 5000);
+
+  try {
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}/projects/${projectId}/collaborators/${collaboratorId}`,
+      {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        signal: controller.signal,
+      },
+    );
+
+    clearTimeout(timeoutId);
+    if (!response.ok) {
+      const contentType = response.headers.get("content-type") ?? "";
+      if (contentType.includes("json")) {
+        const data: unknown = await response.json();
+        if (
+          typeof data === "object" &&
+          data !== null &&
+          "error" in data &&
+          typeof data.error === "string"
+        ) {
+          throw new Error(data.error);
+        }
+      }
+
+      throw new Error(
+        `Failed to remove collaborator (HTTP ${response.status}).`,
+      );
+    }
+  } catch (err) {
+    clearTimeout(timeoutId);
+    throw err;
+  }
+}

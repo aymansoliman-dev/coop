@@ -1,6 +1,6 @@
 import GeneralSettings from "@/features/projects/components/ui/general-settings";
 import TechStackSettings from "@/features/projects/components/ui/tech-stack-settings";
-import CollaboratorsSettings from "@/features/projects/components/ui/collaborators-settings";
+import CollaboratorsSettings from "@/features/collaborations/components/collaborators-settings";
 import DangerZoneSettings from "@/features/projects/components/ui/danger-zone-settings";
 import AssetsSettings from "@/features/projects/components/ui/assets-settings";
 import { useState } from "react";

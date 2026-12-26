@@ -21,7 +21,6 @@ import {
   LogOutIcon,
   type LucideIcon,
   SendIcon,
-  Trash2Icon,
 } from "lucide-react";
 import {
   AnimatePresence,
@@ -117,7 +116,11 @@ const VARIANT_DEFAULTS: Record<
 interface HoldButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children">,
     VariantProps<typeof holdButtonVariants> {
-  /** Idle label. Defaults to a verb that matches the variant. */
+  /** Icon shown beside the idle and holding labels. */
+  icon?: LucideIcon;
+  /** Label shown while idle. Overrides children and the variant default. */
+  label?: ReactNode;
+  /** Idle label fallback; use `label` to set it as a prop. */
   children?: ReactNode;
   /** How long (ms) the button has to be held. */
   holdDuration?: number;
@@ -164,6 +167,8 @@ function DrawnCheck() {
 export default function HoldButton({
   className,
   variant = "red",
+  icon: customIcon,
+  label,
   holdDuration = 1200,
   holdingLabel = "Keep holding",
   completeLabel,
@@ -196,7 +201,7 @@ export default function HoldButton({
   );
 
   const defaults = VARIANT_DEFAULTS[variant ?? "red"];
-  const Icon = defaults.icon;
+  const Icon = customIcon ?? defaults.icon;
 
   useEffect(() => {
     onHoldCompleteRef.current = onHoldComplete;
@@ -307,11 +312,11 @@ export default function HoldButton({
     }
   };
 
-  let label: ReactNode = children ?? defaults.label;
+  let currentLabel: ReactNode = label ?? children ?? defaults.label;
   if (phase === "holding" && showHoldingLabel) {
-    label = holdingLabel;
+    currentLabel = holdingLabel;
   } else if (phase === "complete") {
-    label = completeLabel ?? defaults.completeLabel;
+    currentLabel = completeLabel ?? defaults.completeLabel;
   }
 
   const labelKey = phase === "holding" && !showHoldingLabel ? "idle" : phase;
@@ -372,7 +377,7 @@ export default function HoldButton({
               ) : (
                 <Icon aria-hidden="true" className="size-4" />
               )}
-              {label}
+              {currentLabel}
             </motion.span>
           </AnimatePresence>
         </span>
