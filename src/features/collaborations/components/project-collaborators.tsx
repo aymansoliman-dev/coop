@@ -20,51 +20,43 @@ import { useProject } from "@/features/projects/hooks/use-project";
 export function ProjectCollaborators() {
   const { data: collaborators = [] } = useProjectCollaborators();
   const { data: project } = useProject();
+  const owner = project?.owner;
 
-  if (!collaborators || collaborators.length === 0) return null;
+  if (!owner && collaborators.length === 0) return null;
 
   return (
     <div className="ml-auto">
       <AvatarGroup className="flex gap-4 items-center">
-        <HoverCard key={project.owner.id}>
-          <HoverCardTrigger
-            render={<Link href={`/profile/${project.owner.id}`} />}
-          >
-            <Avatar
-              key={project.owner.id}
-              className="cursor-pointer grayscale rounded-md overflow-hidden"
-            >
-              <AvatarImage
-                src={project.owner.avatar}
-                alt={project.owner.name}
-              />
-              <AvatarFallback>
-                {avatarFallbackText(project.owner.name)}
-              </AvatarFallback>
-            </Avatar>
-          </HoverCardTrigger>
-          <HoverCardContent side="top" className="p-0 flex">
-            <Avatar key={project.owner.id} className="w-16 h-16">
-              <AvatarImage
-                src={project.owner.avatar}
-                alt={project.owner.name}
-              />
-              <AvatarFallback>
-                {avatarFallbackText(project.owner.name)}
-              </AvatarFallback>
-            </Avatar>
-            <div className="p-2 flex flex-col gap-1">
-              <div className="flex gap-2 items-center">
-                <h4 className="m-0">{project.owner.name}</h4>
-                <CountryPreview name={project.owner.country} exact />
+        {owner && (
+          <HoverCard key={owner.id}>
+            <HoverCardTrigger render={<Link href={`/profile/${owner.id}`} />}>
+              <Avatar className="cursor-pointer grayscale rounded-md overflow-hidden">
+                <AvatarImage src={owner.avatar} alt={owner.name} />
+                <AvatarFallback>
+                  {avatarFallbackText(owner.name)}
+                </AvatarFallback>
+              </Avatar>
+            </HoverCardTrigger>
+            <HoverCardContent side="top" className="p-0 flex">
+              <Avatar className="w-16 h-16">
+                <AvatarImage src={owner.avatar} alt={owner.name} />
+                <AvatarFallback>
+                  {avatarFallbackText(owner.name)}
+                </AvatarFallback>
+              </Avatar>
+              <div className="p-2 flex flex-col gap-1">
+                <div className="flex gap-2 items-center">
+                  <h4 className="m-0">{owner.name}</h4>
+                  <CountryPreview name={owner.country} exact />
+                </div>
+                <span className="text-muted-foreground text-sm flex gap-1 items-center">
+                  <RoleIcon role={owner.role} size={16} />
+                  {owner.role}
+                </span>
               </div>
-              <span className="text-muted-foreground text-sm flex gap-1 items-center">
-                <RoleIcon role={project.owner.role} size={16} />
-                {project.owner.role}
-              </span>
-            </div>
-          </HoverCardContent>
-        </HoverCard>
+            </HoverCardContent>
+          </HoverCard>
+        )}
         {collaborators.map((collaborator: Collaborator) => (
           <HoverCard key={collaborator.id}>
             <HoverCardTrigger

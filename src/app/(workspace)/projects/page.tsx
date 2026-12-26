@@ -21,20 +21,20 @@ export default function ProjectsPage() {
   if (!projects) return null;
 
   return (
-    <div className="relative z-20 flex flex-col gap-4 pt-6 pb-8 px-4 sm:px-5 md:px-6 lg:px-8">
-      <div className="flex gap-3 items-center">
+    <main className="relative z-20 flex h-full min-h-0 flex-col gap-4 overflow-hidden px-4 pt-6 pb-8 sm:px-5 md:px-6 lg:px-8">
+      <header className="flex shrink-0 items-center gap-3">
         <BoxesIcon size={20} strokeWidth={1.5} />
         <h2 className="text-xl">Projects</h2>
-      </div>
+      </header>
       <Masonry
         breakpointCols={breakpoints}
-        className="flex w-auto gap-2"
+        className="flex min-h-0 w-auto flex-1 gap-2 overflow-y-auto scroll-fade-y scrollbar-none"
         columnClassName="flex flex-col gap-2"
       >
         {projects.map((project: Project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
       </Masonry>
-    </div>
+    </main>
   );
 }
