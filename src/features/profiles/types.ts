@@ -35,7 +35,6 @@ export interface ProfileProject {
   id: string;
   name: string;
   logo: string | null;
-  theme: string;
   private: boolean;
   statement: string | null;
   created_at: string;
@@ -48,6 +47,8 @@ export interface PrivateProfile {
   name: string;
   username: string;
   avatar: string | null;
+  country: string | null;
+  role: UserRole | null;
   private: true;
 }
 
@@ -61,7 +62,6 @@ export interface FullProfile {
   bio: string | null;
   score: number;
   private: boolean;
-  profile_theme: string;
   created_at: string;
   email: string | null;
   isMe: boolean;

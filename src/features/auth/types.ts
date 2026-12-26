@@ -12,7 +12,6 @@ export type User = {
   score: number;
   private: boolean;
   onboarded: boolean;
-  profile_theme: string;
   created_at: string; // timestamp
   stack: StackItem[];
 };

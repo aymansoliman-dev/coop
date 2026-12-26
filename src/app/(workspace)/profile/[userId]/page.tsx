@@ -18,6 +18,8 @@ export default function Profile() {
       </div>
     );
 
+  const hasFullProfile = "isMe" in profile;
+
   return (
     <div className="flex h-full min-h-0 flex-col gap-6 px-4 pt-6 pb-4 sm:px-5 md:px-6 md:pt-8 lg:px-8">
       <div className="shrink-0">
@@ -25,10 +27,16 @@ export default function Profile() {
       </div>
 
       <div className="scroll-fade-y scrollbar-none flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto *:shrink-0">
-        <AboutUser />
-        <UserStats />
-        {(!profile.projects || profile.projects.length !== 0) && (
-          <UserProjects />
+        {hasFullProfile ? (
+          <>
+            <AboutUser />
+            <UserStats />
+            {profile.projects.length > 0 && <UserProjects />}
+          </>
+        ) : (
+          <p className="text-sm text-muted-foreground">
+            This profile is private.
+          </p>
         )}
       </div>
     </div>
