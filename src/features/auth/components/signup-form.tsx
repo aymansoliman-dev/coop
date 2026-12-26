@@ -5,6 +5,7 @@ import { Button } from "@/shared/components/ui/button";
 import {
   Field,
   FieldGroup,
+  FieldDescription,
   FieldLabel,
   FieldSeparator,
 } from "@/shared/components/ui/field";
@@ -16,19 +17,17 @@ import {
   CheckCircle2,
   EyeClosedIcon,
   EyeIcon,
-  Loader2,
   XCircle,
 } from "lucide-react";
 import Link from "next/link";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/shared/components/ui/input-group";
 import { useForm } from "react-hook-form";
-import { checkUsername, type SignupData } from "@/features/auth/api";
+import type { SignupData } from "@/features/auth/api";
 import { GitHubIcon } from "@/assets/icons";
 import { useAuthUiStore } from "@/features/auth/stores/auth-ui-store";
+
+type SignupFormData = SignupData & {
+  confirmPassword: string;
+};
 
 export function SignupForm({ className, ...props }: ComponentProps<"div">) {
   const passwordIsVisible = useAuthUiStore((s) => s.signupPasswordVisible);
@@ -41,19 +40,34 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
   const {
     register,
     handleSubmit,
+    getValues,
+    trigger,
     watch,
-    formState: { errors, isValidating, touchedFields },
-  } = useForm<SignupData>({
+    formState: { errors },
+  } = useForm<SignupFormData>({
     mode: "onChange",
   });
-  const username = watch("username");
-  const usernameHasValidFormat = /^[a-z0-9_-]{3,20}$/.test(username ?? "");
-  const showUsernameStatus = Boolean(username && touchedFields.username);
+  const password = watch("password", "");
+  const confirmPassword = watch("confirmPassword", "");
+  const passwordsMatch =
+    password.length > 0 &&
+    confirmPassword.length > 0 &&
+    password === confirmPassword;
+
+  useEffect(() => {
+    if (getValues("confirmPassword")) {
+      void trigger("confirmPassword");
+    }
+  }, [getValues, password, trigger]);
 
   const { mutate, isPending } = useSignup();
 
-  function onSubmit(data: SignupData) {
-    mutate(data);
+  function onSubmit(data: SignupFormData) {
+    mutate({
+      name: data.name,
+      email: data.email,
+      password: data.password,
+    });
   }
 
   return (
@@ -99,12 +113,17 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
               aria-invalid={!!errors.name}
               disabled={isPending}
               minLength={2}
+              maxLength={100}
               required
               {...register("name", {
                 required: "Name is required",
                 minLength: {
                   value: 2,
                   message: "Name must be at least 2 characters",
+                },
+                maxLength: {
+                  value: 100,
+                  message: "Name must be 100 characters or fewer",
                 },
               })}
             />
@@ -137,64 +156,6 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
                 },
               })}
             />
-          </Field>
-          <Field className="flex-row">
-            <FieldLabel
-              htmlFor="username"
-              className="w-21! shrink-0 px-2 bg-muted rounded-md text-muted-foreground"
-            >
-              Username
-            </FieldLabel>
-            <InputGroup className="h-10 focus-within:ring-0">
-              <InputGroupAddon align="inline-start">
-                <span className="w-fit! flex items-center justify-center text-muted-foreground bg-none">
-                  @
-                </span>
-              </InputGroupAddon>
-              <InputGroupInput
-                id="username"
-                type="text"
-                placeholder="john_doe"
-                className={cn(
-                  "border-none",
-                  errors.username && "border-destructive",
-                )}
-                disabled={isPending}
-                required
-                aria-invalid={!!errors.username}
-                {...register("username", {
-                  required: "Username is required",
-                  validate: async (value) => {
-                    if (!/^[a-z0-9_-]{3,20}$/.test(value))
-                      return "3-20 chars: a-z, 0-9, _ or -";
-                    const { available } = await checkUsername(value);
-                    return available || "That username is taken";
-                  },
-                })}
-              />
-              {showUsernameStatus && (
-                <InputGroupAddon
-                  align="inline-end"
-                  aria-label={
-                    isValidating
-                      ? "Checking username"
-                      : errors.username
-                        ? "Username is unavailable"
-                        : usernameHasValidFormat
-                          ? "Username is available"
-                          : "Username is invalid"
-                  }
-                >
-                  {isValidating ? (
-                    <Loader2 className="animate-spin text-muted-foreground" />
-                  ) : errors.username || !usernameHasValidFormat ? (
-                    <XCircle className="text-destructive" />
-                  ) : (
-                    <CheckCircle2 className="text-green-500" />
-                  )}
-                </InputGroupAddon>
-              )}
-            </InputGroup>
           </Field>
           <Field className="flex-row">
             <FieldLabel
@@ -238,6 +199,72 @@ export function SignupForm({ className, ...props }: ComponentProps<"div">) {
               </Button>
             </div>
           </Field>
+          <Field className="flex-row">
+            <FieldLabel
+              htmlFor="confirmPassword"
+              className="w-21! shrink-0 text-muted-foreground px-2 bg-muted rounded-md"
+            >
+              Re-enter
+            </FieldLabel>
+            <div className="flex gap-2">
+              <Input
+                id="confirmPassword"
+                type={passwordIsVisible ? "text" : "password"}
+                placeholder="Confirm password"
+                className={cn(
+                  "z-10",
+                  errors.confirmPassword &&
+                    "border-destructive ring-2 ring-destructive/20",
+                )}
+                disabled={isPending}
+                required
+                aria-invalid={!!errors.confirmPassword}
+                {...register("confirmPassword", {
+                  required: "Please re-enter your password",
+                  validate: (value) =>
+                    value === password || "Passwords do not match",
+                })}
+              />
+              <Button
+                type="button"
+                aria-label={
+                  passwordIsVisible ? "Hide password" : "Show password"
+                }
+                variant="secondary"
+                onClick={togglePasswordVisible}
+                className="border-none h-full aspect-square py-[.7rem]"
+                disabled={isPending}
+              >
+                {passwordIsVisible ? <EyeIcon /> : <EyeClosedIcon />}
+              </Button>
+            </div>
+          </Field>
+          {confirmPassword ? (
+            <FieldDescription
+              role="status"
+              aria-live="polite"
+              className={cn(
+                "pl-2 text-xs",
+                passwordsMatch ? "text-green-600" : "text-destructive",
+              )}
+            >
+              {passwordsMatch ? (
+                <>
+                  <CheckCircle2 className="mr-1 inline size-3.5" />
+                  Passwords match
+                </>
+              ) : (
+                <>
+                  <XCircle className="mr-1 inline size-3.5" />
+                  Passwords do not match
+                </>
+              )}
+            </FieldDescription>
+          ) : errors.confirmPassword ? (
+            <FieldDescription className="pl-2 text-xs text-destructive">
+              {errors.confirmPassword.message}
+            </FieldDescription>
+          ) : null}
         </FieldGroup>
         <FieldGroup className="gap-4">
           <Field>

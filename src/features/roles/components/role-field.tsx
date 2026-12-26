@@ -46,7 +46,7 @@ export function RoleField() {
         <ComboboxInput
           id="role"
           placeholder="Choose or type your role"
-          className="h-full bg-input/50 border-none rounded-l-none placeholder:text-xs md:placeholder:text-sm text-xs md:text-sm"
+          className="h-full bg-input/50 border-none rounded-l-none **:text-sm!"
           maxLength={30}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
             commit(e.target.value)

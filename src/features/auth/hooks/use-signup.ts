@@ -2,9 +2,11 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { signup } from "@/features/auth/api";
 import { toast } from "sonner";
 import { useRef } from "react";
+import { useRouter } from "next/navigation";
 
 export function useSignup() {
   const queryClient = useQueryClient();
+  const router = useRouter();
   const toastIdRef = useRef<string | number | null>(null);
 
   return useMutation({
@@ -30,6 +32,7 @@ export function useSignup() {
       toast.success("Great to have you here", {
         id: toastIdRef.current ?? undefined,
       });
+      router.replace("/onboarding");
     },
   });
 }

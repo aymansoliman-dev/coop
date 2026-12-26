@@ -1,11 +1,12 @@
+import type { User } from "@/features/auth/types";
+
 export type SignupData = {
   name: string;
   email: string;
-  username: string;
   password: string;
 };
 
-export async function signup(data: SignupData) {
+export async function signup(data: SignupData): Promise<User> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => {
     controller.abort();
@@ -29,7 +30,7 @@ export async function signup(data: SignupData) {
       throw new Error(responseData.error || "Signup failed!");
     }
 
-    return responseData;
+    return responseData as User;
   } finally {
     clearTimeout(timeoutId);
   }
