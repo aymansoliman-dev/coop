@@ -59,14 +59,6 @@ export function AppGeneralSettings() {
         }
       />
       <DialogContent className="min-w-[90dvw] min-h-[90dvh]">
-        <DialogClose
-          className="absolute right-0 h-10 aspect-square"
-          render={
-            <Button variant="ghost">
-              <XIcon />
-            </Button>
-          }
-        />
         <RadioGroup
           value={theme}
           onValueChange={setThemeAndStore}

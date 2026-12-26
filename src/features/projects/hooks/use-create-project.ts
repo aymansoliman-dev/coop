@@ -20,12 +20,18 @@ export function useCreateProject() {
     onMutate: () => {
       toastIdRef.current = toast.loading("Creating project...");
     },
-    onSuccess: (newProject: Project) => {
-      queryClient.setQueryData(["projects", newProject.id], newProject);
-      queryClient.setQueryData<Project[]>(["projects"], (projects = []) => {
-        return [newProject, ...projects];
-      });
-      queryClient.invalidateQueries({ queryKey: ["projects"] });
+    onSuccess: async (newProject: Project) => {
+      const ownedProject = { ...newProject, role: "owner" };
+      queryClient.setQueryData(["projects", newProject.id], ownedProject);
+      const projects = queryClient.getQueryData<Project[]>(["projects"]);
+      if (projects) {
+        queryClient.setQueryData<Project[]>(
+          ["projects"],
+          [ownedProject, ...projects],
+        );
+      } else {
+        await queryClient.invalidateQueries({ queryKey: ["projects"] });
+      }
       if (toastIdRef.current !== null) {
         toast.success("Project created!", { id: toastIdRef.current });
       }

@@ -7,19 +7,18 @@ import {
   type LucideIcon,
   LayoutDashboardIcon,
   BoxesIcon,
-  Users2Icon,
   BoxIcon,
-} from "lucide-react";
-import { useProject } from "@/features/projects/hooks/use-project";
-import { useProfile } from "@/features/profiles/hooks/use-profile";
-import {
   CircleHelpIcon,
   DatabaseIcon,
   FileChartColumnIcon,
   FileIcon,
   SearchIcon,
   User2Icon,
+  UserRoundGroupIcon,
+  UsersRoundCollaborationIcon,
 } from "lucide-react";
+import { useProject } from "@/features/projects/hooks/use-project";
+import { useProfile } from "@/features/profiles/hooks/use-profile";
 
 type PageConfig = {
   title: string;
@@ -37,9 +36,13 @@ const PAGE_CONFIG: Record<string, PageConfig> = {
     Icon: BoxesIcon,
     strokeWidth: 1.5,
   },
+  "collaboration-requests": {
+    title: "Collaboration Requests",
+    Icon: UsersRoundCollaborationIcon,
+  },
   team: {
     title: "Team",
-    Icon: Users2Icon,
+    Icon: UserRoundGroupIcon,
   },
   "data-library": {
     title: "Data Library",

@@ -17,12 +17,7 @@ import {
   DrawerTitle,
 } from "@/shared/components/ui/drawer";
 import { CollaboratorAvatar } from "@/features/collaborations/components/collaborator-avatar";
-import {
-  formatDate,
-  label,
-  statusConfig,
-  categoryConfig,
-} from "./task-meta";
+import { formatDate, label, statusConfig, categoryConfig } from "./task-meta";
 import type { Task } from "@/features/tasks/types";
 
 function DetailRow({
@@ -51,21 +46,27 @@ export function TaskDetails({
   task,
   assignee,
   isSelf,
+  canEdit,
+  editActionLabel = "Edit task",
+  statusControl,
+  footerContent,
   onEdit,
 }: {
   task: Task;
   assignee: Collaborator | null;
   isSelf: boolean;
-  onEdit: () => void;
+  canEdit: boolean;
+  editActionLabel?: string;
+  statusControl?: React.ReactNode;
+  footerContent?: React.ReactNode;
+  onEdit?: () => void;
 }) {
   const status = statusConfig[task.status];
 
   const StatusIcon = status?.icon ?? CircleDashedIcon;
   const statusColor = status?.color ?? "text-slate-400";
 
-  const category = task.category
-    ? categoryConfig[task.category]
-    : undefined;
+  const category = task.category ? categoryConfig[task.category] : undefined;
 
   const CategoryIcon = category?.icon ?? TagIcon;
   const categoryColor = category?.color ?? "text-slate-400";
@@ -107,22 +108,19 @@ export function TaskDetails({
                   name="Priority"
                   value={label(task.priority)}
                   icon={
-                    <PriorityIcon
-                      priority={task.priority}
-                      size={16}
-                      colored
-                    />
+                    <PriorityIcon priority={task.priority} size={16} colored />
                   }
                 />
               )}
 
-              {task.status && (
-                <DetailRow
-                  name="Status"
-                  value={label(task.status)}
-                  icon={<StatusIcon className={`size-4 ${statusColor}`} />}
-                />
-              )}
+              {task.status &&
+                (statusControl ?? (
+                  <DetailRow
+                    name="Status"
+                    value={label(task.status)}
+                    icon={<StatusIcon className={`size-4 ${statusColor}`} />}
+                  />
+                ))}
 
               {task.due_date && (
                 <DetailRow
@@ -190,16 +188,22 @@ export function TaskDetails({
       </div>
 
       <DrawerFooter className="border-t p-5 sm:p-6 flex-row *:grow">
-        <Button className="rounded-lg" onClick={onEdit}>
-          <PencilIcon />
-          Edit task
-        </Button>
+        {footerContent ?? (
+          <>
+            {canEdit && (
+              <Button className="rounded-lg" onClick={onEdit}>
+                <PencilIcon />
+                {editActionLabel}
+              </Button>
+            )}
 
-        <DrawerClose
-          render={<Button variant="secondary" className="rounded-lg" />}
-        >
-          Close details
-        </DrawerClose>
+            <DrawerClose
+              render={<Button variant="secondary" className="rounded-lg" />}
+            >
+              Close details
+            </DrawerClose>
+          </>
+        )}
       </DrawerFooter>
     </>
   );

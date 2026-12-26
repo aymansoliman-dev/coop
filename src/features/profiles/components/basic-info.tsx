@@ -11,9 +11,10 @@ import {
   TooltipContent,
 } from "@/shared/components/ui/tooltip";
 import { Button } from "@/shared/components/ui/button";
-import { Edit2Icon, Share2Icon, UserPlus2Icon } from "lucide-react";
+import { Edit2Icon, Share2Icon } from "lucide-react";
 import { CountryPreview } from "@/shared/components/ui/country-flag";
 // import { UserSocialLinks } from "@/features/profiles/components/user-social-links";
+import { ProjectsCollaborationInvitationDialog } from "@/features/collaborations/components/projects-collaboration-invitation-dialog";
 
 export function BasicInfo() {
   const { data: profile } = useProfile();
@@ -45,13 +46,8 @@ export function BasicInfo() {
         </div>
       </div>
       <div>{/*<UserSocialLinks />*/}</div>
-      <div className="ml-auto flex gap-2 items-center w-full sm:w-auto *:grow">
-        {!profile.isMe && (
-          <Button>
-            <UserPlus2Icon />
-            Invite to project
-          </Button>
-        )}
+      <div className="ml-auto flex gap-2 items-center w-full sm:w-auto *:basis-1/2">
+        {!profile.isMe && <ProjectsCollaborationInvitationDialog />}
         {profile.isMe && (
           <Tooltip>
             <TooltipTrigger
