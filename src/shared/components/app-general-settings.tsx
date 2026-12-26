@@ -2,7 +2,6 @@ import {
   SunIcon,
   MoonIcon,
   MonitorIcon,
-  XIcon,
   Settings2Icon,
 } from "lucide-react";
 import { useParams } from "next/navigation";
@@ -10,13 +9,11 @@ import {
   Dialog,
   DialogContent,
   DialogTrigger,
-  DialogClose,
 } from "@/shared/components/ui/dialog";
 import { useTheme } from "@/shared/hooks/use-theme";
 import { SidebarMenuButton } from "./ui/sidebar";
 import { RadioGroup } from "@base-ui/react/radio-group";
 import { RadioGroupItem } from "@/shared/components/ui/radio-group";
-import { Button } from "@/shared/components/ui/button";
 import { KBD } from "@/shared/components/kbd";
 import { useRef } from "react";
 
