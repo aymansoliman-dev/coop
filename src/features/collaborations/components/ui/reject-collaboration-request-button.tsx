@@ -16,7 +16,9 @@ export function RejectCollaborationRequestButton({
   return (
     <HoldButton
       disabled={isPending}
-      completeLabel="rejected"
+      label="Hold to reject"
+      holdingLabel="Rejecting..."
+      completeLabel="Rejected"
       onHoldComplete={() =>
         mutate({ requestId: collaborationRequestId, projectId })
       }

@@ -5,12 +5,14 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/shared/components/ui/avatar";
-import { Badge } from "@/shared/components/ui/badge";
 import { avatarFallbackText } from "@/shared/lib/utils";
 import { UsersRoundIcon } from "lucide-react";
+import { KickCollaboratorDialog } from "./ui/kick-collaborator-dialog";
+import { useProject } from "@/features/projects/hooks/use-project";
 
 export default function CollaboratorsSettings() {
   const { data: collaborators = [] } = useProjectCollaborators();
+  const { data: project } = useProject();
 
   return (
     <section
@@ -55,12 +57,9 @@ export default function CollaboratorsSettings() {
                   </p>
                 </div>
               </div>
-              <Badge
-                variant="secondary"
-                className="shrink-0 capitalize rounded-md"
-              >
-                {collaborator.project_role}
-              </Badge>
+              {project?.is_owner && (
+                <KickCollaboratorDialog collaborator={collaborator} />
+              )}
             </li>
           ))}
         </ul>
