@@ -16,7 +16,6 @@ import ProjectOverview from "@/features/projects/components/project-overview";
 import ProjectSettings from "@/features/projects/components/project-settings";
 import { HomeIcon } from "lucide-react";
 import { EmptyPage } from "@/shared/components/empty-page";
-import { getSelectionForeground } from "@/shared/lib/utils";
 import { KBD } from "@/shared/components/kbd";
 
 export default function Project() {
@@ -36,18 +35,8 @@ export default function Project() {
     );
   if (!project || !projectId) return null;
 
-  const selectionForeground = getSelectionForeground(project.theme);
-
   return (
-    <div
-      className="relative h-full min-h-0 min-w-0 selection:bg-(--theme) selection:text-(--project-selection-foreground)!"
-      style={
-        {
-          "--theme": project.theme,
-          "--project-selection-foreground": selectionForeground,
-        } as React.CSSProperties
-      }
-    >
+    <div className="relative h-full min-h-0 min-w-0 selection:bg-primary selection:text-primary-foreground">
       {project.is_owner ? (
         <Tabs
           value={tab}

@@ -7,26 +7,16 @@ import { AppSidebar } from "@/shared/components/app-sidebar";
 import { SiteHeader } from "@/shared/components/site-header";
 import { Spinner } from "@/shared/components/ui/spinner";
 import { useMe } from "@/features/auth/hooks/use-me";
-import { useProject } from "@/features/projects/hooks/use-project";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const { data: me, isPending } = useMe();
   const router = useRouter();
-  const projectTheme = useProject().data?.theme;
 
   useEffect(() => {
     if (isPending) return;
     if (!me) router.replace("/login");
     else if (!me.onboarded) router.replace("/onboarding");
   }, [isPending, me, router]);
-
-  // Only ever SET the theme. When navigating, the old value stays on <html>
-  // until the next page's theme arrives, then it cross-fades to the new one.
-  useEffect(() => {
-    if (projectTheme) {
-      document.documentElement.style.setProperty("--theme", projectTheme);
-    }
-  }, [projectTheme]);
 
   if (isPending || !me || !me.onboarded)
     return (

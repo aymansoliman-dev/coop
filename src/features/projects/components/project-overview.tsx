@@ -32,8 +32,6 @@ export default function ProjectOverview({ className }: { className?: string }) {
             />
           ) : (
             <BoxIcon
-              color={project.theme ?? ""}
-              fill={project.theme ?? ""}
               size="full"
               strokeWidth={1}
               className="stroke-foreground"

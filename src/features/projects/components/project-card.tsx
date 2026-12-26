@@ -24,8 +24,6 @@ export function ProjectCard({ project }: { project: Project }) {
               />
             ) : (
               <BoxIcon
-                color={project.theme}
-                fill={project.theme}
                 size={24}
                 strokeWidth={1}
                 className="stroke-foreground"

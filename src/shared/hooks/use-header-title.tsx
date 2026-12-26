@@ -101,8 +101,6 @@ function ProjectTitle() {
         />
       ) : (
         <BoxIcon
-          color={project.theme}
-          fill={project.theme}
           size={16}
           strokeWidth={1}
           className="shrink-0 stroke-foreground"

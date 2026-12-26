@@ -23,6 +23,7 @@
   "menuAccent": "subtle",
   "registries": {
     "@diceui": "https://diceui.com/r/{style}/{name}.json",
-    "@ss-components": "https://www.shadcnstudio.com/r/{style}/{name}.json"
+    "@ss-components": "https://www.shadcnstudio.com/r/{style}/{name}.json",
+    "@kokonutui": "https://kokonutui.com/r/{name}.json"
   }
 }

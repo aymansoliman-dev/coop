@@ -17,7 +17,6 @@ const schema = z
   .object({
     name: z.string().min(1, "Required").max(50),
     statement: z.string().max(1000),
-    theme: z.string().regex(/^#[0-9A-Fa-f]{8}$/, "Invalid color format"),
     private: z.boolean("Required"),
   })
   .strict();
@@ -39,7 +38,6 @@ export default function GeneralSettings() {
       // error: useProject Query is not always working when navigating to the settings
       name: project?.name,
       statement: project?.statement,
-      theme: project?.theme,
       private: project?.private ?? false,
     },
   });
@@ -50,7 +48,6 @@ export default function GeneralSettings() {
     reset({
       name: project.name,
       statement: project.statement,
-      theme: project.theme,
       private: project.private ?? false,
     });
   }, [project, reset]);
@@ -61,7 +58,6 @@ export default function GeneralSettings() {
     reset({
       name: project.name,
       statement: project.statement,
-      theme: project.theme,
       private: project.private ?? false,
     });
   };
@@ -91,7 +87,7 @@ export default function GeneralSettings() {
             General
           </h4>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-            Update your project identity, visibility, and appearance.
+            Update your project identity and visibility.
           </p>
         </div>
         <Controller
@@ -117,7 +113,7 @@ export default function GeneralSettings() {
         id="general-settings-form"
         onSubmit={handleSubmit(onSubmit)}
       >
-        <FieldGroup className="grid gap-4 sm:grid-cols-2">
+        <FieldGroup className="grid gap-4">
           <Field>
             <Label htmlFor="name">Project name</Label>
             <Input
@@ -128,22 +124,7 @@ export default function GeneralSettings() {
               maxLength={50}
             />
           </Field>
-          <Field className="flex-row items-center justify-between rounded-md border bg-background px-3 py-2">
-            <div className="flex flex-col gap-1">
-              <Label htmlFor="theme">Project color</Label>
-              <span className="text-xs text-muted-foreground">
-                Used to identify your project
-              </span>
-            </div>
-            <Input
-              id="theme"
-              type="color"
-              {...register("theme")}
-              className="size-10 cursor-pointer rounded-md border-0 p-1"
-              aria-label="Project color"
-            />
-          </Field>
-          <Field className="sm:col-span-2">
+          <Field>
             <Label htmlFor="statement">Project statement</Label>
             <Textarea
               id="statement"
