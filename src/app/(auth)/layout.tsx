@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useMe } from "@/features/auth/hooks/use-me";
-import { Spinner } from "@/shared/components/ui/spinner";
+import { AppLoader } from "@/shared/components/app-loader";
 import { useEffect } from "react";
 
 export default function AuthLayout({
@@ -19,12 +19,7 @@ export default function AuthLayout({
     router.replace(me.onboarded ? "/dashboard" : "/onboarding");
   }, [isPending, me, router]);
 
-  if (isPending)
-    return (
-      <div className="h-dvh w-dvw flex justify-center items-center">
-        <Spinner className="size-8" />
-      </div>
-    ); // or a spinner while redirecting
+  if (isPending) return <AppLoader />;
   if (me) return null; // redirecting
 
   return <>{children}</>;

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { SidebarInset, SidebarProvider } from "@/shared/components/ui/sidebar";
 import { AppSidebar } from "@/shared/components/app-sidebar";
 import { SiteHeader } from "@/shared/components/site-header";
-import { Spinner } from "@/shared/components/ui/spinner";
+import { AppLoader } from "@/shared/components/app-loader";
 import { useMe } from "@/features/auth/hooks/use-me";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -18,12 +18,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     else if (!me.onboarded) router.replace("/onboarding");
   }, [isPending, me, router]);
 
-  if (isPending || !me || !me.onboarded)
-    return (
-      <div className="h-dvh w-dvw flex justify-center items-center">
-        <Spinner className="size-8" />
-      </div>
-    );
+  if (isPending || !me || !me.onboarded) return <AppLoader />;
 
   return (
     <SidebarProvider

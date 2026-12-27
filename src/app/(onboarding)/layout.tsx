@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useMe } from "@/features/auth/hooks/use-me";
-import { Spinner } from "@/shared/components/ui/spinner";
+import { AppLoader } from "@/shared/components/app-loader";
 
 export default function OnboardingLayout({
   children,
@@ -19,12 +19,7 @@ export default function OnboardingLayout({
     else if (me.onboarded) router.replace("/dashboard");
   }, [isPending, me, router]);
 
-  if (isPending || !me || me.onboarded)
-    return (
-      <div className="h-dvh w-dvw flex justify-center items-center">
-        <Spinner className="size-8" />
-      </div>
-    );
+  if (isPending || !me || me.onboarded) return <AppLoader />;
 
   return <>{children}</>;
 }

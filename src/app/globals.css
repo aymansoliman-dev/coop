@@ -105,6 +105,75 @@ main > div {
   }
 }
 
+.coop-loader-mark {
+  --coop-loader-accent: var(--ring);
+  --coop-loader-sheen: color-mix(in srgb, var(--coop-loader-accent) 40%, white);
+  transform-origin: center;
+  animation: coop-loader-settle 2.4s infinite;
+}
+
+.coop-loader-track {
+  fill: var(--border);
+}
+
+.coop-loader-level {
+  animation: coop-loader-rise 2.4s infinite;
+  will-change: transform;
+}
+
+.coop-loader-sheen-stop {
+  stop-color: var(--coop-loader-sheen);
+}
+
+.coop-loader-fill-stop {
+  stop-color: var(--coop-loader-accent);
+}
+
+.coop-loader-fill {
+  fill: var(--coop-loader-accent);
+}
+
+@keyframes coop-loader-rise {
+  0% {
+    transform: translateY(300px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
+  }
+  58% {
+    transform: translateY(0);
+  }
+  72% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.45);
+  }
+  88%,
+  100% {
+    transform: translateY(300px);
+  }
+}
+
+@keyframes coop-loader-settle {
+  0%,
+  56% {
+    transform: scale(1);
+    animation-timing-function: cubic-bezier(0.22, 1.4, 0.36, 1);
+  }
+  61% {
+    transform: scale(1.045);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  68%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coop-loader-mark,
+  .coop-loader-level {
+    animation: none;
+  }
+}
+
 @theme inline {
   --font-sans: var(--font-roobert);
   --font-mono: var(--font-geist-mono);

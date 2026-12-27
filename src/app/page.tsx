@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useMe } from "@/features/auth/hooks/use-me";
 import { LandingPage } from "@/shared/components/landing-page";
-import { Spinner } from "@/shared/components/ui/spinner";
+import { AppLoader } from "@/shared/components/app-loader";
 
 export default function Home() {
   const router = useRouter();
@@ -14,13 +14,7 @@ export default function Home() {
     if (me) router.replace("/dashboard");
   }, [me, router]);
 
-  if (isPending || me) {
-    return (
-      <div className="flex h-dvh w-dvw items-center justify-center" aria-label="Loading">
-        <Spinner className="size-8" />
-      </div>
-    );
-  }
+  if (isPending || me) return <AppLoader />;
 
   return <LandingPage />;
 }
