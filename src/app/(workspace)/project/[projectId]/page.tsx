@@ -13,6 +13,7 @@ import {
   TabsTrigger,
 } from "@/shared/components/ui/tabs";
 import ProjectOverview from "@/features/projects/components/project-overview";
+import ProjectOverviewSkeleton from "@/features/projects/components/project-overview-skeleton";
 import ProjectSettings from "@/features/projects/components/project-settings";
 import { HomeIcon } from "lucide-react";
 import { EmptyPage } from "@/shared/components/empty-page";
@@ -26,7 +27,12 @@ export default function Project() {
   useEffect(() => () => useProjectPageStore.getState().reset(), []);
   const settingsTabRef = useRef<HTMLButtonElement>(null);
 
-  if (isPending) return null;
+  if (isPending)
+    return (
+      <div className="relative h-full min-h-0 min-w-0">
+        <ProjectOverviewSkeleton />
+      </div>
+    );
   if (isError && !project)
     return (
       <div className="flex h-full w-full items-center justify-center">

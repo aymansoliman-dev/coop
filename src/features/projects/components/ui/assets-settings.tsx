@@ -1,4 +1,5 @@
 import { ImageIcon } from "lucide-react";
+import { DataEmptyState } from "@/shared/components/data-empty-state";
 
 export default function AssetsSettings() {
   return (
@@ -17,15 +18,12 @@ export default function AssetsSettings() {
           Project files and visual resources.
         </p>
       </div>
-      <div className="flex flex-col items-center justify-center rounded-md border border-dashed bg-background px-5 py-10 text-center">
-        <span className="flex size-10 items-center justify-center rounded-full border bg-muted/50 text-muted-foreground">
-          <ImageIcon aria-hidden="true" className="size-5" />
-        </span>
-        <p className="mt-3 text-sm font-medium">No assets to show</p>
-        <p className="mt-1 max-w-sm text-sm leading-relaxed text-muted-foreground">
-          Project assets will be listed here when they are available.
-        </p>
-      </div>
+      <DataEmptyState
+        icon={ImageIcon}
+        title="No assets to show"
+        description="Project assets will be listed here when they are available."
+        className="min-h-56 bg-background"
+      />
     </section>
   );
 }

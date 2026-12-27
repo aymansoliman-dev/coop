@@ -9,9 +9,11 @@ import { avatarFallbackText } from "@/shared/lib/utils";
 import { UsersRoundIcon } from "lucide-react";
 import { KickCollaboratorDialog } from "./ui/kick-collaborator-dialog";
 import { useProject } from "@/features/projects/hooks/use-project";
+import { Skeleton } from "@/shared/components/ui/skeleton";
+import { DataEmptyState } from "@/shared/components/data-empty-state";
 
 export default function CollaboratorsSettings() {
-  const { data: collaborators = [] } = useProjectCollaborators();
+  const { data: collaborators = [], isPending } = useProjectCollaborators();
   const { data: project } = useProject();
   const projectCollaborators = collaborators.filter(
     (collaborator: Collaborator) => collaborator.project_role !== "owner",
@@ -34,7 +36,31 @@ export default function CollaboratorsSettings() {
         </p>
       </div>
 
-      {projectCollaborators.length > 0 ? (
+      {isPending ? (
+        <ul
+          role="status"
+          aria-label="Loading collaborators"
+          className="divide-y"
+        >
+          <li className="sr-only">Loading collaborators…</li>
+          {[0, 1, 2].map((index) => (
+            <li
+              key={index}
+              aria-hidden="true"
+              className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0"
+            >
+              <div className="flex min-w-0 items-center gap-3">
+                <Skeleton className="size-10 shrink-0 rounded-lg" />
+                <div className="flex min-w-0 flex-col gap-1">
+                  <Skeleton className="h-4 w-28 rounded-sm" />
+                  <Skeleton className="h-3.5 w-20 rounded-sm" />
+                </div>
+              </div>
+              <Skeleton className="size-8 shrink-0 rounded-md" />
+            </li>
+          ))}
+        </ul>
+      ) : projectCollaborators.length > 0 ? (
         <ul className="divide-y">
           {projectCollaborators.map((collaborator: Collaborator) => (
             <li
@@ -67,15 +93,12 @@ export default function CollaboratorsSettings() {
           ))}
         </ul>
       ) : (
-        <div className="flex flex-col items-center justify-center rounded-md border border-dashed bg-background px-5 py-8 text-center">
-          <span className="flex size-10 items-center justify-center rounded-full border bg-muted/50 text-muted-foreground">
-            <UsersRoundIcon aria-hidden="true" className="size-5" />
-          </span>
-          <p className="mt-3 text-sm font-medium">No collaborators yet</p>
-          <p className="mt-1 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            Project collaborators will appear here when they are added.
-          </p>
-        </div>
+        <DataEmptyState
+          icon={UsersRoundIcon}
+          title="No collaborators yet"
+          description="People you invite to this project will appear here."
+          className="min-h-56 bg-background"
+        />
       )}
     </section>
   );
