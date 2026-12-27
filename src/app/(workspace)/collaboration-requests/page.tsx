@@ -2,8 +2,9 @@
 
 import { useReceivedCollaborationRequests } from "@/features/collaborations/hooks/use-received-collaboration-requests";
 import { UsersRoundCollaborationIcon } from "lucide-react";
-import { Spinner } from "@/shared/components/ui/spinner";
 import { CollaborationRequestCard } from "@/features/collaborations/components/ui/collaboration-request-card";
+import { CollaborationRequestMasonrySkeleton } from "@/features/collaborations/components/ui/collaboration-request-card-skeleton";
+import { DataEmptyState } from "@/shared/components/data-empty-state";
 import Masonry from "react-masonry-css";
 
 const breakpoints = { default: 4, 1280: 3, 1024: 2, 640: 1 };
@@ -24,13 +25,7 @@ export default function CollaborationRequestsPage() {
       </header>
 
       {isPending ? (
-        <div
-          className="flex items-center gap-2 text-sm text-muted-foreground"
-          role="status"
-        >
-          <Spinner />
-          Loading collaboration requests...
-        </div>
+        <CollaborationRequestMasonrySkeleton />
       ) : isError ? (
         <p
           className="rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive"
@@ -41,9 +36,11 @@ export default function CollaborationRequestsPage() {
             : "Could not load collaboration requests."}
         </p>
       ) : receivedCollaborationRequests.length === 0 ? (
-        <p className="rounded-lg border bg-card p-6 text-sm text-muted-foreground">
-          You don&apos;t have any collaboration requests yet.
-        </p>
+        <DataEmptyState
+          icon={UsersRoundCollaborationIcon}
+          title="No collaboration requests yet"
+          description="When someone invites you to collaborate on a project, their request will land here so you can accept or decline it."
+        />
       ) : (
         <Masonry
           breakpointCols={breakpoints}

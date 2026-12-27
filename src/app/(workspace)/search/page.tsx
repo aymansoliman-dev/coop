@@ -7,8 +7,8 @@ import {
   ArrowUpRightIcon,
   FolderKanbanIcon,
   ListTodoIcon,
-  LoaderCircleIcon,
   SearchIcon,
+  SearchXIcon,
   XIcon,
 } from "lucide-react";
 
@@ -17,6 +17,11 @@ import { taskQueryKeys } from "@/features/tasks/query-keys";
 import type { Task } from "@/features/tasks/types";
 import { useProjects } from "@/features/projects/hooks/use-projects";
 import type { Project } from "@/features/projects/types";
+import {
+  SearchResultsSkeleton,
+  SearchTasksGroupSkeleton,
+} from "@/features/search/components/search-results-skeleton";
+import { DataEmptyState } from "@/shared/components/data-empty-state";
 import {
   InputGroup,
   InputGroupAddon,
@@ -124,16 +129,7 @@ export default function SearchPage() {
               : "Enter at least two characters to search your projects and tasks."}
           </div>
         ) : projectsPending ? (
-          <div
-            className="flex items-center gap-2 py-4 text-sm text-muted-foreground"
-            role="status"
-          >
-            <LoaderCircleIcon
-              aria-hidden="true"
-              className="size-4 animate-spin"
-            />
-            Loading projects…
-          </div>
+          <SearchResultsSkeleton />
         ) : projectsError ? (
           <div
             className="rounded-xl border border-destructive/30 bg-destructive/5 p-5 text-sm text-destructive"
@@ -168,7 +164,9 @@ export default function SearchPage() {
               </ResultGroup>
             )}
 
-            {taskMatches.length > 0 && (
+            {searchingTasks && <SearchTasksGroupSkeleton />}
+
+            {!searchingTasks && taskMatches.length > 0 && (
               <ResultGroup heading="Tasks" icon="task">
                 {taskMatches.map(({ task, project }) => (
                   <Link
@@ -202,10 +200,12 @@ export default function SearchPage() {
             )}
 
             {!hasResults && !searchingTasks && (
-              <div className="rounded-xl border bg-card p-6 text-sm leading-relaxed text-muted-foreground">
-                No projects or tasks matched “{query.trim()}”. Try a different
-                search.
-              </div>
+              <DataEmptyState
+                icon={SearchXIcon}
+                title={`No matches for “${query.trim()}”`}
+                description="Try a different project or task name, or check the spelling."
+                className="min-h-56"
+              />
             )}
           </section>
         )}

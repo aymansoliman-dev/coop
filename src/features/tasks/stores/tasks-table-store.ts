@@ -1,10 +1,10 @@
 import { create } from "zustand";
 import type {
-  ColumnId,
   SortBy,
   SortDirection,
   Task,
 } from "@/features/tasks/components/tasks-table";
+import type { ColumnId } from "@/features/tasks/components/tasks-table-config";
 
 type TasksTableState = {
   /** Manually arranged task ids (drag and drop). */

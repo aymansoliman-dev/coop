@@ -26,6 +26,7 @@ import {
   Columns3Icon,
   EllipsisVerticalIcon,
   GripVerticalIcon,
+  ListTodoIcon,
   TagIcon,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -75,6 +76,13 @@ import { AddTaskForm } from "@/features/tasks/components/add-task-form";
 import { CollaboratorAvatar } from "@/features/collaborations/components/collaborator-avatar";
 import { TaskDrawer } from "@/features/tasks/components/task-drawer";
 import {
+  ColGroup,
+  COLUMNS,
+  type ColumnId,
+} from "@/features/tasks/components/tasks-table-config";
+import { TaskRowsSkeleton } from "@/features/tasks/components/tasks-table-skeleton";
+import { DataEmptyState } from "@/shared/components/data-empty-state";
+import {
   formatDate,
   label,
   normalizeStatus,
@@ -88,34 +96,6 @@ import type { Task } from "@/features/tasks/types";
 
 // Re-exported so existing imports of Task from this file keep working.
 export type { Task };
-
-export type ColumnId =
-  | "title"
-  | "status"
-  | "priority"
-  | "category"
-  | "due_date"
-  | "assignee";
-
-const COLUMNS: {
-  id: ColumnId;
-  header: string;
-  canHide: boolean;
-  // rem. Title has no width: it absorbs the leftover space.
-  width?: number;
-}[] = [
-  { id: "title", header: "Title", canHide: false },
-  { id: "status", header: "Status", canHide: true, width: 9 },
-  { id: "priority", header: "Priority", canHide: true, width: 8 },
-  { id: "category", header: "Category", canHide: true, width: 10 },
-  { id: "due_date", header: "Due date", canHide: true, width: 9 },
-  { id: "assignee", header: "Assignee", canHide: true, width: 12 },
-];
-
-// Fixed leading/trailing columns, in rem.
-const DRAG_COL_REM = 3;
-const SELECT_COL_REM = 3;
-const ACTIONS_COL_REM = 3;
 
 const NO_TASKS: Task[] = [];
 
@@ -282,26 +262,6 @@ function AssigneeCell({
         {isSelf ? "You" : collaborator.name}
       </span>
     </div>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* Column widths (shared by the header table and the body table)              */
-/* -------------------------------------------------------------------------- */
-
-function ColGroup({ columns }: { columns: ColumnId[] }) {
-  return (
-    <colgroup>
-      <col style={{ width: `${DRAG_COL_REM}rem` }} />
-      <col style={{ width: `${SELECT_COL_REM}rem` }} />
-      {columns.map((id) => {
-        const width = COLUMNS.find((c) => c.id === id)?.width;
-        return (
-          <col key={id} style={width ? { width: `${width}rem` } : undefined} />
-        );
-      })}
-      <col style={{ width: `${ACTIONS_COL_REM}rem` }} />
-    </colgroup>
   );
 }
 
@@ -794,7 +754,15 @@ export function TasksTable() {
           </div>
 
           {/* Body: the only part that scrolls */}
-          <div className="scroll-fade-y scrollbar-gutter-stable min-h-0 overflow-y-auto">
+          <div
+            className="scroll-fade-y scrollbar-gutter-stable min-h-0 overflow-y-auto"
+            aria-busy={isPending}
+          >
+            {isPending && (
+              <span role="status" className="sr-only">
+                Loading tasks…
+              </span>
+            )}
             <DndContext
               id={sortableId}
               sensors={sensors}
@@ -805,7 +773,9 @@ export function TasksTable() {
               <Table className="table-fixed">
                 <ColGroup columns={visibleColumns} />
                 <TableBody>
-                  {sortedTasks.length ? (
+                  {isPending ? (
+                    <TaskRowsSkeleton columns={visibleColumns} />
+                  ) : sortedTasks.length ? (
                     <SortableContext
                       items={sortedIds}
                       strategy={verticalListSortingStrategy}
@@ -837,21 +807,34 @@ export function TasksTable() {
                         );
                       })}
                     </SortableContext>
-                  ) : (
-                    <TableRow>
+                  ) : error ? (
+                    <TableRow className="hover:bg-transparent">
                       <TableCell
                         colSpan={visibleColumns.length + 3}
-                        className="h-24 text-center"
+                        className="h-24 text-center whitespace-normal"
                       >
-                        {isPending ? (
-                          "Loading tasks…"
-                        ) : error ? (
-                          <span className="text-destructive">
-                            {error.message}
-                          </span>
-                        ) : (
-                          "No tasks yet."
-                        )}
+                        <span className="text-destructive">
+                          {error.message}
+                        </span>
+                      </TableCell>
+                    </TableRow>
+                  ) : (
+                    <TableRow className="hover:bg-transparent">
+                      <TableCell
+                        colSpan={visibleColumns.length + 3}
+                        className="h-auto p-4 text-center whitespace-normal"
+                      >
+                        <DataEmptyState
+                          icon={ListTodoIcon}
+                          title="No tasks yet"
+                          description={
+                            project?.is_owner
+                              ? "Add the first task to start tracking work for this project."
+                              : "Tasks added to this project will show up here."
+                          }
+                          action={project?.is_owner ? <AddTaskForm /> : undefined}
+                          className="min-h-56 border-0 bg-transparent"
+                        />
                       </TableCell>
                     </TableRow>
                   )}

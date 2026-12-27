@@ -15,6 +15,7 @@ import type { Collaborator } from "@/features/collaborations/types";
 import Link from "next/link";
 import { RoleIcon } from "@/assets/icons/role-icon";
 import { CountryPreview } from "@/shared/components/ui/country-flag";
+import { Skeleton } from "@/shared/components/ui/skeleton";
 
 function CollaboratorHoverCard({
   collaborator,
@@ -61,7 +62,25 @@ function CollaboratorHoverCard({
 }
 
 export function ProjectCollaborators() {
-  const { data: collaborators = [] } = useProjectCollaborators();
+  const { data: collaborators = [], isPending } = useProjectCollaborators();
+
+  if (isPending) {
+    return (
+      <div
+        role="status"
+        aria-label="Loading collaborators"
+        className="ml-auto flex items-center gap-2"
+      >
+        <span className="sr-only">Loading collaborators…</span>
+        <Skeleton className="size-8 rounded-md" />
+        <div aria-hidden="true" className="flex items-center gap-4">
+          <Skeleton className="size-8 rounded-md" />
+          <Skeleton className="size-8 rounded-md" />
+        </div>
+      </div>
+    );
+  }
+
   const owner = collaborators.find(
     (collaborator: Collaborator) => collaborator.project_role === "owner",
   );

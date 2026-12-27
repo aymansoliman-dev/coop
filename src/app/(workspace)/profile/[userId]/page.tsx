@@ -6,11 +6,12 @@ import { BasicInfo } from "@/features/profiles/components/basic-info";
 import { AboutUser } from "@/features/profiles/components/about-user";
 import { UserStats } from "@/features/profiles/components/user-stats";
 import { UserProjects } from "@/features/profiles/components/user-projects";
+import { ProfileSkeleton } from "@/features/profiles/components/profile-skeleton";
 
 export default function Profile() {
   const { data: profile, isPending } = useProfile();
 
-  if (isPending) return null;
+  if (isPending) return <ProfileSkeleton />;
   if (!profile)
     return (
       <div className="w-full h-full flex justify-center items-center">
@@ -31,7 +32,7 @@ export default function Profile() {
           <>
             <AboutUser />
             <UserStats />
-            {profile.projects.length > 0 && <UserProjects />}
+            <UserProjects />
           </>
         ) : (
           <p className="text-sm text-muted-foreground">
