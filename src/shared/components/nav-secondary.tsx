@@ -23,11 +23,11 @@ const items = [
   {
     element: <AppGeneralSettings key="general-settings" />,
   },
-  {
-    title: "Get Help",
-    url: "/help",
-    icon: <CircleHelpIcon />,
-  },
+  // {
+  //   title: "Get Help",
+  //   url: "/help",
+  //   icon: <CircleHelpIcon />,
+  // },
 ];
 
 export function NavSecondary({

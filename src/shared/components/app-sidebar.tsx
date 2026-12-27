@@ -36,7 +36,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarHeader>
       <SidebarContent>
         <NavMain />
-        <Documents />
+        {/*<Documents />*/}
         <NewProjectForm />
         <NavSecondary />
         <SidebarFooter className="gap-0">

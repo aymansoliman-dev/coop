@@ -32,11 +32,11 @@ const items = [
     url: "/collaboration-requests",
     icon: UsersRoundCollaborationIcon,
   },
-  {
-    title: "Team",
-    url: "/team",
-    icon: UserRoundGroupIcon,
-  },
+  // {
+  //   title: "Team",
+  //   url: "/team",
+  //   icon: UserRoundGroupIcon,
+  // },
 ];
 
 export function NavMain() {
