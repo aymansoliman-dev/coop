@@ -105,6 +105,63 @@ main > div {
   }
 }
 
+.coop-loader-purple {
+  animation: coop-loader-purple 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.coop-loader-lavender {
+  animation: coop-loader-lavender 2.4s cubic-bezier(0.65, 0, 0.35, 1)
+    infinite;
+}
+
+@keyframes coop-loader-purple {
+  0%,
+  100% {
+    transform: translate(44px, -44px);
+  }
+  45%,
+  78% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes coop-loader-lavender {
+  0%,
+  100% {
+    transform: translate(-44px, 44px);
+  }
+  45%,
+  78% {
+    transform: translate(0, 0);
+  }
+}
+
+.coop-loader-bar {
+  animation: coop-loader-bar 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes coop-loader-bar {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(260%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coop-loader-purple,
+  .coop-loader-lavender,
+  .coop-loader-bar {
+    animation: none;
+  }
+
+  .coop-loader-bar {
+    width: 100%;
+    transform: none;
+  }
+}
+
 @theme inline {
   --font-sans: var(--font-roobert);
   --font-mono: var(--font-geist-mono);
