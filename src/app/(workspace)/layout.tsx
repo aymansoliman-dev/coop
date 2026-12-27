@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { SidebarInset, SidebarProvider } from "@/shared/components/ui/sidebar";
 import { AppSidebar } from "@/shared/components/app-sidebar";
 import { SiteHeader } from "@/shared/components/site-header";
-import { Spinner } from "@/shared/components/ui/spinner";
 import { useMe } from "@/features/auth/hooks/use-me";
+import AppLoader from "@/shared/components/app-loader";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const { data: me, isPending } = useMe();
@@ -21,7 +21,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   if (isPending || !me || !me.onboarded)
     return (
       <div className="h-dvh w-dvw flex justify-center items-center">
-        <Spinner className="size-8" />
+        <AppLoader />
       </div>
     );
 

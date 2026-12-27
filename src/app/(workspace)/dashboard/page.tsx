@@ -1,5 +1,3 @@
-"use client";
-
 import { ChartAreaInteractive } from "@/shared/components/chart-area-interactive";
 import { LayoutDashboardIcon } from "lucide-react";
 

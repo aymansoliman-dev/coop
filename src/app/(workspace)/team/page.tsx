@@ -1,5 +1,3 @@
-"use client";
-
 import { UserRoundGroupIcon } from "lucide-react";
 
 export default function TeamPage() {
