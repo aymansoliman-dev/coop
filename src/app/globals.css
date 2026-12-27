@@ -105,176 +105,72 @@ main > div {
   }
 }
 
-.coop-mark-stage {
-  position: relative;
-  animation: coop-mark-settle 2.6s infinite;
+.coop-loader-mark {
+  --coop-loader-accent: var(--ring);
+  --coop-loader-sheen: color-mix(in srgb, var(--coop-loader-accent) 40%, white);
+  transform-origin: center;
+  animation: coop-loader-settle 2.4s infinite;
 }
 
-.coop-mark-slot {
-  position: absolute;
-  overflow: hidden;
+.coop-loader-track {
+  fill: var(--border);
 }
 
-.coop-slot-purple {
-  left: 33.333%;
-  top: 0;
-  width: 66.667%;
-  height: 66.667%;
-}
-
-.coop-slot-bar {
-  left: 0;
-  top: 33.333%;
-  width: 66.667%;
-  height: 33.333%;
-}
-
-.coop-slot-block {
-  left: 33.333%;
-  top: 66.667%;
-  width: 33.333%;
-  height: 33.333%;
-}
-
-.coop-mark-piece {
-  width: 100%;
-  height: 100%;
+.coop-loader-level {
+  animation: coop-loader-rise 2.4s infinite;
   will-change: transform;
 }
 
-.coop-piece-purple {
-  background-color: #6842ee;
-  animation: coop-piece-purple 2.6s infinite;
+.coop-loader-sheen-stop {
+  stop-color: var(--coop-loader-sheen);
 }
 
-.coop-piece-bar {
-  background-color: #b2a1ff;
-  animation: coop-piece-bar 2.6s infinite;
+.coop-loader-fill-stop {
+  stop-color: var(--coop-loader-accent);
 }
 
-.coop-piece-block {
-  background-color: #b2a1ff;
-  animation: coop-piece-block 2.6s infinite;
+.coop-loader-fill {
+  fill: var(--coop-loader-accent);
 }
 
-@keyframes coop-mark-settle {
+@keyframes coop-loader-rise {
+  0% {
+    transform: translateY(300px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
+  }
+  58% {
+    transform: translateY(0);
+  }
+  72% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.45);
+  }
+  88%,
+  100% {
+    transform: translateY(300px);
+  }
+}
+
+@keyframes coop-loader-settle {
   0%,
-  19% {
+  56% {
     transform: scale(1);
-    animation-timing-function: cubic-bezier(0.34, 0, 0.3, 1);
+    animation-timing-function: cubic-bezier(0.22, 1.4, 0.36, 1);
   }
-  22% {
-    transform: scale(0.955);
-    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  26% {
-    transform: scale(1.03);
+  61% {
+    transform: scale(1.045);
     animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
-  31% {
-    transform: scale(1);
-  }
-  42% {
-    transform: scale(1);
-    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
-  }
-  47% {
-    transform: scale(1.02);
-    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
-  }
-  53%,
+  68%,
   100% {
     transform: scale(1);
-  }
-}
-
-@keyframes coop-piece-purple {
-  0% {
-    transform: translateX(-101%);
-    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  12% {
-    transform: translateX(0);
-  }
-  68% {
-    transform: translateX(0);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0.4);
-  }
-  88%,
-  100% {
-    transform: translateX(101%);
-  }
-}
-
-@keyframes coop-piece-bar {
-  0% {
-    transform: translateX(101%);
-  }
-  3% {
-    transform: translateX(101%);
-    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  15% {
-    transform: translateX(0);
-  }
-  64% {
-    transform: translateX(0);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0.4);
-  }
-  83%,
-  100% {
-    transform: translateX(-101%);
-  }
-}
-
-@keyframes coop-piece-block {
-  0% {
-    transform: translateY(-101%);
-  }
-  6% {
-    transform: translateY(-101%);
-    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  19% {
-    transform: translateY(0);
-  }
-  67% {
-    transform: translateY(0);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0.4);
-  }
-  88%,
-  100% {
-    transform: translateY(101%);
-  }
-}
-
-.coop-loader-bar {
-  animation: coop-loader-bar 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-
-@keyframes coop-loader-bar {
-  from {
-    transform: translateX(-110%);
-  }
-  to {
-    transform: translateX(260%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .coop-mark-stage,
-  .coop-mark-piece,
-  .coop-loader-bar {
+  .coop-loader-mark,
+  .coop-loader-level {
     animation: none;
-  }
-
-  .coop-mark-piece {
-    transform: none;
-  }
-
-  .coop-loader-bar {
-    width: 100%;
-    transform: none;
   }
 }
 

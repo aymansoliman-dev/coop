@@ -1,32 +1,58 @@
 import { cn } from "@/shared/lib/utils";
 
+const MARK_PATH = "M100 0H300V200H100V300H0V100H100Z";
+
 export function AppLoader({ className }: { className?: string }) {
   return (
     <div
       role="status"
       aria-live="polite"
       className={cn(
-        "flex h-dvh w-full flex-col items-center justify-center gap-6 bg-background",
+        "flex h-dvh w-full items-center justify-center bg-background",
         className,
       )}
     >
-      <div aria-hidden="true" className="coop-mark-stage size-16">
-        <div className="coop-mark-slot coop-slot-purple">
-          <div className="coop-mark-piece coop-piece-purple" />
-        </div>
-        <div className="coop-mark-slot coop-slot-bar">
-          <div className="coop-mark-piece coop-piece-bar" />
-        </div>
-        <div className="coop-mark-slot coop-slot-block">
-          <div className="coop-mark-piece coop-piece-block" />
-        </div>
-      </div>
-      <div
+      <svg
         aria-hidden="true"
-        className="h-0.5 w-24 overflow-hidden rounded-full bg-border"
+        viewBox="0 0 300 300"
+        className="coop-loader-mark size-24"
       >
-        <div className="coop-loader-bar h-full w-2/5 rounded-full bg-foreground/45" />
-      </div>
+        <defs>
+          <clipPath id="coop-loader-shape">
+            <path d={MARK_PATH} />
+          </clipPath>
+          <linearGradient
+            id="coop-loader-sheen"
+            x1="0"
+            y1="0"
+            x2="0"
+            y2="40"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0" className="coop-loader-sheen-stop" />
+            <stop offset="1" className="coop-loader-fill-stop" />
+          </linearGradient>
+        </defs>
+        <g clipPath="url(#coop-loader-shape)">
+          <rect width="300" height="300" className="coop-loader-track" />
+          <g className="coop-loader-level">
+            <rect
+              x="0"
+              y="0"
+              width="300"
+              height="40"
+              fill="url(#coop-loader-sheen)"
+            />
+            <rect
+              x="0"
+              y="38"
+              width="300"
+              height="262"
+              className="coop-loader-fill"
+            />
+          </g>
+        </g>
+      </svg>
       <span className="sr-only">Loading</span>
     </div>
   );
