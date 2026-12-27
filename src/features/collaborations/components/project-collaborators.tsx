@@ -73,10 +73,8 @@ export function ProjectCollaborators() {
       >
         <span className="sr-only">Loading collaborators…</span>
         <Skeleton className="size-8 rounded-md" />
-        <div aria-hidden="true" className="flex items-center gap-4">
-          <Skeleton className="size-8 rounded-md" />
-          <Skeleton className="size-8 rounded-md" />
-        </div>
+        <Skeleton className="size-8 rounded-md" />
+        <Skeleton className="size-8 rounded-md" />
       </div>
     );
   }
