@@ -33,10 +33,8 @@ export default function ProjectOverviewSkeleton({
         </div>
         <div className="ml-auto flex items-center gap-2">
           <Skeleton className="size-8 rounded-md" />
-          <div className="flex items-center gap-4">
-            <Skeleton className="size-8 rounded-md" />
-            <Skeleton className="size-8 rounded-md" />
-          </div>
+          <Skeleton className="size-8 rounded-md" />
+          <Skeleton className="size-8 rounded-md" />
         </div>
       </div>
 
